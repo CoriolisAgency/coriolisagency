@@ -1,0 +1,97 @@
+﻿---
+/**
+ * QC: ca-snow. Slow ambient snowfall behind the home hero only (seasonal).
+ * Canvas is absolutely positioned inside the hero, pointer-events none, painted behind the hero content.
+ * Starts after window load + idle, no layout shift (canvas has no size of its own), off under
+ * prefers-reduced-motion, paused while the tab is hidden, and off after 2027-01-06. Guarded by scripts/test-ca-snow.mjs.
+ */
+---
+
+<canvas
+  data-snow
+  aria-hidden="true"
+  class="pointer-events-none absolute inset-0 h-full w-full"
+  hidden></canvas>
+
+<script>
+  const SNOW_LAST_DAY = new Date(2027, 0, 7).getTime(); // local midnight after 2027-01-06
+  const canvas = document.querySelector<HTMLCanvasElement>("canvas[data-snow]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (canvas && Date.now() < SNOW_LAST_DAY && !reduce.matches) {
+    const start = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx || reduce.matches) return;
+      canvas.hidden = false;
+      let w = 0;
+      let h = 0;
+      let flakes: { x: number; y: number; r: number; vy: number; ph: number; a: number }[] = [];
+      let raf = 0;
+      let last = 0;
+      const size = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.clientWidth;
+        h = canvas.clientHeight;
+        canvas.width = Math.max(1, Math.round(w * dpr));
+        canvas.height = Math.max(1, Math.round(h * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.max(18, Math.min(44, Math.round((w * h) / 22000)));
+        flakes = Array.from({ length: n }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 0.8 + Math.random() * 1.8,
+          vy: 9 + Math.random() * 14, // px per second, slow
+          ph: Math.random() * Math.PI * 2,
+          a: 0.25 + Math.random() * 0.4,
+        }));
+      };
+      const frame = (t: number) => {
+        const dt = last ? Math.min((t - last) / 1000, 0.1) : 0;
+        last = t;
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy * dt;
+          f.ph += dt * 0.6;
+          const x = f.x + Math.sin(f.ph) * 8;
+          if (f.y > h + 4) {
+            f.y = -4;
+            f.x = Math.random() * w;
+          }
+          const g = ctx.createRadialGradient(x, f.y, 0, x, f.y, f.r * 1.6);
+          g.addColorStop(0, `rgba(255,255,255,${f.a})`);
+          g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(x, f.y, f.r * 1.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        raf = requestAnimationFrame(frame);
+      };
+      const run = () => {
+        if (!raf && !document.hidden && !reduce.matches) {
+          last = 0;
+          raf = requestAnimationFrame(frame);
+        }
+      };
+      const stop = () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      };
+      size();
+      new ResizeObserver(size).observe(canvas);
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : run()));
+      reduce.addEventListener("change", () => {
+        if (reduce.matches) {
+          stop();
+          canvas.hidden = true;
+        } else {
+          canvas.hidden = false;
+          run();
+        }
+      });
+      run();
+    };
+    const idle = () => ("requestIdleCallback" in window ? (window as any).requestIdleCallback(start, { timeout: 3000 }) : setTimeout(start, 1200));
+    if (document.readyState === "complete") idle();
+    else window.addEventListener("load", idle, { once: true });
+  }
+</script>
