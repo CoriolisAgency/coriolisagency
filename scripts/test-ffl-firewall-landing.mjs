@@ -144,7 +144,7 @@ const copyStrings = [
   "is bot and scraper mitigation powered by network sensors and automatic updates, and it runs once you keep it on and your dealer embed script is checking in with Coriolis.",
   " screens checkout orders and holds the risky ones for you to review.",
   "For FFL dealers running WooCommerce. The price is a flat $79 a month, whether or not you turn on",
-  "It screens card orders on high-value optics, with firearms orders handled too, and holds the risky ones for you to review. You make the call on every held order.",
+  "Scores every checkout order against the fraud rules and puts the risky ones on hold with the reasons spelled out, so you approve or mark each one as fraud.",
   "Checks each cart item's UPC against the shipping ZIP at checkout. Restricted items come out of the cart with a note to the shopper, or get flagged for your review.",
   "Monitors, detects, and blocks abusive bots, scrapers, and AI agents on your store with rate limits, header checks, honeypots, and card-testing checks.",
   "Bot and scraper control",
