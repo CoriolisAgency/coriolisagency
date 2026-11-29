@@ -1,0 +1,14 @@
+﻿import fs from "node:fs";
+import assert from "node:assert/strict";
+const comp = fs.readFileSync("src/components/SnowHero.astro", "utf8");
+const home = fs.readFileSync("src/pages/index.astro", "utf8");
+assert.ok(home.includes('import SnowHero from "../components/SnowHero.astro"'), "home imports SnowHero");
+assert.equal(home.split("<SnowHero />").length - 1, 1, "SnowHero is mounted once, on the home hero only");
+assert.ok(home.indexOf("<SnowHero />") < home.indexOf('class="relative mx-auto grid w-full max-w-7xl'), "canvas sits before (behind) the hero content");
+assert.match(comp, /pointer-events-none absolute inset-0/, "canvas never takes pointer events or layout space");
+assert.match(comp, /prefers-reduced-motion: reduce/, "reduced-motion path");
+assert.match(comp, /new Date\(2027, 0, 7\)/, "auto-off after 2027-01-06");
+assert.match(comp, /visibilitychange/, "pauses when the tab is hidden");
+assert.match(comp, /requestIdleCallback/, "starts after load and idle");
+assert.doesNotMatch(comp, /import .* from ["'][^."/]/, "no new dependency");
+console.log("ok  ca-snow: component, mount, reduced motion, expiry, visibility, idle start");
