@@ -540,7 +540,7 @@ if (fs.existsSync(dist)) {
   assert.ok(html.includes(`data-file="/${fflfwZip()}"`), "gate serves the zip FFLFW_V1_LIVE picks");
   assert.doesNotMatch(html, /data-fflfw-ea-gate/);
   assert.doesNotMatch(html, /data-early-access/);
-  assert.doesNotMatch(html, /free/i, "no free anywhere on the built /ffl-firewall page");
+  assert.doesNotMatch(html.replace(/<aside[^>]*data-promo-bar[\s\S]*?<\/aside>/, ""), /free/i, "no free anywhere on the built /ffl-firewall page (the sitewide promo bar is exempt; CA-TOPBAR-FFL-FILTERS)");
   assert.doesNotMatch(html, /github\.com\/CoriolisAgency\/ffl-firewall/);
   // The zip ships with the site, byte for byte (sha256 of ffl-firewall 0.1.3).
   const fwZip = fs.readFileSync(path.join(dist, "downloads", "ffl-firewall-0.1.3.zip"));
