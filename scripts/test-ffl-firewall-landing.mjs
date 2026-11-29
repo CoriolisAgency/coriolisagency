@@ -103,7 +103,7 @@ assert.ok(landingBody.includes("Bot Defense"), "landing source names Bot Defense
 for (const n of ["Bot Defense", "State Compliance", "Fraud Detection"]) assert.ok(page.includes(`<FflFwName n="${n}" />`), `service name ${n}`);
 {
   const fwn = read("src/components/FflFwName.astro");
-  assert.ok(fwn.includes("<b>FFL</b>&nbsp;Firewall") && fwn.includes("&nbsp;·&nbsp;"), "name lockup uses non-breaking spaces (State Compliance-LEAD)");
+  assert.ok(fwn.includes("<b>FFL</b>&nbsp;Firewall") && !fwn.includes("&nbsp;·&nbsp;"), "name renders the feature name only, no FFL Firewall prefix (QC drop-fflfw-chip)");
   assert.ok(fwn.includes('n.replace(/ /g, "\\u00A0")') && /\.fwn \{ white-space: nowrap; \}/.test(fwn), "service name never wraps");
 }
 // CA-FFLFW-H1-PEACE follow-up: hero console is State Law Compliance (OVERWATCH), Fraud Detection (PICKET), Bot & AI Defense (DEFENDER).
@@ -142,7 +142,7 @@ for (const n of ["Bot Defense", "State Compliance", "Fraud Detection"]) assert.o
 const copyStrings = [
   "checks each cart item's UPC against the shipping ZIP at checkout and removes or flags restricted items.",
   "is bot and scraper mitigation powered by network sensors and automatic updates, and it runs once you keep it on and your dealer embed script is checking in with Coriolis.",
-  " is our service for card orders on high-value optics.",
+  " screens checkout orders and holds the risky ones for you to review.",
   "For FFL dealers running WooCommerce. The price is a flat $79 a month, whether or not you turn on",
   "It screens card orders on high-value optics, with firearms orders handled too, and holds the risky ones for you to review. You make the call on every held order.",
   "Checks each cart item's UPC against the shipping ZIP at checkout. Restricted items come out of the cart with a note to the shopper, or get flagged for your review.",
@@ -334,11 +334,10 @@ assert.doesNotMatch(terms, /^\s*noindex\s*$/m, "terms page must not pass noindex
 assert.ok(terms.includes("FFL Firewall terms"));
 assert.ok(terms.includes("Effective the day FFL Firewall billing launches."));
 assert.ok(terms.includes("Who provides FFL Firewall"));
-assert.ok(terms.includes("FFL Firewall is a managed security service for FFL dealers, provided by Coriolis, LLC and delivered as a WooCommerce plugin. It includes three services: FFL Firewall · ACTIVE DEFENSE, FFL Firewall · OVERWATCH and FFL Firewall · RECON. If you have a question about these terms or about the plugin, write to Coriolis support at support@coriolisagency.com."));
+assert.ok(terms.includes("FFL Firewall is a managed security service for FFL dealers, provided by Coriolis, LLC and delivered as a WooCommerce plugin. It includes three services: State Compliance, Fraud Detection and Bot Defense. If you have a question about these terms or about the plugin, write to Coriolis support at support@coriolisagency.com."));
 assert.ok(terms.includes("a managed security service for FFL dealers, provided by Coriolis, LLC and delivered as a WooCommerce plugin. It includes three services:"), "terms carry the locked positioning");
-for (const n of ["ACTIVE DEFENSE", "OVERWATCH", "RECON"]) assert.ok(terms.includes("FFL Firewall \u00b7 " + n), "terms name " + n);
 assert.doesNotMatch(terms, /checkout plugin/i, "terms do not call it a checkout plugin");
-assert.doesNotMatch(terms, /forever|compliance|compliant/i, "terms positioning has no forever/compliance");
+assert.doesNotMatch(terms.split("State Compliance").join(""), /forever|compliance|compliant/i, "terms positioning has no forever/compliance (the State Compliance name is the only allowed hit)");
 assert.ok(terms.includes("FFL Firewall costs $79 a month, and your first month is charged the day you sign up, with no trial period."));
 // FFLFW-CRAWLER-GRACE: Brandy's grace sentence (Karp, 2026-11-23 12:18 PM ET), before the cancel sentence, which stays.
 assert.ok(terms.includes("You're charged monthly in advance, by card, through Stripe Checkout. If a monthly payment fails, the checks keep running for 7 days from the day it failed; if it's still unpaid after that, they stop until you pay, and they start again once you do. You can cancel at any time; when you do, the checks keep running until the end of the month you've already paid for"));
@@ -455,8 +454,8 @@ const FINAL_LANDING = {
   "FFLFW_L10_AD_SERVICE_ON": "You keep it on at the first-open screen. With an active license, it then connects the site key made when you bought FFL Firewall and adds the dealer embed script for you, and from then on it keeps watching the traffic coming into your store. It blocks only while your license is active and your dealer embed script has checked in with Coriolis in the last 24 hours.",
   "FFLFW_L10_ACTIVATION_INTRO": "The first time you open the FFL Firewall page, a one-time screen asks you to choose Keep Bot Defense on or Switch off Bot Defense. Your site key is made when you buy FFL Firewall; with an active license, the plugin connects that key to your store and takes care of the dealer embed script, and the service keeps watching from there.",
   "FFLFW_L10_STEP2_TITLE": "Read what it sends",
-  "FFLFW_L10_STEP2_BODY": "The first-open screen shows what FFL Firewall · Bot Defense sends to Coriolis, LLC, before you choose. With an active license, the plugin picks up the site key made at checkout and connects it to your store, so there's nothing to copy. If you already have a site key, you can still paste it into the Site key field on the FFL Firewall · Bot Defense tab, and a pasted key is the one the plugin uses.",
-  "FFLFW_L10_FAQ_AD_OFF_LEAD": "The first time you open the FFL Firewall page, a one-time screen asks you to keep it on or switch it off, and you can change that later from the FFL Firewall · Bot Defense tab. Your plugin dashboard marks it active while its dealer embed check-in is current.",
+  "FFLFW_L10_STEP2_BODY": "The first-open screen shows what Bot Defense sends to Coriolis, LLC, before you choose. With an active license, the plugin picks up the site key made at checkout and connects it to your store, so there's nothing to copy. If you already have a site key, you can still paste it into the Site key field on the Bot Defense tab, and a pasted key is the one the plugin uses.",
+  "FFLFW_L10_FAQ_AD_OFF_LEAD": "The first time you open the FFL Firewall page, a one-time screen asks you to keep it on or switch it off, and you can change that later from the Bot Defense tab. Your plugin dashboard marks it active while its dealer embed check-in is current.",
   "FFLFW_L10_SETUP_LINK": "Read the setup guide"
 };
 const FINAL_SETUP = {
@@ -466,15 +465,15 @@ const FINAL_SETUP = {
   "FFLFW_SETUP_H1": "Set up FFL Firewall on your WooCommerce store",
   "FFLFW_SETUP_INTRO": "This guide is for FFL dealers who sell on WooCommerce. Setup is five short steps in your WordPress dashboard: install the plugin, add your license, then switch on each service and choose your settings.",
   "FFLFW_SETUP_S1_TITLE": "Install the plugin",
-  "FFLFW_SETUP_S1_BODY": "Download the FFL Firewall zip from the FFL Firewall page, then in WordPress go to Plugins > Add New > Upload Plugin, choose the zip, install it and click Activate. Until you add a license the plugin doesn't check real carts, but the built-in demo lets you run 10 test checks on a UPC and zip so you can see how it works. The first time you open WooCommerce > FFL Firewall, a screen shows what FFL Firewall · Bot Defense sends and keeps, and you choose Keep Bot Defense on or Switch off Bot Defense before the page opens.",
+  "FFLFW_SETUP_S1_BODY": "Download the FFL Firewall zip from the FFL Firewall page, then in WordPress go to Plugins > Add New > Upload Plugin, choose the zip, install it and click Activate. Until you add a license the plugin doesn't check real carts, but the built-in demo lets you run 10 test checks on a UPC and zip so you can see how it works. The first time you open WooCommerce > FFL Firewall, a screen shows what Bot Defense sends and keeps, and you choose Keep Bot Defense on or Switch off Bot Defense before the page opens.",
   "FFLFW_SETUP_S2_TITLE": "Add your license",
-  "FFLFW_SETUP_S2_BODY": "FFL Firewall is $79 a month, with unlimited FFL Firewall · State Compliance checks, FFL Firewall · Fraud Detection, FFL Firewall · Bot Defense and every service included. After you buy, your license key arrives by email; in WordPress, go to WooCommerce > FFL Firewall, open the License tab, paste the key and click Check key.",
-  "FFLFW_SETUP_S3_TITLE": "Switch on FFL Firewall · State Compliance",
-  "FFLFW_SETUP_S3_BODY": "On the FFL Firewall · State Compliance tab, switch the check on and choose your roster setting, which starts as allow and flag. From then on every order is checked at checkout, on both the classic checkout and the WooCommerce Blocks checkout, and the results show up in the cart and on the order.",
-  "FFLFW_SETUP_S4_TITLE": "Check that FFL Firewall · Bot Defense is on",
-  "FFLFW_SETUP_S4_BODY": "FFL Firewall · Bot Defense switches on when you install the plugin. With an active license, the plugin connects the site key made when you bought FFL Firewall to this store and adds the dealer embed script, so you don't have to copy anything (a site key you paste in yourself still works and takes priority). Click Check for script to confirm it's on your pages; the dashboard shows the service as active once the dealer embed script has been seen in the last 24 hours.",
+  "FFLFW_SETUP_S2_BODY": "FFL Firewall is $79 a month, with unlimited State Compliance checks, Fraud Detection, Bot Defense and every service included. After you buy, your license key arrives by email; in WordPress, go to WooCommerce > FFL Firewall, open the License tab, paste the key and click Check key.",
+  "FFLFW_SETUP_S3_TITLE": "Switch on State Compliance",
+  "FFLFW_SETUP_S3_BODY": "On the State Compliance tab, switch the check on and choose your roster setting, which starts as allow and flag. From then on every order is checked at checkout, on both the classic checkout and the WooCommerce Blocks checkout, and the results show up in the cart and on the order.",
+  "FFLFW_SETUP_S4_TITLE": "Check that Bot Defense is on",
+  "FFLFW_SETUP_S4_BODY": "Bot Defense switches on when you install the plugin. With an active license, the plugin connects the site key made when you bought FFL Firewall to this store and adds the dealer embed script, so you don't have to copy anything (a site key you paste in yourself still works and takes priority). Click Check for script to confirm it's on your pages; the dashboard shows the service as active once the dealer embed script has been seen in the last 24 hours.",
   "FFLFW_SETUP_S5_TITLE": "Choose your shared reputation feed setting",
-  "FFLFW_SETUP_S5_BODY": "The shared reputation feed lets FFL Firewall stores warn each other about bots: your store reports the bots it catches as salted hashes of their IP addresses, IPv6 networks and user agents, with no shopper names, emails, orders or payment details, and gets back a list of bots other stores have reported. On a new install it's on by default while FFL Firewall · Bot Defense is on and the license is active. A store that already had FFL Firewall keeps its saved choice, and if it never made one, the feed stays off until you switch it on. You can switch it on or off any time in the Shared reputation feed section. While FFL Firewall · Bot Defense is on, the dealer embed script also sends gunsearchengine.com, which is operated by Coriolis, LLC, details of each visit, including the pages and products your visitors view and any email address they enter in the dealer search; the FFL Firewall terms explain what it keeps.",
+  "FFLFW_SETUP_S5_BODY": "The shared reputation feed lets FFL Firewall stores warn each other about bots: your store reports the bots it catches as salted hashes of their IP addresses, IPv6 networks and user agents, with no shopper names, emails, orders or payment details, and gets back a list of bots other stores have reported. On a new install it's on by default while Bot Defense is on and the license is active. A store that already had FFL Firewall keeps its saved choice, and if it never made one, the feed stays off until you switch it on. You can switch it on or off any time in the Shared reputation feed section. While FFL Firewall · Bot Defense is on, the dealer embed script also sends gunsearchengine.com, which is operated by Coriolis, LLC, details of each visit, including the pages and products your visitors view and any email address they enter in the dealer search; the FFL Firewall terms explain what it keeps.",
   "FFLFW_SETUP_UPDATES_TITLE": "Keep it up to date",
   "FFLFW_SETUP_UPDATES_BODY": "New FFL Firewall versions show up on the WordPress Plugins screen like any other plugin update, so you can update with one click.",
   "FFLFW_SETUP_HELP_TITLE": "Help with setup",
@@ -528,7 +527,7 @@ if (fs.existsSync(dist)) {
   assert.match(setupHtml, /<meta name="robots" content="noindex, nofollow"/);
   const setupBody = setupHtml.slice(setupHtml.indexOf("data-fflfw-setup"), setupHtml.indexOf("</article>", setupHtml.indexOf("data-fflfw-setup")));
   assert.ok(setupBody.length > 0, "setup guide body found");
-  assert.doesNotMatch(setupBody.split("The shared reputation feed lets FFL Firewall stores warn each other about bots: your store reports the bots it catches as salted hashes of their IP addresses, IPv6 networks and user agents, with no shopper names, emails, orders or payment details, and gets back a list of bots other stores have reported. On a new install it's on by default while FFL Firewall · Bot Defense is on and the license is active. A store that already had FFL Firewall keeps its saved choice, and if it never made one, the feed stays off until you switch it on. You can switch it on or off any time in the Shared reputation feed section. While FFL Firewall · Bot Defense is on, the dealer embed script also sends gunsearchengine.com, which is operated by Coriolis, LLC, details of each visit, including the pages and products your visitors view and any email address they enter in the dealer search; the FFL Firewall terms explain what it keeps.").join(""), /GunSearch|\bGSE\b|Orchid|eState/i, "setup guide body names no vendor (site chrome excluded)");
+  assert.doesNotMatch(setupBody.split("The shared reputation feed lets FFL Firewall stores warn each other about bots: your store reports the bots it catches as salted hashes of their IP addresses, IPv6 networks and user agents, with no shopper names, emails, orders or payment details, and gets back a list of bots other stores have reported. On a new install it's on by default while Bot Defense is on and the license is active. A store that already had FFL Firewall keeps its saved choice, and if it never made one, the feed stays off until you switch it on. You can switch it on or off any time in the Shared reputation feed section. While FFL Firewall · Bot Defense is on, the dealer embed script also sends gunsearchengine.com, which is operated by Coriolis, LLC, details of each visit, including the pages and products your visitors view and any email address they enter in the dealer search; the FFL Firewall terms explain what it keeps.").join(""), /GunSearch|\bGSE\b|Orchid|eState/i, "setup guide body names no vendor (site chrome excluded)");
   assert.equal((readBuilt(dist, "ffl-firewall", "index.html").match(/data-setup-link/g) ?? []).length, 1, "landing links the setup guide once");
   const html = readBuilt(dist, "ffl-firewall", "index.html");
   if (fflfwLandingNoindex()) assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
@@ -587,7 +586,7 @@ if (fs.existsSync(dist)) {
   const mainEnd = html.indexOf("data-fflf-dl-gate", mainStart);
   assert.ok(mainStart !== -1 && mainEnd > mainStart, "landing body found");
   const text = html.slice(mainStart, mainEnd).replace(/<(script|style)[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, " ");
-  for (const n of ["Bot Defense", "State Compliance", "Fraud Detection"]) assert.ok(text.includes(`FFL Firewall · ${n}`), `built page names FFL Firewall · ${n}`);
+  for (const n of ["Bot Defense", "State Compliance", "Fraud Detection"]) assert.ok(text.includes(n), `built page names ${n}`);
   for (const [k, v] of Object.entries(FINAL_LANDING)) assert.ok(text.includes(v), `built /ffl-firewall ships ${k} verbatim`);
   const setupText = setupBody.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&#39;|&#x27;/g, "'").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/\s+/g, " ");
   for (const [k, v] of Object.entries(FINAL_SETUP)) {

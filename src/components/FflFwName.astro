@@ -1,13 +1,12 @@
 ---
-/** Service name, always "FFL Firewall · NAME" (S5F, Brandy's v2 landing mock). */
+/** Feature name only ("State Compliance", "Fraud Detection", "Bot Defense"). QC drop-fflfw-chip: the "FFL Firewall ·" prefix is gone. */
 interface Props {
   n?: string;
 }
 const { n } = Astro.props;
 ---
-<span class="fwn"><b>FFL</b>&nbsp;Firewall{n && <><i class="dot">&nbsp;·&nbsp;</i><b>{n.replace(/ /g, "\u00A0")}</b></>}</span>
+<span class="fwn">{n ? n.replace(/ /g, "\u00A0") : <><b>FFL</b>&nbsp;Firewall</>}</span>
 <style>
   .fwn { white-space: nowrap; }
   .fwn b { font-weight: 700; }
-  .fwn .dot { color: #E53E3E; font-style: normal; font-weight: 700; }
 </style>
