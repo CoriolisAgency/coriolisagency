@@ -16,8 +16,9 @@ assert.doesNotMatch(nav, /gunsearchengine/i, "no GunSearchEngine.com header item
 assert.doesNotMatch(nav, /website-plans[^}]*external/, "Website Plans is not external (same tab)");
 const chrome = read("src/components/SiteChrome.astro");
 assert.equal([...chrome.matchAll(/MAIN_NAV\.map\(/g)].length, 2, "desktop nav and mobile drawer both read MAIN_NAV");
-assert.match(chrome, /label:\s*"GunSearchEngine\.com"/, "footer family GunSearchEngine.com link stays (D-N3/D-N4)");
-ok("nav: Website Plans in MAIN_NAV, no GSE header item, footer family link stays");
+// Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12) supersedes D-N3/D-N4: the footer family links are gone.
+assert.doesNotMatch(chrome, /GunSearchEngine\.com|gunsearchengine\.com|GunStoreGame|fflintel/i, "footer family links (GSE, GunStoreGame, FFLIntel) removed");
+ok("nav: Website Plans in MAIN_NAV, no GSE header item, no footer family links");
 
 // 2. Shared components: both pages import and render them, and ecommerce.astro no longer carries its own copies.
 const eco = read("src/pages/ecommerce.astro");
@@ -99,9 +100,10 @@ if (fs.existsSync(dist)) {
       assert.equal((chunk.match(/bg-\[#c8960c\]/g) ?? []).length, 1, `${name} ${where}: only Website Plans is yellow`);
       assert.doesNotMatch(chunk, /FFL Plugins|>\s*News\s*</, `${name} ${where}: no FFL Plugins or News link`);
     }
-    assert.match(footer, />FFL Plugins<\/a>/, `${name} footer carries FFL Plugins (its href is pinned in test-ffl-filters-download.mjs)`);
+    // Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): FFL Plugins reads FFL Filters; the family links (GSE, GunStoreGame, FFLIntel) left the footer.
+    assert.match(footer, />FFL Filters<\/a>/, `${name} footer carries FFL Filters (its href is pinned in test-ffl-filters-download.mjs)`);
     assert.match(footer, /<a href="\/press"[^>]*>News<\/a>/, `${name} footer links News to /press`);
-    assert.match(html, /href="https:\/\/www\.gunsearchengine\.com\/"/, `${name}: footer GSE link stays`);
+    assert.doesNotMatch(footer, /gunsearchengine\.com|gunstoregame\.com|fflintel\.com/, `${name}: footer family links removed`);
   }
   // The shared blocks are byte-identical on both pages (only the plans heading tag differs: h1 here, h2 on /ecommerce).
   const block = (html, id, endId) => {

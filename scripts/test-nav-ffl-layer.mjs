@@ -82,7 +82,8 @@ assert.match(chrome, /const outlineDesktop =\s*"[^"]*border-zinc-500 bg-transpar
 assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Website Plans CTA in desktop and drawer");
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
-assert.match(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Plugins<\/a>/, "footer links FFL Plugins to ffl-filters");
+// Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): the footer row's FFL Plugins link is now FFL Filters (same ffl-filters target).
+assert.match(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Filters<\/a>/, "footer links FFL Filters to ffl-filters");
 assert.match(chrome, /<a href=\{withBase\("press"\)\} class="hover:text-sky-300">News<\/a>/, "footer links News to /press");
 
 const bannedCopy =
@@ -147,21 +148,38 @@ assert.match(consoleSrc, /\[SEO tools for gun stores\]\(\/ffl-seo\)/);
 assert.doesNotMatch(navSrc, /newTab/);
 assert.doesNotMatch(chrome, /newTab/);
 
-// Footer: product line + exactly three family links.
-assert.doesNotMatch(chrome, /2aBetsy|Betsy Live|FFL Accelerator|Demand Intelligence|AI Studio/);
-const familyBlock = chrome.slice(chrome.indexOf("const family = ["), chrome.indexOf("] as const;", chrome.indexOf("const family = [")));
-assert.deepEqual([...familyBlock.matchAll(/label:\s*"([^"]+)"/g)].map((m) => m[1]), ["GunSearchEngine.com", "GunStoreGame.com", "FFLIntel"]);
-assert.deepEqual([...familyBlock.matchAll(/href:\s*"([^"]+)"/g)].map((m) => m[1]), ["https://www.gunsearchengine.com/", "https://www.gunstoregame.com/", "https://fflintel.com/"]);
-assert.match(chrome, />FFL Ecommerce<\/a>/);
-assert.match(chrome, /<a href=\{withBase\("ffl-analytics"\)\} class="hover:text-sky-300">FFL Analytics<\/a>/);
-// OPS-34 (2026-10-08-homepage-clients-footer): footer row is exactly "FFL Ecommerce Â· Gun Store POS Â· FFL Analytics", same tab;
-// the FFL Search Console footer link is gone (the page stays live).
-assert.match(chrome, /<a href=\{withBase\("gun-store-pos"\)\} class="hover:text-sky-300">Gun Store POS<\/a>/);
-assert.doesNotMatch(chrome, /withBase\("ffl-search-console"\)/);
+// Footer (CA-FOOTER-PRODUCT-LINKS, Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12)). Supersedes OPS-34's same-tab three-item row,
+// the family links (GunSearchEngine.com, GunStoreGame.com, FFLIntel) and the CA-VOICE-P1 FFL Analytics / FFL Messenger footer links.
 {
-  const row = chrome.slice(chrome.indexOf(">FFL Ecommerce</a>") - 200, chrome.indexOf(">FFL Analytics</a>") + 20);
-  assert.deepEqual([...row.matchAll(/>([^<>{}]+)<\/a>/g)].map((m) => m[1]), ["FFL Ecommerce", "Gun Store POS", "FFL Analytics"]);
-  assert.doesNotMatch(row, /target=/);
+  const footer = chrome.slice(chrome.indexOf("<footer"), chrome.indexOf("</footer>") + 9);
+  assert.ok(footer.length > 9, "footer found");
+  const rowAt = footer.indexOf("data-footer-row");
+  const row = footer.slice(footer.lastIndexOf("<nav", rowAt), footer.indexOf("</nav>", rowAt) + 6);
+  const anchors = [...row.matchAll(/<a\b([^>]*)>([^<>{}]+)<\/a>/g)].map((m) => ({ attrs: m[1], label: m[2] }));
+  assert.deepEqual(anchors.slice(0, 5).map((a) => a.label), ["FFL Ecommerce", "Gun Store POS", "FFL Filters", "FFL Accelerator", "FFL Firewall"], "footer product row: five labels in order");
+  assert.match(anchors[0].attrs, /href=\{withBase\("ecommerce"\)\}/);
+  assert.match(anchors[1].attrs, /href=\{withBase\("gun-store-pos"\)\}/);
+  assert.match(anchors[2].attrs, /href=\{withBase\("ffl-filters"\)\}/);
+  assert.match(anchors[3].attrs, /href="https:\/\/fflaccelerator\.com"/);
+  assert.match(anchors[4].attrs, /href="https:\/\/fflfirewall\.com"/);
+  for (const a of anchors.slice(0, 3)) assert.doesNotMatch(a.attrs, /target=|rel=/, `${a.label} opens in the same tab`);
+  for (const a of anchors.slice(3, 5)) {
+    assert.match(a.attrs, /target="_blank"/, `${a.label} opens in a new tab`);
+    assert.match(a.attrs, /rel="noopener"/, `${a.label} carries rel=noopener`);
+  }
+  assert.deepEqual(anchors.filter((a) => /target=/.test(a.attrs)).map((a) => a.label), ["FFL Accelerator", "FFL Firewall"], "only FFL Accelerator and FFL Firewall open a new tab");
+  assert.deepEqual(anchors.slice(5).map((a) => a.label), ["Case studies", "News", "Stack", "Privacy", "Master Services Agreement"], "all other footer links share the one row");
+  assert.equal([...footer.matchAll(/<a\b/g)].length, anchors.length, "every footer link sits in the one row");
+  // Centered, one row from lg up (wraps, centered, below lg).
+  assert.match(footer, /class="[^"]*\bitems-center\b[^"]*\btext-center\b[^"]*"\s*data-footer-centered/, "footer content is centered");
+  assert.match(row, /class="[^"]*\bjustify-center\b[^"]*\blg:flex-nowrap\b[^"]*"/, "footer row is centered and one row on desktop");
+  assert.doesNotMatch(footer, /lg:justify-between/, "no split left/right footer layout");
+  // The three removed links stay gone.
+  assert.doesNotMatch(chrome, /gunsearchengine\.com|gunstoregame|fflintel|GunStoreGame|FFLIntel|const family = \[/i, "family links removed from the footer");
+  assert.doesNotMatch(footer, /ffl-analytics|ffl-messenger|FFL Plugins|withBase\("ffl-search-console"\)/, "old footer items removed");
+  // The FFL Accelerator ban still holds everywhere in SiteChrome outside the footer row.
+  assert.doesNotMatch(chrome.replace(row, ""), /2aBetsy|Betsy Live|FFL Accelerator|Demand Intelligence|AI Studio/);
+  assert.doesNotMatch(chrome, /2aBetsy|Betsy Live|Demand Intelligence|AI Studio/);
 }
 
 // "Gun Search Engine" is now "GunSearchEngine.com" everywhere in src.
@@ -312,9 +330,8 @@ assert.ok(fs.existsSync(path.join(root, "public/images/ffl-demand-intelligence-s
   );
   assert.ok([...fflm.matchAll(/\(\/contact\?topic=ffl-messenger\)/g)].length >= 3);
   assert.doesNotMatch(navSrc, /ffl-messenger/);
-  // CA-VOICE-P1 batch 5 (#166) added one footer link; the header nav still must not carry it.
-  assert.equal([...chrome.matchAll(/ffl-messenger/g)].length, 1);
-  assert.match(chrome, /<a href=\{withBase\("ffl-messenger-enterprise"\)\} class="hover:text-sky-300">FFL Messenger<\/a>/);
+  // Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): the CA-VOICE-P1 (#166) FFL Messenger footer link is gone; neither header nor chrome links it.
+  assert.equal([...chrome.matchAll(/ffl-messenger/g)].length, 0);
   assert.match(home, /<LeadForm site="coriolisagency" defaultPillar="Ecommerce" \/>/);
   const talk = read("src/components/TalkSection.astro");
   assert.match(talk, /<LeadForm site="coriolisagency" defaultPillar=\{pillar\} \/>/);
