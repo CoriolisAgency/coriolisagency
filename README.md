@@ -67,7 +67,6 @@ Vercel `api/` functions 500 if they import **local** modules. Importing `@coriol
 | FFL monthly ladder + setup | **This site** `/ecommerce` |
 | $569 program story | [fflaccelerator.com](https://fflaccelerator.com) |
 | Setup checkout | `checkout.coriolisagency.com` |
-| Dealer sensor / free Betsy | [gunsearchagent.com](https://gunsearchagent.com) |
 | Shoppers + DI portal / demo | [gunsearchengine.com](https://www.gunsearchengine.com) |
 | Betsy character | [2abetsy.com](https://2abetsy.com) |
 | Company OS (internal) | `CoriolisAgency/coriolis` — not this repo |
