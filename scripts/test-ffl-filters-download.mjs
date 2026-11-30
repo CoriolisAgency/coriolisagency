@@ -394,12 +394,12 @@ if (fs.existsSync(dist)) {
     assert.doesNotMatch(drawer, /FFL Plugins/, `${rel} mobile nav must not carry FFL Plugins`);
     assert.doesNotMatch(header, /href="\/ffl-filters\/?"/, `${rel} desktop header must not link /ffl-filters`);
     assert.doesNotMatch(drawer, /href="\/ffl-filters\/?"/, `${rel} mobile nav must not link /ffl-filters`);
-    // CA-HEADER-NAV-CTA, relabelled by Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): the footer carries exactly one FFL Filters link to /ffl-filters.
+    // CA-HEADER-NAV-CTA footer link: relabelled by Paul's 10:09/10:11 AM ET lock, then removed by his 10:18 AM ET lock (2026-11-30, via Chief).
     // The site footer is the last <footer> (the Google reviews block can carry an earlier one).
     const footerAt = html.lastIndexOf("<footer");
     const footerOf = footerAt === -1 ? "" : html.slice(footerAt, html.indexOf("</footer>", footerAt) + 9);
-    assert.equal((footerOf.match(fflHref) ?? []).length, 1, `${rel} footer must carry exactly one FFL Filters link`);
-    assert.equal((footerOf.match(/href="\/ffl-filters\/?"/g) ?? []).length, 1, `${rel} footer must have exactly one /ffl-filters link`);
+    // Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): the footer no longer carries the FFL Filters link (requirement dropped; page-body checks below stay).
+    assert.equal((footerOf.match(/href="\/ffl-filters\/?"/g) ?? []).length, 0, `${rel} footer must not link /ffl-filters`);
     assert.doesNotMatch(header, fwHref, `${rel} desktop header must not link FFL Firewall`);
     assert.doesNotMatch(drawer, fwHref, `${rel} mobile nav must not link FFL Firewall`);
     assert.match(header, /<a\b[^>]*href="\/case-studies\/?"[^>]*>Case Studies<\/a>/, `${rel} desktop header missing Case Studies in the FFL Ecommerce dropdown`);
