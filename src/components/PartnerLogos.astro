@@ -31,6 +31,8 @@
  * linked to https://orchidadvisors.com in a new tab. The lockup carries its
  * tagline under the wordmark, so it gets its own display size (h-8 / sm:h-12)
  * to read at the same weight as MicroBiz POS and OtterText. In both loop tracks.
+ * CA-HOMEPAGE-PARTNERS-ORCHID size (Paul 2026-11-30 10:19 AM ET): "too big, reduce by
+ * 20%": Orchid only, 80% of the old size (h-[25.6px] / sm:h-[38.4px]).
  */
 import { withBase } from "../lib/base";
 
@@ -54,7 +56,7 @@ const PARTNERS: {
   { name: "UNUM", src: "partners/unum.png", width: 97, height: 96, href: "https://unumnow.com", imgClass: "h-16 w-auto opacity-70 brightness-0 invert sm:h-24" },
   { name: "FFL Filters", src: "partners/ffl-filters.svg", width: 129, height: 40, href: "ffl-filters" },
   { name: "FFL Firewall", src: "partners/ffl-firewall.svg", width: 139, height: 40 },
-  { name: "Orchid Advisors", src: "partners/orchid-advisors-logo-color.png", width: 213, height: 48, href: "https://orchidadvisors.com", alt: "Orchid Advisors", imgClass: "h-8 w-auto opacity-70 brightness-0 invert sm:h-12" },
+  { name: "Orchid Advisors", src: "partners/orchid-advisors-logo-color.png", width: 171, height: 38, href: "https://orchidadvisors.com", alt: "Orchid Advisors", imgClass: "h-[25.6px] w-auto opacity-70 brightness-0 invert sm:h-[38.4px]" },
 ];
 
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
