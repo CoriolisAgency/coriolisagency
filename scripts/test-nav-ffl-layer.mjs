@@ -82,8 +82,8 @@ assert.match(chrome, /const outlineDesktop =\s*"[^"]*border-zinc-500 bg-transpar
 assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Website Plans CTA in desktop and drawer");
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
-// Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): the footer row's FFL Plugins link is now FFL Filters (same ffl-filters target).
-assert.match(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Filters<\/a>/, "footer links FFL Filters to ffl-filters");
+// Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): FFL Filters left the footer (the ffl-filters page and its other links stay).
+assert.doesNotMatch(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Filters<\/a>/, "footer no longer links FFL Filters");
 assert.match(chrome, /<a href=\{withBase\("press"\)\} class="hover:text-sky-300">News<\/a>/, "footer links News to /press");
 
 const bannedCopy =
@@ -156,19 +156,20 @@ assert.doesNotMatch(chrome, /newTab/);
   const rowAt = footer.indexOf("data-footer-row");
   const row = footer.slice(footer.lastIndexOf("<nav", rowAt), footer.indexOf("</nav>", rowAt) + 6);
   const anchors = [...row.matchAll(/<a\b([^>]*)>([^<>{}]+)<\/a>/g)].map((m) => ({ attrs: m[1], label: m[2] }));
-  assert.deepEqual(anchors.slice(0, 5).map((a) => a.label), ["FFL Ecommerce", "Gun Store POS", "FFL Filters", "FFL Accelerator", "FFL Firewall"], "footer product row: five labels in order");
+  // Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): FFL Filters and Stack removed; four product links, then the rest.
+  assert.deepEqual(anchors.slice(0, 4).map((a) => a.label), ["FFL Ecommerce", "Gun Store POS", "FFL Accelerator", "FFL Firewall"], "footer product row: four labels in order");
   assert.match(anchors[0].attrs, /href=\{withBase\("ecommerce"\)\}/);
   assert.match(anchors[1].attrs, /href=\{withBase\("gun-store-pos"\)\}/);
-  assert.match(anchors[2].attrs, /href=\{withBase\("ffl-filters"\)\}/);
-  assert.match(anchors[3].attrs, /href="https:\/\/fflaccelerator\.com"/);
-  assert.match(anchors[4].attrs, /href="https:\/\/fflfirewall\.com"/);
-  for (const a of anchors.slice(0, 3)) assert.doesNotMatch(a.attrs, /target=|rel=/, `${a.label} opens in the same tab`);
-  for (const a of anchors.slice(3, 5)) {
+  assert.match(anchors[2].attrs, /href="https:\/\/fflaccelerator\.com"/);
+  assert.match(anchors[3].attrs, /href="https:\/\/fflfirewall\.com"/);
+  for (const a of anchors.slice(0, 2)) assert.doesNotMatch(a.attrs, /target=|rel=/, `${a.label} opens in the same tab`);
+  for (const a of anchors.slice(2, 4)) {
     assert.match(a.attrs, /target="_blank"/, `${a.label} opens in a new tab`);
     assert.match(a.attrs, /rel="noopener"/, `${a.label} carries rel=noopener`);
   }
   assert.deepEqual(anchors.filter((a) => /target=/.test(a.attrs)).map((a) => a.label), ["FFL Accelerator", "FFL Firewall"], "only FFL Accelerator and FFL Firewall open a new tab");
-  assert.deepEqual(anchors.slice(5).map((a) => a.label), ["Case studies", "News", "Stack", "Privacy", "Master Services Agreement"], "all other footer links share the one row");
+  assert.deepEqual(anchors.slice(4).map((a) => a.label), ["Case studies", "News", "Privacy", "Master Services Agreement"], "all other footer links share the one row");
+  assert.doesNotMatch(footer, /withBase\("stack"\)|>Stack<\/a>|withBase\("ffl-filters"\)|>FFL Filters<\/a>/, "Stack and FFL Filters are not footer links");
   assert.equal([...footer.matchAll(/<a\b/g)].length, anchors.length, "every footer link sits in the one row");
   // Centered, one row from lg up (wraps, centered, below lg).
   assert.match(footer, /class="[^"]*\bitems-center\b[^"]*\btext-center\b[^"]*"\s*data-footer-centered/, "footer content is centered");
