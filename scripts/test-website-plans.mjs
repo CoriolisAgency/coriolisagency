@@ -100,7 +100,7 @@ if (fs.existsSync(dist)) {
       assert.doesNotMatch(chunk, /FFL Plugins|>\s*News\s*</, `${name} ${where}: no FFL Plugins or News link`);
     }
     assert.match(footer, />FFL Plugins<\/a>/, `${name} footer carries FFL Plugins (its href is pinned in test-ffl-filters-download.mjs)`);
-    assert.match(footer, /<a href="\/press"[^>]*>Press<\/a>/, `${name} footer links Press`);
+    assert.match(footer, /<a href="\/press"[^>]*>News<\/a>/, `${name} footer links News to /press`);
     assert.match(html, /href="https:\/\/www\.gunsearchengine\.com\/"/, `${name}: footer GSE link stays`);
   }
   // The shared blocks are byte-identical on both pages (only the plans heading tag differs: h1 here, h2 on /ecommerce).

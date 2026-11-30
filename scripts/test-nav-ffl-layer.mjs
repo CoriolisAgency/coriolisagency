@@ -83,7 +83,7 @@ assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Website
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
 assert.match(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Plugins<\/a>/, "footer links FFL Plugins to ffl-filters");
-assert.match(chrome, /<a href=\{withBase\("press"\)\} class="hover:text-sky-300">Press<\/a>/, "footer keeps the Press link (News moved here)");
+assert.match(chrome, /<a href=\{withBase\("press"\)\} class="hover:text-sky-300">News<\/a>/, "footer links News to /press");
 
 const bannedCopy =
   /Gun Runner|Warlord|\bPOS\b|Betsy|\bGSA\b|GunSearchAgent/;
