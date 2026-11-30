@@ -89,8 +89,9 @@ const family = [
   data-promo-bar
   class="w-full border-b border-zinc-800/80 bg-[#1a2a44] px-4 py-2 text-center text-xs leading-snug text-zinc-200 text-balance [overflow-wrap:anywhere] sm:px-6 sm:text-sm print:hidden"
 >
-  <div class="mx-auto grid max-w-7xl">
-    <p class="col-start-1 row-start-1" data-promo-msg data-on="true">
+  <div class="mx-auto max-w-7xl">
+    <!-- QC-CA-TOPBAR (Paul 7:40 PM ET): no rotation. sm and up: both messages side by side with a middle dot. Below sm: the short FFLFirewall.com line only. -->
+    <p class="hidden sm:block" data-promo-msg>
       Download the{" "}
       <a
         href={withBase("ffl-filters")}
@@ -104,10 +105,24 @@ const family = [
         width="20"
         height="20"
         class="ml-1.5 inline-block h-[1.25em] w-[1.25em] align-[-0.25em]"
+      /><span class="mx-2" data-promo-sep>·</span>Secure your ecommerce eco-system with{" "}
+      <a
+        href="https://www.fflfirewall.com"
+        target="_blank"
+        rel="noopener"
+        class="rounded-sm font-semibold !text-[#c8960c] !underline !decoration-[#c8960c] underline-offset-2 hover:!text-[#e0a910] hover:!decoration-[#e0a910] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8960c]"
+        >FFLFirewall.com</a
+      ><img
+        src={withBase("brand/ffl-x/ffl-firewall-icon-small.svg")}
+        alt=""
+        aria-hidden="true"
+        width="20"
+        height="20"
+        class="ml-1.5 inline-block h-[1.25em] w-[1.25em] align-[-0.25em]"
       />
     </p>
-    <p class="col-start-1 row-start-1" data-promo-msg data-on="false" aria-hidden="true" inert>
-      Secure your ecommerce eco-system with{" "}
+    <p class="sm:hidden" data-promo-msg-short>
+      Secure your ecommerce with{" "}
       <a
         href="https://www.fflfirewall.com"
         target="_blank"
@@ -125,45 +140,6 @@ const family = [
     </p>
   </div>
 </aside>
-<style is:global>
-  [data-promo-msg] { transition: opacity 1.2s ease-in-out; }
-  [data-promo-msg][data-on="false"] { opacity: 0; pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { [data-promo-msg] { transition: none; } }
-</style>
-<script>
-  // Two top bar messages, slow cross fade. Reduced motion: message 1 stays, no rotation.
-  const bar = document.querySelector<HTMLElement>("[data-promo-bar]");
-  const msgs = bar ? Array.from(bar.querySelectorAll<HTMLElement>("[data-promo-msg]")) : [];
-  if (bar && msgs.length === 2) {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let cur = 0;
-    let held = false;
-    const show = (n: number) => {
-      msgs.forEach((m, k) => {
-        const on = k === n;
-        m.dataset.on = on ? "true" : "false";
-        m.setAttribute("aria-hidden", on ? "false" : "true");
-        if (on) m.removeAttribute("inert");
-        else m.setAttribute("inert", "");
-      });
-      cur = n;
-    };
-    const hold = () => { held = true; };
-    const release = () => { held = false; };
-    bar.addEventListener("mouseenter", hold);
-    bar.addEventListener("mouseleave", release);
-    bar.addEventListener("focusin", hold);
-    bar.addEventListener("focusout", release);
-    window.setInterval(() => {
-      if (reduce.matches) {
-        if (cur !== 0) show(0);
-        return;
-      }
-      if (held || document.hidden) return;
-      show(cur === 0 ? 1 : 0);
-    }, 7000);
-  }
-</script>
 
 <header
   class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[color-mix(in_srgb,#0a1220_94%,transparent)] backdrop-blur-md"
