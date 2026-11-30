@@ -79,6 +79,8 @@ export default defineConfig({
         // UNUM-RETAILER-WELCOME (Paul 2026-11-04 9:39 AM ET): unlinked, noindex, off the sitemap.
         !page.includes("/unum") &&
         !page.includes("/press/unum-partners-with-coriolis") &&
+        // ORCHID-FFLFW-PR-UNLISTED (Paul 2026-11-30 7:42 AM ET): unlisted release, noindex, off the sitemap.
+        !page.includes("/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security") &&
         // AGENCY-GROKBOT-NOINDEX (Paul via Chief 2026-11-05 6:02 PM ET): keep page, unlinked, noindex.
         !page.includes("/grok-bot-setup") &&
         // CA-FFLF-LEAD-RECEIVER: public lead-handoff page, noindex, off the sitemap.
