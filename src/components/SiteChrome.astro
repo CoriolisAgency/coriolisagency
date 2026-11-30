@@ -77,11 +77,6 @@ function active(slug: string) {
   return path === p || path.startsWith(p + "/");
 }
 
-const family = [
-  { href: "https://www.gunsearchengine.com/", label: "GunSearchEngine.com" },
-  { href: "https://www.gunstoregame.com/", label: "GunStoreGame.com" },
-  { href: "https://fflintel.com/", label: "FFLIntel" },
-] as const;
 ---
 
 <aside
@@ -545,58 +540,42 @@ const family = [
 </main>
 
 <footer class="border-t border-zinc-800/80 bg-[#070b12]">
+  <!-- CA-FOOTER-PRODUCT-LINKS: Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): centered, every footer link on one row from lg up, no family links. -->
   <div
-    class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:flex-row lg:items-start lg:justify-between"
+    class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 py-10 text-center sm:px-6"
+    data-footer-centered
   >
-    <div class="space-y-3 max-w-md">
-      <img
-        src={withBase(CANON.logo)}
-        alt={SITE.legalName}
-        width="215"
-        height="28"
-        class="box-content h-3.25 w-auto py-2.5"
-      />
-      <p class="text-sm text-zinc-400">
-        <a href={withBase("ecommerce")} class="hover:text-sky-300">FFL Ecommerce</a>
-        {" · "}
-        <a href={withBase("gun-store-pos")} class="hover:text-sky-300">Gun Store POS</a>
-        {" · "}
-        <a href={withBase("ffl-analytics")} class="hover:text-sky-300">FFL Analytics</a>
-        {" · "}
-        <a href={withBase("ffl-messenger-enterprise")} class="hover:text-sky-300">FFL Messenger</a>
-        {" · "}
-        <a href={withBase("ffl-filters")} class="hover:text-sky-300">FFL Plugins</a>
-      </p>
-      <p class="text-xs leading-relaxed text-zinc-500">
-        {SITE.legalName} · {SITE.origin}.
-      </p>
-      <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-500">
-        <a href={withBase("case-studies")} class="hover:text-sky-300">Case studies</a>
-        <a href={withBase("press")} class="hover:text-sky-300">News</a>
-        <a href={withBase("stack")} class="hover:text-sky-300">Stack</a>
-        <a href={withBase("privacy")} class="hover:text-sky-300">Privacy</a>
-        <a href={withBase("msa")} class="hover:text-sky-300"
-          >Master Services Agreement</a
-        >
-      </div>
-    </div>
+    <img
+      src={withBase(CANON.logo)}
+      alt={SITE.legalName}
+      width="215"
+      height="28"
+      class="box-content h-3.25 w-auto py-2.5"
+    />
     <nav
-      class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-zinc-400"
-      aria-label="Family"
+      class="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-2 text-sm text-zinc-400 lg:flex-nowrap lg:whitespace-nowrap"
+      aria-label="Footer"
+      data-footer-row
     >
-      {
-        family.map((item) => (
-          <a
-            href={item.href}
-            class="hover:text-sky-300"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      <a href={withBase("ecommerce")} class="hover:text-sky-300">FFL Ecommerce</a>
+      <span aria-hidden="true">·</span>
+      <a href={withBase("gun-store-pos")} class="hover:text-sky-300">Gun Store POS</a>
+      <span aria-hidden="true">·</span>
+      <a href={withBase("ffl-filters")} class="hover:text-sky-300">FFL Filters</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://fflaccelerator.com" class="hover:text-sky-300" target="_blank" rel="noopener">FFL Accelerator</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://fflfirewall.com" class="hover:text-sky-300" target="_blank" rel="noopener">FFL Firewall</a>
+      <span aria-hidden="true" class="text-zinc-700">|</span>
+      <a href={withBase("case-studies")} class="hover:text-sky-300">Case studies</a>
+      <a href={withBase("press")} class="hover:text-sky-300">News</a>
+      <a href={withBase("stack")} class="hover:text-sky-300">Stack</a>
+      <a href={withBase("privacy")} class="hover:text-sky-300">Privacy</a>
+      <a href={withBase("msa")} class="hover:text-sky-300">Master Services Agreement</a>
     </nav>
+    <p class="text-xs leading-relaxed text-zinc-500">
+      {SITE.legalName} · {SITE.origin}.
+    </p>
   </div>
   <p class="px-4 pb-6 text-center text-[11px] text-zinc-600">
     {

@@ -394,11 +394,11 @@ if (fs.existsSync(dist)) {
     assert.doesNotMatch(drawer, /FFL Plugins/, `${rel} mobile nav must not carry FFL Plugins`);
     assert.doesNotMatch(header, /href="\/ffl-filters\/?"/, `${rel} desktop header must not link /ffl-filters`);
     assert.doesNotMatch(drawer, /href="\/ffl-filters\/?"/, `${rel} mobile nav must not link /ffl-filters`);
-    // CA-HEADER-NAV-CTA: the footer carries exactly one FFL Plugins link to /ffl-filters.
+    // CA-HEADER-NAV-CTA, relabelled by Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): the footer carries exactly one FFL Filters link to /ffl-filters.
     // The site footer is the last <footer> (the Google reviews block can carry an earlier one).
     const footerAt = html.lastIndexOf("<footer");
     const footerOf = footerAt === -1 ? "" : html.slice(footerAt, html.indexOf("</footer>", footerAt) + 9);
-    assert.equal((footerOf.match(pluginsHref) ?? []).length, 1, `${rel} footer must carry exactly one FFL Plugins link`);
+    assert.equal((footerOf.match(fflHref) ?? []).length, 1, `${rel} footer must carry exactly one FFL Filters link`);
     assert.equal((footerOf.match(/href="\/ffl-filters\/?"/g) ?? []).length, 1, `${rel} footer must have exactly one /ffl-filters link`);
     assert.doesNotMatch(header, fwHref, `${rel} desktop header must not link FFL Firewall`);
     assert.doesNotMatch(drawer, fwHref, `${rel} mobile nav must not link FFL Firewall`);
@@ -414,8 +414,8 @@ if (fs.existsSync(dist)) {
     };
     orderIn(header, "desktop header");
     orderIn(drawer, "mobile nav");
-    // Strip the chrome and the footer's one FFL Plugins link so the checks below still catch any other /ffl-filters link.
-    return html.replace(header, "").replace(drawer, "").replace(footerOf, footerOf.replace(pluginsHref, "<!--ca-footer-ffl-plugins-->"));
+    // Strip the chrome and the footer's one FFL Filters link so the checks below still catch any other /ffl-filters link.
+    return html.replace(header, "").replace(drawer, "").replace(footerOf, footerOf.replace(fflHref, "<!--ca-footer-ffl-filters-->"));
   };
   // The /ffl-filters page itself also carries the header; confirm it, then keep the existing on-page checks.
   // Allow the page's own canonical href; still fail on any other non-header /ffl-filters link.
