@@ -23,6 +23,7 @@ const SKIP = new Set([
   "/case-studies/acme",
   "/unum",
   "/press/unum-partners-with-coriolis",
+  "/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",
   "/grok-bot-setup",
   // FFLFW-LANDING: noindex at launch, off the sitemap. FFLFW-LANDING-1-0: /ffl-firewall is dated once
   // FFLFW_V1_LIVE flips (src/lib/ffl-firewall-release.mjs); terms and the setup guide stay out.

@@ -1,0 +1,128 @@
+---
+/**
+ * /press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security
+ * ORCHID-FFLFW-PR-UNLISTED (Brandy copy 2026-11-30; Paul 7:42 AM ET via Chief: post it, no Press Room link yet).
+ * Own page file, same layout, metadata, hero figure and NewsArticle schema as the standalone releases.
+ * Unlisted: `hidden: true` in PRESS_POSTS keeps it off /press; off the sitemap (astro.config.mjs
+ * filter + gen-lastmod SKIP); noindex,nofollow. Body is release.md verbatim, placeholders included.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaRow from "../../components/CtaRow.astro";
+import { LINKS } from "../../lib/links";
+import { pressBySlug } from "../../lib/press";
+import { SITE, SITE_ORIGIN } from "../../lib/site";
+import { withBase } from "../../lib/base";
+
+const post = pressBySlug("orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security")!;
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
+const pageUrl = new URL(withBase(post.path), siteOrigin).href;
+const imageUrl = new URL(withBase(post.ogImagePath), siteOrigin).href;
+const heroPath = post.heroImagePath ?? post.ogImagePath;
+---
+
+<BaseLayout
+  title={`${post.title} | Coriolis Agency`}
+  description={post.dek}
+  path={post.path}
+  ogImagePath={post.ogImagePath}
+  ogType="article"
+  publishedTime={post.date}
+  noindex
+  extraJsonLd={[
+    {
+      "@type": "NewsArticle",
+      "@id": `${pageUrl}#article`,
+      headline: post.title,
+      description: post.dek,
+      datePublished: post.date,
+      dateModified: post.modified ?? post.date,
+      url: pageUrl,
+      image: imageUrl,
+      inLanguage: "en-US",
+      author: {
+        "@type": "Organization",
+        name: SITE.legalName,
+        url: LINKS.home,
+      },
+      publisher: { "@id": `${LINKS.home}/#organization` },
+      isPartOf: { "@id": `${pageUrl}#webpage` },
+    },
+  ]}
+>
+  <article class="border-b border-zinc-800/80 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="text-xs text-zinc-500">
+        <a href={withBase("press")} class="hover:text-sky-300">Press</a>
+        <span class="px-1.5">/</span>
+        Release
+      </p>
+      <p
+        class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold"
+      >
+        For immediate release
+      </p>
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl text-balance"
+      >
+        {post.title}
+      </h1>
+      <p class="mt-4 text-sm text-zinc-500">
+        {post.location}, {post.dateLabel}
+      </p>
+
+      <figure class="mt-8 overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <a href="https://fflfirewall.com/" target="_blank" rel="noopener noreferrer">
+          <picture>
+            <source srcset={withBase(heroPath.replace(/\.jpg$/, ".webp"))} type="image/webp" />
+            <img
+              src={withBase(heroPath)}
+              alt={post.imageAlt}
+              width="1600"
+              height="900"
+              class="w-full bg-[#F6F5F1] object-contain"
+            />
+          </picture>
+        </a>
+        <figcaption class="px-4 py-2 text-[11px] text-zinc-500">FFL Firewall and Orchid Advisors.</figcaption>
+      </figure>
+
+<div class="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-zinc-300">
+
+<p>Coriolis Agency today announced a partnership with <a href="https://orchidadvisors.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">Orchid Advisors</a>, which now supplies the state compliance data behind <a href="https://fflfirewall.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">FFLFirewall.com</a>, the WooCommerce plugin that gives firearms sellers State Compliance, Fraud Detection and Bot Defense from one screen. As part of the partnership, Orchid will also build an FFL Firewall plugin for its own ecommerce platform, so dealers who sell through Orchid can run the same protections.</p>
+
+<p>The data comes from Orchid eState, which checks state firearm and ammunition restrictions across 42,000 ZIP codes and is offered in partnership with NASGW. When a shopper reaches checkout, FFL Firewall's State Compliance feature checks each cart item's UPC against the shipping ZIP. Restricted items come out of the cart with a note to the shopper, or get flagged for the dealer's review, and every removal, notice and flag is written to the State Compliance log with the ZIP and the state.</p>
+
+<p>The other two protections run on the same license. Fraud Detection scores every checkout order against the fraud rules and puts the risky ones on hold with the reasons spelled out, so the dealer approves each one or marks it as fraud. Bot Defense monitors, detects and blocks abusive bots, scrapers and AI agents with rate limits, header checks, honeypots and card-testing checks, and stores in the shared reputation feed report the bots they catch so every store in the feed gets that list back. FFL Firewall is also endorsed by FFL Law.</p>
+
+<p>"Every FFL that sells online has to answer the same question at checkout, which is whether this item can legally ship to this ZIP code, and too many of them are still answering it with a spreadsheet and a gut feeling," said Paul Angell, Founder of Coriolis Agency. "Orchid's team lives and breathes firearm regulation, so when we built State Compliance into FFL Firewall we wanted their eState data behind it. And with Orchid building an FFL Firewall plugin for its own platform, the same protection reaches the dealers and manufacturers who sell through Orchid, not only the ones on WooCommerce."</p>
+
+<p>"[PLACEHOLDER: needs Orchid approval]," said [PLACEHOLDER: needs Orchid approval: speaker name and title, for example Jon Rydberg].</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">Pricing and availability</h2>
+
+<p>FFL Firewall is available now for WooCommerce at <a href="https://fflfirewall.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">FFLFirewall.com</a>. One flat price of $79 a month covers all three protections and unlimited State Compliance checks, billed monthly through Stripe, and dealers can cancel at any time. Dealers and manufacturers who want the details can also read the <a href="/ffl-firewall" class="font-medium !text-sky-400 hover:!underline underline-offset-2">FFL Firewall overview</a> on CoriolisAgency.com.</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">About Coriolis Agency</h2>
+
+<p>Coriolis Agency (Coriolis, LLC) builds, hosts, and supports WooCommerce websites for FFLs, gun stores, shooting ranges, and firearms brands. Founded by Paul Angell, who built and ran AmmoReady.com for nine years, the company delivers managed hosting, AIM POS and other register integrations, automated firearms dropshipping through FFL Cockpit, ecommerce security through FFL Firewall, and demand tools including <a href="https://gunsearchengine.com" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">GunSearchEngine.com</a>. Coriolis serves more than 100 clients and is a member of NSSF, FPC and GOA. Merchants own their sites, and there is no long-term contract. Visit <a href="https://www.coriolisagency.com" class="font-medium !text-sky-400 hover:!underline underline-offset-2">CoriolisAgency.com</a>.</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">About Orchid Advisors</h2>
+
+<p>[PLACEHOLDER: needs Orchid approval: Orchid boilerplate, with these public facts from orchidadvisors.com for Orchid to confirm or replace: ATF and FFL software and services for almost 15 years; products include the eBound FFL bound book and 4473, Orchid POS, Orchid eCommerce and Orchid eState; regulatory services led by Attorney Philip D. Milks. Learn more at orchidadvisors.com.]</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">Media Contact</h2>
+
+<p>Coriolis Agency<br><a href="mailto:support@coriolisagency.com" class="font-medium !text-sky-400 hover:!underline underline-offset-2">support@coriolisagency.com</a><br>Greenville, S.C.</p>
+
+</div>
+
+<p class="mt-10 text-xs leading-relaxed text-zinc-600">FFL Firewall helps dealers catch restricted items at checkout. Dealers are still responsible for what they ship, and this release is not legal advice. Coriolis does not file a 4473, run NICS, or replace the bound book.</p>
+    </div>
+  </article>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <CtaRow primary="contact" />
+    </div>
+  </section>
+</BaseLayout>

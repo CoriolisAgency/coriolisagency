@@ -23,6 +23,22 @@ export type PressPost = {
 
 export const PRESS_POSTS: PressPost[] = [
   {
+    // ORCHID-FFLFW-PR-UNLISTED (Paul 2026-11-30 7:42 AM ET via Chief): posted, not on /press yet.
+    slug: "orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",
+    path: "/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",
+    kicker: "Press release",
+    title: "Orchid Partners With FFLFirewall.com to Deliver Advanced Ecommerce Security for FFLs and Manufacturers",
+    dek: "Orchid Advisors supplies the eState data behind FFL Firewall's State Compliance checks and will build an FFL Firewall plugin for its own ecommerce platform.",
+    date: "2026-11-30",
+    dateLabel: "November 30, 2026",
+    location: "Greenville, S.C.",
+    ogImagePath: "brand/orchid-fflfw-pr-og-1200x630.jpg",
+    heroImagePath: "brand/orchid-fflfw-pr-hero-1600x900.jpg",
+    imageAlt:
+      "The FFL Firewall shield and the Orchid Advisors logo on a cream background, with the headline Orchid Partners With FFLFirewall.com.",
+    hidden: true,
+  },
+  {
     slug: "eggnog-sales-151-million-pounds-nog-wars",
     path: "/press/eggnog-sales-151-million-pounds-nog-wars",
     kicker: "News",
