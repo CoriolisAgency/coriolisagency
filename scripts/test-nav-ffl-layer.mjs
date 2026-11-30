@@ -161,7 +161,8 @@ assert.doesNotMatch(chrome, /newTab/);
   assert.match(anchors[0].attrs, /href=\{withBase\("ecommerce"\)\}/);
   assert.match(anchors[1].attrs, /href=\{withBase\("gun-store-pos"\)\}/);
   assert.match(anchors[2].attrs, /href="https:\/\/fflaccelerator\.com"/);
-  assert.match(anchors[3].attrs, /href="https:\/\/fflfirewall\.com"/);
+  // Chief 10:25 AM ET 11/30: FFL Firewall links the www host directly.
+  assert.match(anchors[3].attrs, /href="https:\/\/www\.fflfirewall\.com"/);
   for (const a of anchors.slice(0, 2)) assert.doesNotMatch(a.attrs, /target=|rel=/, `${a.label} opens in the same tab`);
   for (const a of anchors.slice(2, 4)) {
     assert.match(a.attrs, /target="_blank"/, `${a.label} opens in a new tab`);
