@@ -101,7 +101,8 @@ if (fs.existsSync(dist)) {
       assert.doesNotMatch(chunk, /FFL Plugins|>\s*News\s*</, `${name} ${where}: no FFL Plugins or News link`);
     }
     // Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): FFL Plugins reads FFL Filters; the family links (GSE, GunStoreGame, FFLIntel) left the footer.
-    assert.match(footer, />FFL Filters<\/a>/, `${name} footer carries FFL Filters (its href is pinned in test-ffl-filters-download.mjs)`);
+    // Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): FFL Filters and Stack left the footer.
+    assert.doesNotMatch(footer, />FFL Filters<\/a>|href="\/ffl-filters\/?"|>Stack<\/a>|href="\/stack\/?"/, `${name} footer has no FFL Filters or Stack link`);
     assert.match(footer, /<a href="\/press"[^>]*>News<\/a>/, `${name} footer links News to /press`);
     assert.doesNotMatch(footer, /gunsearchengine\.com|gunstoregame\.com|fflintel\.com/, `${name}: footer family links removed`);
   }
