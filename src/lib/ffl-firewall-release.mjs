@@ -2,7 +2,7 @@
 //
 // FFLFW_V1_LIVE is true: the page is indexed (sitemap, lastmod, IndexNow) and every download
 // button serves FFLFW_ZIP_V1. Companions that must agree with this flag:
-//   1. public/downloads/ffl-firewall-1.0.7.zip and FFLFW_ZIP_V1_SHA256,
+//   1. public/downloads/ffl-firewall-1.0.8.zip and FFLFW_ZIP_V1_SHA256,
 //   2. no Disallow: /ffl-firewall in public/robots.txt,
 //   3. no /ffl-firewall X-Robots-Tag header in vercel.json.
 // scripts/test-ffl-firewall-landing.mjs fails test:ci when any of these disagree with the flag.
@@ -12,9 +12,9 @@
 export const FFLFW_V1_LIVE = true;
 
 export const FFLFW_ZIP_CURRENT = "downloads/ffl-firewall-0.1.3.zip";
-export const FFLFW_ZIP_V1 = "downloads/ffl-firewall-1.0.7.zip";
-/** sha256 of the 1.0.7 zip (the ffl-firewall-releases v1.0.7 asset), set in the same PR that adds the zip. */
-export const FFLFW_ZIP_V1_SHA256 = "e15715e45c2c883d3f3f2b72d9e4a6b5ee9de12ceb9c3c690c7f9c15c6ff58e7";
+export const FFLFW_ZIP_V1 = "downloads/ffl-firewall-1.0.8.zip";
+/** sha256 of the 1.0.8 zip (the ffl-firewall-releases v1.0.8 asset), set in the same PR that adds the zip. */
+export const FFLFW_ZIP_V1_SHA256 = "a0c264157debfa9e8b742d4dd1a6d2c114377ecf342e7ea7e01a3a82154bf28a";
 
 /** Site-relative path of the zip every download button serves. */
 export function fflfwZip() {
