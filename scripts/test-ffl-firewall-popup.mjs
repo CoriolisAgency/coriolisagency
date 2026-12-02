@@ -29,7 +29,7 @@ const expected = {
   body: nb("FFL Firewall · OVERWATCH helps you catch items at checkout that can't ship to the buyer's ZIP. FFL Firewall · ACTIVE DEFENSE keeps watching for bots, and FFL Firewall · RECON reports come as a bonus."),
 };
 for (const [k, v] of Object.entries(expected)) assert.equal(lib.FFW_POPUP_COPY[k], v, `copy ${k}`);
-assert.equal(lib.FFW_POPUP_COPY.price, nb("A flat $79 a month covers every service, unlimited FFL Firewall · OVERWATCH transactions and future features. You can download it and try the demo before you buy a license."), "copy price");
+assert.equal(lib.FFW_POPUP_COPY.price, "You can install the plugin and use the free features, Bot Defense and Threat Intelligence, or pay $79 a month to unlock all features. You can download it and try the demo before you buy a license.", "copy price");
 // FFLF-FIREWALL-V1-OVERWATCH-LEAD: every service name uses non-breaking spaces, never a plain-space form.
 for (const v of Object.values(lib.FFW_POPUP_COPY)) assert.doesNotMatch(v, /FFL Firewall · |FFL Firewall\u00A0· |· (ACTIVE DEFENSE|OVERWATCH|RECON)/, `plain-space service name in: ${v}`);
 assert.equal((lib.FFW_POPUP_COPY.body.match(/FFL\u00A0Firewall\u00A0·\u00A0(OVERWATCH|ACTIVE\u00A0DEFENSE|RECON)/g) ?? []).length, 3, "body names three services with nbsp");
@@ -40,10 +40,16 @@ for (const f of ["src/lib/ffl-firewall-popup.ts", "src/components/FflFirewallPop
 for (const v of Object.values(lib.FFW_POPUP_COPY)) assert.doesNotMatch(v, /\bUPC\b|\bcart\b/i, `no cart-check wording in: ${v}`);
 
 const all = [...Object.values(lib.FFW_POPUP_COPY), ...read("src/components/FflFirewallPopup.astro").match(/>[^<>{}]*[A-Za-z][^<>{}]*</g) ?? []];
-for (const s of all) assert.doesNotMatch(s, /free/i, `no "free" in: ${s}`);
+// FFLFW-FREE-COPY FM-2.11: the price line now names the free features. Other popup strings still must not say "free".
+for (const s of all) {
+  if (s === lib.FFW_POPUP_COPY.price) continue;
+  assert.doesNotMatch(s, /free/i, `no "free" in: ${s}`);
+}
 for (const f of ["src/lib/ffl-firewall-popup.ts", "src/components/FflFirewallPopup.astro", "public/popup/ffl-firewall-popup.js"]) {
-  assert.doesNotMatch(read(f), /free/i, `${f} has no "free"`);
-  assert.doesNotMatch(read(f), /gtag|dataLayer|fetch\(|sendBeacon|XMLHttpRequest|\banalytics\b/i, `${f} has no tracking`);
+  const body = read(f);
+  const withoutPrice = body.replace("You can install the plugin and use the free features, Bot Defense and Threat Intelligence, or pay $79 a month to unlock all features. You can download it and try the demo before you buy a license.", "");
+  assert.doesNotMatch(withoutPrice, /free/i, `${f} has no "free" outside the FM-2.11 price line`);
+  assert.doesNotMatch(body, /gtag|dataLayer|fetch\(|sendBeacon|XMLHttpRequest|\banalytics\b/i, `${f} has no tracking`);
 }
 
 // OVERWATCH-LEAD: the v3 body keeps each service name on one line, so the phone sheet tightens its body tracking to stay at the same height (4 body lines, 351 px at 390x844).

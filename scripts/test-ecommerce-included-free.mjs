@@ -15,9 +15,9 @@ assert.ok(accel.length > 0, "FFL Accelerator plan block found");
 assert.ok(!/"GunSearchEngine\.com Pro",/.test(accel), "bare GunSearchEngine.com Pro bullet replaced");
 assert.ok(accel.includes('html: "GunSearchEngine.com Pro Included Free (<s>$99/month</s>)"'), "GSE Pro bullet, only the price struck");
 assert.ok(accel.includes('text: "GunSearchEngine.com Pro Included Free ($99/month)"'), "GSE Pro plain text");
-assert.ok(accel.includes('html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included Free (<s>$79/month</s>)`'), "FFL Firewall bullet, linked name, only the price struck");
-assert.ok(accel.includes('text: "FFL Firewall Included Free ($79/month)"'), "FFL Firewall plain text");
-assert.ok(accel.indexOf("GunSearchEngine.com Pro Included Free") < accel.indexOf("FFL Firewall Included Free"), "FFL Firewall is the new bullet after GSE Pro");
+assert.ok(accel.includes('html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included: the <s>$79/month</s> version, at no added cost`'), "FFL Firewall bullet, linked name, only the price struck");
+assert.ok(accel.includes('text: "FFL Firewall Included: the $79/month version, at no added cost"'), "FFL Firewall plain text");
+assert.ok(accel.indexOf("GunSearchEngine.com Pro Included Free") < accel.indexOf("FFL Firewall Included: the"), "FFL Firewall is the new bullet after GSE Pro");
 ok("plans.ts: FFL Accelerator list carries both included-free bullets");
 
 const bl = readFileSync(join(root, "src", "components", "BulletList.astro"), "utf8");
@@ -30,7 +30,7 @@ if (built) {
   const html = readFileSync(built, "utf8");
   // The gse-links build integration links the GunSearchEngine.com name site-wide, so allow its closing </a>.
   assert.match(html, /GunSearchEngine\.com(?:<\/a>)? Pro Included Free \(<s>\$99\/month<\/s>\)/, "built: GSE Pro included free");
-  assert.match(html, /<a href="https:\/\/www\.fflfirewall\.com\/" class="[^"]*!text-sky-400[^"]*" target="_blank" rel="noopener noreferrer">FFL Firewall<\/a> Included Free \(<s>\$79\/month<\/s>\)/, "built: FFL Firewall link (new tab) + struck price");
+  assert.match(html, /<a href="https:\/\/www\.fflfirewall\.com\/" class="[^"]*!text-sky-400[^"]*" target="_blank" rel="noopener noreferrer">FFL Firewall<\/a> Included: the \(<s>\$79\/month<\/s>\) version, at no added cost/, "built: FFL Firewall link (new tab) + struck price");
   assert.equal((html.match(/<s>/g) ?? []).length, 2, "built: exactly two struck spans on /ecommerce");
   ok(`built ${built.slice(root.length + 1)}: strings, strike and link present`);
 } else {
