@@ -10,7 +10,7 @@ export const FFW_POPUP_COPY = {
   body:
     "FFL\u00A0Firewall\u00A0\u00B7\u00A0OVERWATCH helps you catch items at checkout that can't ship to the buyer's ZIP. FFL\u00A0Firewall\u00A0\u00B7\u00A0ACTIVE\u00A0DEFENSE keeps watching for bots, and FFL\u00A0Firewall\u00A0\u00B7\u00A0RECON reports come as a bonus.",
   price:
-    "A flat $79 a month covers every service, unlimited FFL\u00A0Firewall\u00A0\u00B7\u00A0OVERWATCH transactions and future features. You can download it and try the demo before you buy a license.",
+    "You can install the plugin and use the free features, Bot Defense and Threat Intelligence, or pay $79 a month to unlock all features. You can download it and try the demo before you buy a license.",
   cta: "See FFL Firewall",
   later: "Not now",
   close: "Close",
