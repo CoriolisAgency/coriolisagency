@@ -167,8 +167,8 @@ export const PLANS: Plan[] = [
         text: "GunSearchEngine.com Pro Included Free ($99/month)",
       },
       {
-        html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included Free (<s>$79/month</s>)`,
-        text: "FFL Firewall Included Free ($79/month)",
+        html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included: the <s>$79/month</s> version, at no added cost`,
+        text: "FFL Firewall Included: the $79/month version, at no added cost",
       },
     ],
   },
