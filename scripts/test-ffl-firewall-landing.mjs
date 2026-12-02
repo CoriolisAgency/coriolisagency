@@ -463,7 +463,7 @@ const FINAL_LANDING = {
 };
 const FINAL_SETUP = {
   "FFLFW_SETUP_META_TITLE": "FFL Firewall setup guide | Coriolis Agency",
-  "FFLFW_SETUP_META_DESCRIPTION": "How to install FFL Firewall on a WooCommerce gun store, add your license and switch on each of its three services, step by step.",
+  "FFLFW_SETUP_META_DESCRIPTION": "How to install FFL Firewall on a WooCommerce gun store, add your license and switch on each service, step by step.",
   "FFLFW_SETUP_EYEBROW": "FFL Firewall 1.0.9", // FFLFW-BOTDEF-TRAFFIC-VIEW: the CA setup page points at 1.0.9
   "FFLFW_SETUP_H1": "Set up FFL Firewall on your WooCommerce store",
   "FFLFW_SETUP_INTRO": "This guide is for FFL dealers who sell on WooCommerce. Setup is five short steps in your WordPress dashboard: install the plugin, add your license, then switch on each service and choose your settings.",
