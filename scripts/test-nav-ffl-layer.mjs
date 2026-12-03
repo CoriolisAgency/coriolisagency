@@ -85,7 +85,7 @@ assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length
 // FFLFW-BADGE-INLINE-LAYOUT (Paul 11:55 AM ET via Chief): the Threat Level badge from the FFL Firewall badge script, inline layout,
 // right of the desktop Talk to Coriolis link, from 1280px up only. No custom badge markup and no new words.
 {
-  const badge = chrome.match(/<span class="([^"]*)" data-threat-badge>\s*<script\s+is:inline\s+async\s+src="https:\/\/www\.fflfirewall\.com\/badge\/threat-level\.js"\s+data-layout="inline"\s+data-theme="dark"\s*><\/script>\s*<\/span>/);
+  const badge = chrome.match(/<span class="([^"]*)" data-threat-badge>\s*<script\s+is:inline\s+async\s+src="https:\/\/www\.fflfirewall\.com\/badge\/threat-level\.js\?v=[0-9a-f]{7}"\s+data-layout="inline"\s+data-theme="dark"\s*><\/script>\s*<\/span>/);
   assert.ok(badge, "header embeds the badge script with data-layout=inline and data-theme=dark");
   assert.equal([...chrome.matchAll(/threat-level\.js/g)].length, 1, "the badge script is embedded once (desktop header only)");
   assert.match(badge[1], /(?:^| )hidden(?: |$)/, "badge is hidden by default (narrow widths)");
