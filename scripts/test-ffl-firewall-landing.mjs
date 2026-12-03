@@ -576,7 +576,7 @@ if (fs.existsSync(dist)) {
     assert.doesNotMatch(html, /It will screen/, "built page has no future-tense PICKET card body");
     assert.doesNotMatch(html, /Monitors, detects, and blocks abusive automated traffic/, "built page has no DEFENDER rev 3 card body");
     assert.match(html, /Monitors, detects, and blocks abusive bots, scrapers, and AI agents on your store with rate limits, header checks, honeypots, and card-testing checks\./, "built page has the Bot Defense rev 5 card body");
-    assert.match(html, /which detects and blocks abusive bots, scrapers, and AI agents<\/li>/, "built page has the Bot Defense rev 3 pricing bullet");
+    assert.match(html, /<span class="fwn"[^>]*>Bot\u00A0Defense<\/span> detects and blocks abusive bots, scrapers, and AI agents<\/p>/, "built page has the Bot Defense rev 3 pricing line (rendered as a paragraph)");
     assert.doesNotMatch(html, /Keep it on at first open, with an active license/, "built page has no DEFENDER rev 2 card body");
     assert.doesNotMatch(html, /bot and scraper control that runs while/, "built page has no old DEFENDER pricing bullet");
     assert.doesNotMatch(html, /Runs once you keep it on at first open/, "built page has no old 34-word DEFENDER body");
