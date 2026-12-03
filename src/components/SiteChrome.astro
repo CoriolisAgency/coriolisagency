@@ -278,19 +278,6 @@ function active(slug: string) {
       >
         Talk to Coriolis
       </a>
-      {/* FFLFW-BADGE-INLINE-LAYOUT (Paul 11:55 AM ET via Chief): the Threat Level badge, drawn by the FFL Firewall badge
-          script in its inline layout (mark and text, no frame or padding), right of Talk to Coriolis. It links to the
-          Threat Desk; its accessible name is the badge's own alt ("Threat Level N Name, FFLFirewall.com"). Shown from
-          1280px up only, where the header has room; hidden below that. */}
-      <span class="ml-1 hidden h-10 items-center xl:inline-flex" data-threat-badge>
-        <script
-          is:inline
-          async
-          src="https://www.fflfirewall.com/badge/threat-level.js?v=2393522"
-          data-layout="inline"
-          data-theme="dark"
-        ></script>
-      </span>
     </nav>
     <button
       type="button"
@@ -587,7 +574,8 @@ function active(slug: string) {
       {SITE.legalName} · {SITE.origin}.
     </p>
   </div>
-  <p class="px-4 pb-6 text-center text-[11px] text-zinc-600">
+  {/* FFLFW-BADGE-FLOATING-CARD (Brandy spec ffe2c0aa): page-end padding so the floating Threat Level shield never sits on the last footer line (collapsed size + offset + 16 px: 88 px mobile, 104 px from 768 px). */}
+  <p class="px-4 pb-[88px] text-center text-[11px] text-zinc-600 md:pb-[104px]">
     {
       path === "/stack" ? (
         <>
@@ -602,3 +590,8 @@ function active(slug: string) {
     }
   </p>
 </footer>
+{/* FFLFW-BADGE-FLOATING-CARD (Paul 1:21 PM ET via Chief: "Drop the header badge and rplace with the floating card."): the
+    Threat Level floating card, drawn by the FFL Firewall badge script (data-layout="float", ffl-firewall-com #73) on every page
+    with the shared chrome. Fixed bottom right at z-index 45 (above the z-40 sticky header, below #nav-drawer and the FFL Filters
+    popup). Its words are the live badge alt only. ?v= is the #73 short sha, so a cached older script cannot draw another layout. */}
+<script is:inline async src="https://www.fflfirewall.com/badge/threat-level.js?v=58c6c39" data-layout="float"></script>
