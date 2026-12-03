@@ -278,6 +278,19 @@ function active(slug: string) {
       >
         Talk to Coriolis
       </a>
+      {/* FFLFW-BADGE-INLINE-LAYOUT (Paul 11:55 AM ET via Chief): the Threat Level badge, drawn by the FFL Firewall badge
+          script in its inline layout (mark and text, no frame or padding), right of Talk to Coriolis. It links to the
+          Threat Desk; its accessible name is the badge's own alt ("Threat Level N Name, FFLFirewall.com"). Shown from
+          1280px up only, where the header has room; hidden below that. */}
+      <span class="ml-1 hidden h-10 items-center xl:inline-flex" data-threat-badge>
+        <script
+          is:inline
+          async
+          src="https://www.fflfirewall.com/badge/threat-level.js"
+          data-layout="inline"
+          data-theme="dark"
+        ></script>
+      </span>
     </nav>
     <button
       type="button"
