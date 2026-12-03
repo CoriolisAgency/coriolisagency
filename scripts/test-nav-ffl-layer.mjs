@@ -82,6 +82,19 @@ assert.match(chrome, /const outlineDesktop =\s*"[^"]*border-zinc-500 bg-transpar
 assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Website Plans CTA in desktop and drawer");
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
+// FFLFW-BADGE-INLINE-LAYOUT (Paul 11:55 AM ET via Chief): the Threat Level badge from the FFL Firewall badge script, inline layout,
+// right of the desktop Talk to Coriolis link, from 1280px up only. No custom badge markup and no new words.
+{
+  const badge = chrome.match(/<span class="([^"]*)" data-threat-badge>\s*<script\s+is:inline\s+async\s+src="https:\/\/www\.fflfirewall\.com\/badge\/threat-level\.js\?v=[0-9a-f]{7}"\s+data-layout="inline"\s+data-theme="dark"\s*><\/script>\s*<\/span>/);
+  assert.ok(badge, "header embeds the badge script with data-layout=inline and data-theme=dark");
+  assert.equal([...chrome.matchAll(/threat-level\.js/g)].length, 1, "the badge script is embedded once (desktop header only)");
+  assert.match(badge[1], /(?:^| )hidden(?: |$)/, "badge is hidden by default (narrow widths)");
+  assert.match(badge[1], /(?:^| )xl:inline-flex(?: |$)/, "badge shows from the xl breakpoint (1280px) up");
+  const talk = chrome.indexOf("Talk to Coriolis\n      </a>");
+  const at = chrome.indexOf("data-threat-badge");
+  assert.ok(talk > 0 && at > talk && at < chrome.indexOf("</nav>", talk), "badge sits right after Talk to Coriolis, inside the desktop nav");
+  assert.doesNotMatch(chrome, /threat-level-\d|Threat Level \d/, "no level or badge art is baked into the site; the script draws it");
+}
 // Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): FFL Filters left the footer (the ffl-filters page and its other links stay).
 assert.doesNotMatch(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Filters<\/a>/, "footer no longer links FFL Filters");
 assert.match(chrome, /<a href=\{withBase\("press"\)\} class="hover:text-sky-300">News<\/a>/, "footer links News to /press");
