@@ -37,6 +37,9 @@
  * white lockup from https://ffllaw.com/wp-content/uploads/2020/03/white-logo.png
  * at the end of the row with the shared silhouette treatment, linked to
  * https://ffllaw.com in a new tab. In both loop tracks.
+ * CA-PARTNERS-FFLLAW-SIZE (Paul 2026-12-04 6:16 AM ET): "Make the FFL Law logo
+ * 15% smaller". FFL Law only, 85% of the prior rendered size (h-[23.8px] /
+ * sm:h-[34px]).
  */
 import { withBase } from "../lib/base";
 
@@ -61,7 +64,7 @@ const PARTNERS: {
   { name: "FFL Filters", src: "partners/ffl-filters.svg", width: 129, height: 40, href: "ffl-filters" },
   { name: "FFL Firewall", src: "partners/ffl-firewall.svg", width: 139, height: 40 },
   { name: "Orchid Advisors", src: "partners/orchid-advisors-logo-color.png", width: 171, height: 38, href: "https://orchidadvisors.com", alt: "Orchid Advisors", imgClass: "h-[25.6px] w-auto opacity-70 brightness-0 invert sm:h-[38.4px]" },
-  { name: "FFL Law", src: "partners/ffl-law.png", width: 198, height: 40, href: "https://ffllaw.com" },
+  { name: "FFL Law", src: "partners/ffl-law.png", width: 168, height: 34, href: "https://ffllaw.com", imgClass: "h-[23.8px] w-auto opacity-70 brightness-0 invert sm:h-[34px]" },
 ];
 
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
