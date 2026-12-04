@@ -3,13 +3,24 @@
   "headers": [
     {
       "source": "/downloads/(.*)",
-      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     },
     {
       "source": "/downloads/(.*)\\.zip",
       "headers": [
-        { "key": "Content-Type", "value": "application/zip" },
-        { "key": "Content-Disposition", "value": "attachment" }
+        {
+          "key": "Content-Type",
+          "value": "application/zip"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
       ]
     }
   ],
@@ -49,6 +60,21 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/ffl-firewall/setup",
+      "destination": "https://fflfirewall.com",
+      "statusCode": 301
+    },
+    {
+      "source": "/ffl-firewall/setup/",
+      "destination": "https://fflfirewall.com",
+      "statusCode": 301
+    },
+    {
+      "source": "/downloads/ffl-firewall-:file(.*).zip",
+      "destination": "https://fflfirewall.com",
+      "statusCode": 301
+    },
     {
       "source": "/brand/gunbiz-pos-hero.jpg",
       "destination": "/brand/microbiz-pos-hero.jpg",

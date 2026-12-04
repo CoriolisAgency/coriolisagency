@@ -1,241 +1,91 @@
 ---
 /**
- * FFL Firewall landing page. FFLF-FIREWALL-V1-OVERWATCH-LEAD: OVERWATCH leads,
- * ACTIVE DEFENSE is the always-on layer, RECON is the store hardening report, at the flat
- * $79/month. Copy is Brandy's v3 landing copy, verbatim (Paul approved the mocks
- * 1:33 PM ET Nov 19, 2026). Built from FFLF-FIREWALL-V1-S5F.
- * RECON is live (Paul 12:42 PM ET) and covers
- * WordPress.org versions and configuration gaps only.
- * Download gate, Stripe buy link and terms link are unchanged (S3B-BUY).
- * FFLFW-LANDING-1-0: the zip and noindex follow the one launch switch in
- * src/lib/ffl-firewall-release.mjs (FFLFW_V1_LIVE, left false until Paul's S4 purchase passes; the
- * file lists the two static companions). While false the page stays noindex, nofollow and serves 0.1.3.
- * Site-key lines and the setup-guide link: Brandy's FINAL strings (Karp-cleared 11:58 AM ET Nov 23, 2026), verbatim.
+ * /ffl-firewall is a short Coriolis bridge. Product traffic goes to FFLFirewall.com.
  * Guarded by scripts/test-ffl-firewall-landing.mjs.
- * To drop the nav item: remove the FFL Firewall entry in src/lib/nav.ts.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import FflFiltersDownloadGate from "../../components/FflFiltersDownloadGate.astro";
-import FflFwName from "../../components/FflFwName.astro";
-import FflFwGlyph from "../../components/FflFwGlyph.astro";
 import { withBase } from "../../lib/base";
-import { fflfwZip, fflfwLandingNoindex } from "../../lib/ffl-firewall-release.mjs";
-import FflFwNetworkMap from "../../components/FflFwNetworkMap.astro";
 
 const contact = withBase("contact");
-const terms = withBase("ffl-firewall/terms");
-const buyHref = "https://checkout.coriolisagency.com/b/6oU7sM3obb7c5phf2o1440s";
-const getLabel = "Get FFL Firewall";
-const contactLabel = "Talk to Coriolis";
-// The plugin zip: public/downloads/ffl-firewall-0.1.3.zip until FFLFW_V1_LIVE flips (0.1.1 and 0.1.2 stay in place).
-const download = withBase(fflfwZip());
-const setup = withBase("ffl-firewall/setup");
-// Download gate copy, Paul-approved earlier (Nov 18, 2026), unchanged.
-const gate = {
-  title: "Download FFL Firewall",
-  description:
-    "Anyone can download and install FFL Firewall with no purchase needed. You can use the free features, Bot Defense and Threat Intelligence, or pay $79 a month to unlock all features. State Compliance checks carts and Fraud Detection screens orders once you add a license. Enter your company name, website URL, and email, and your download starts.",
-  submitLabel: "Download",
-  emailInvalid: "That email doesn't look valid.",
-  leadMessage: "FFL Firewall download",
-  thanksLead:
-    "Your download has started, and you can install FFL Firewall without buying anything. You can use the free features, Bot Defense and Threat Intelligence, or pay $79 a month to unlock all features. Without a license, State Compliance does not check carts and Fraud Detection does not screen orders, so those two leave your orders alone until you add a license key. The built-in demo in WooCommerce > FFL Firewall gives you 10 test runs to see each result first. Buy a license whenever you're ready, and we'll email your key. If you need help, ",
-  buyLabel: "Buy a license",
-};
-const logo = withBase("brand/ffl-firewall/ffl-firewall-lockup-on-dark.svg");
-const endorseLogo = withBase("brand/ffl-firewall/ffl-law-endorsed-by-badge-white.png");
+const home = "https://www.fflfirewall.com/";
+const pricing = "https://www.fflfirewall.com/#pricing";
+const features = "https://www.fflfirewall.com/#features";
+const threatDesk = "https://www.fflfirewall.com/threat-desk";
+const setup = "https://www.fflfirewall.com/setup";
+const terms = "https://www.fflfirewall.com/terms";
 const ogImage = "og/ffl-firewall-og.png";
 const ogImageAlt =
-  "FFL Firewall: state shipping checks, fraud detection, and bot and AI defense for WooCommerce in one managed service.";
+  "FFL Firewall for WooCommerce FFL dealers: Bot Defense, Fraud Detection, and state shipping checks.";
 ---
 
 <BaseLayout
-  title="FFL Firewall: state shipping checks and managed security for WooCommerce FFL dealers | Coriolis"
-  description="A managed ecommerce security and compliance service that updates itself in real-time and adapts automatically to emergent threats"
+  title="FFL Firewall for WooCommerce FFL dealers | Coriolis"
+  description="Coriolis builds FFL Firewall for WooCommerce FFL dealers: Bot Defense, Fraud Detection, and state shipping checks. Features and pricing at FFLFirewall.com."
   path="/ffl-firewall"
-  noindex={fflfwLandingNoindex()}
   ogImagePath={ogImage}
   ogImageWidth={1200}
   ogImageHeight={630}
   ogImageAlt={ogImageAlt}
 >
-  <div class="fwl">
-  <section class="fwl-sec" data-section="hero"><div class="col"><div class="hero-marks">
-  <img src={logo} alt="FFL Firewall" width="278" height="80" class="lock" />
-  <a class="endorse" href="https://ffllaw.com" target="_blank" rel="noopener noreferrer">
-    <img
-      src={endorseLogo}
-      alt="Endorsed by FFL Law"
-      width="1600"
-      height="535"
-    />
-  </a>
-</div>
-  <div class="eb">FFL Firewall</div><h1>State Compliance, Fraud Detection, Bot Defense and Threat Intelligence for FFLs</h1><p class="pos">A managed ecommerce security and compliance service that updates itself in real-time and adapts automatically to emergent threats <span class="shield" aria-hidden="true">🛡️</span></p>
-  <div class="console" data-console>
-<div class="crow">
+  <article class="fwl">
+    <div class="col">
+      <h1>FFL Firewall for WooCommerce FFL dealers</h1>
+      <p>
+        FFL Firewall is the Coriolis plugin for FFL dealers who already run WooCommerce. It watches checkout for items that can't ship to the destination ZIP, holds risky orders for you to review, and blocks or slows abusive bots, scrapers, and AI agents. The features, pricing, and the FFL Threat Desk are on FFLFirewall.com.
+      </p>
+      <div class="btns">
+        <a class="btn red" href={home} target="_blank" rel="noopener noreferrer">See FFL Firewall</a>
+        <a class="btn" href={pricing} target="_blank" rel="noopener noreferrer">See pricing</a>
+      </div>
 
-<div class="cc" id="card-state">
- <div class="st"><span class="svc-tag">CART MONITOR</span></div>
- <div class="hd">
-  <svg class="glyph" width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38" fill="none" stroke="#E4E4E7" stroke-width="5"></circle><circle cx="48" cy="48" r="20" fill="none" stroke="#E4E4E7" stroke-width="3" opacity=".6"></circle><path d="M48 48 L48 10 A38 38 0 0 1 75 21 Z" fill="#E53E3E" opacity=".85"></path><path d="M48 48 L48 10" stroke="#E53E3E" stroke-width="4" stroke-linecap="round"></path><circle cx="48" cy="48" r="4" fill="#E4E4E7"></circle><circle cx="30" cy="66" r="4" fill="#E4E4E7" opacity=".8"></circle></svg>
-  <div class="nm">State Compliance</div>
- </div>
- <p>Checks each cart item's UPC against the shipping ZIP at checkout. Restricted items come out of the cart with a note to the shopper, or get flagged for your review.</p>
-</div>
+      <h2>Bot Defense</h2>
+      <p>
+        Bot Defense watches your store for abusive bots, scrapers, and AI agents, and it blocks or slows the ones it catches, using rate limits, header checks, honeypots, and card-testing checks. It stays off until you agree to the data notice on the Bot Defense tab and switch it on.
+      </p>
 
-<div class="cc" id="card-fraud">
- <div class="st"><span class="svc-tag">Transaction Security</span></div>
- <div class="hd">
-  <svg class="glyph" width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><rect x="10" y="22" width="76" height="52" rx="8" fill="none" stroke="#E4E4E7" stroke-width="5" stroke-dasharray="9 7"></rect><path d="M10 38 H86" stroke="#E4E4E7" stroke-width="3" opacity=".6"></path><g transform="translate(48 48) scale(1.1) translate(-48 -61.35)"><path fill="#E53E3E" stroke="#0A1220" stroke-width="2.4" stroke-linejoin="round" paint-order="stroke" d="M48 48.5 C40.8 48.5 35.8 53.4 35.8 59.2 C35.8 63 37.6 66 40.8 67.4 V71.8 C40.8 73.2 42 74.2 43.6 74.2 H52.4 C54 74.2 55.2 73.2 55.2 71.8 V67.4 C58.4 66 60.2 63 60.2 59.2 C60.2 53.4 55.2 48.5 48 48.5 Z"></path><circle cx="43.4" cy="58.2" r="3.1" fill="#0A1220"></circle><circle cx="52.6" cy="58.2" r="3.1" fill="#0A1220"></circle><path fill="#0A1220" d="M48 61.2 L50.6 65.4 H45.4 Z"></path></g></svg>
-  <div class="nm">Fraud Detection</div>
- </div>
- <p>Scores every checkout order against the fraud rules and puts the risky ones on hold with the reasons spelled out, so you approve or mark each one as fraud.</p>
-</div>
+      <h2>Fraud Detection</h2>
+      <p>
+        Fraud Detection scores every checkout order against the fraud rules and puts the risky ones on hold, with the reasons spelled out. You approve the order or mark it as fraud. It runs once you add a license.
+      </p>
 
-<div class="cc" id="card-bot">
- <div class="st"><span class="svc-tag">Adaptive Protection</span></div>
- <div class="hd">
-  <svg class="glyph" width="36" height="36" viewBox="0 0 96 96" aria-hidden="true"><path d="M48 8 L84 21 V46 C84 68 68 82 48 90 C28 82 12 68 12 46 V21 Z" fill="none" stroke="#E4E4E7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><g transform="translate(0 -3.125)"><line x1="48" y1="43" x2="48" y2="37.5" stroke="#E53E3E" stroke-width="3.5" stroke-linecap="round"></line><circle cx="48" cy="35.5" r="2.5" fill="#E53E3E"></circle><rect x="35.5" y="43" width="25" height="22" rx="5.5" fill="none" stroke="#E53E3E" stroke-width="3.5" stroke-linejoin="round"></rect><circle cx="42.5" cy="53.5" r="2.5" fill="#E53E3E"></circle><circle cx="53.5" cy="53.5" r="2.5" fill="#E53E3E"></circle></g></svg>
-  <div class="nm">Bot Defense</div>
- </div>
- <p>Monitors, detects, and blocks abusive bots, scrapers, and AI agents on your store with rate limits, header checks, honeypots, and card-testing checks.</p>
-</div>
+      <h2>State Compliance</h2>
+      <p>
+        On both the classic and Blocks checkout, it matches each item's UPC to the shipping ZIP. Restricted items come out of the cart with a note to the shopper, or get flagged for your review. It runs once you add a license.
+      </p>
+      <p>
+        Threat Intelligence is the fourth protection, and the <a class="lnk" href={threatDesk} target="_blank" rel="noopener noreferrer">FFL Threat Desk</a> publishes reporting and practical guidance for your store.
+      </p>
+      <p>
+        <a class="lnk" href={features} target="_blank" rel="noopener noreferrer">See the features on FFLFirewall.com</a>
+      </p>
 
-</div>
-</div><p class="hero-lede"><FflFwName n="State Compliance" /> checks each cart item's UPC against the shipping ZIP at checkout and removes or flags restricted items. <FflFwName n="Fraud Detection" /> screens checkout orders and holds the risky ones for you to review. <FflFwName n="Bot Defense" /> is bot and scraper mitigation powered by network sensors and automatic updates, and it runs once you agree to the data notice on the <FflFwName n="Bot Defense" /> tab, switch it on, and your dealer embed script is checking in with Coriolis. <FflFwName n="Threat Intelligence" /> is the fourth protection.</p>
-  <div class="btns"><a href={download} class="btn red" download data-download="hero">{getLabel}</a><a href={contact} class="btn">{contactLabel}</a></div><p class="small">For FFL dealers running WooCommerce. You can install the plugin and use the free features, <FflFwName n="Bot Defense" /> and <FflFwName n="Threat Intelligence" />, or pay $79 a month to unlock all features.</p>
-</div></section>
-  
-  <section class="fwl-sec" data-section="network-map"><div class="col"><FflFwNetworkMap /></div></section>
-  <section class="fwl-sec" data-section="services"><div class="col"><div class="eb">What's in the plugin</div><h2>Shipping checks first, then a security layer</h2><div class="svc"><div class="sv"><FflFwGlyph kind="state" size={56} /><div><h3><FflFwName n="State Compliance" /></h3><div class="k">State shipping checks<span class="svc-tag">SHIPPING COMPLIANCE</span></div><p>On both the classic and Blocks checkout, it matches each item's UPC to the shipping ZIP to help you catch items that can't ship there. Those items come out of the cart with a note to the shopper, items that need a permit or age check get a required acknowledgement checkbox, and orders that need a second look get an order note and a Flagged label.</p><p>If the check can't run, checkout carries on and the order is flagged for you to review.</p></div></div><div class="sv"><FflFwGlyph kind="bot" size={56} /><div><h3><FflFwName n="Bot Defense" /></h3><div class="k">Bot and scraper control<span class="svc-tag">BOT MITIGATION</span></div><p><FflFwName n="Bot Defense" /> is free. It stays off until you agree to the data notice on the <FflFwName n="Bot Defense" /> tab and switch it on. The plugin then connects your site key to your store and adds the dealer embed script for you, and from then on it keeps watching the traffic to your store. It blocks only while your dealer embed script has checked in with Coriolis in the last 24 hours. It spots bots and scrapers and blocks or throttles them before they reach checkout, using rate limits, user agent and header checks, honeypot form fields that only bots fill in, checkout velocity and card-testing checks, and an optional datacenter IP list.</p><p>Each check runs on your own site, where a request it catches is blocked or slowed down. The shared reputation feed adds what other FFL Firewall stores have seen: your store reports the bots its checks catch as salted hashes of their IP addresses, IPv6 networks and user agents, with no shopper names, emails, orders or payment details, and receives a list of bots those stores have reported. While Bot Defense is on, the dealer embed script also sends gunsearchengine.com, which is operated by Coriolis, LLC, details of each visit, including the pages and products your visitors view and any email address they enter in the dealer search; the FFL Firewall terms explain what it keeps.</p></div></div></div><p class="foot">You're still responsible for what you ship, and this is not legal advice.</p></div></section>
-  
-  <section class="fwl-sec" data-section="activation"><div class="col"><div class="eb">Activation</div><h2>Switch on <FflFwName n="Bot Defense" /></h2><p><FflFwName n="Bot Defense" /> stays off until you agree to the data notice on the <FflFwName n="Bot Defense" /> tab and switch it on. It stays off when you install the plugin, when you activate it, and when you enter a license.</p><div class="steps"><div class="stp"><div class="n">1</div><h3>Open the <FflFwName n="Bot Defense" /> tab</h3><p>Go to WooCommerce &gt; FFL Firewall and open the <FflFwName n="Bot Defense" /> tab. If you have not yet agreed, <FflFwName n="Bot Defense" /> is marked off, and a prompt explains that it stays off until you agree.</p></div><div class="stp"><div class="n">2</div><h3>Agree to the data notice and switch it on</h3><p>On the <FflFwName n="Bot Defense" /> tab, tick the box to agree to the data notice, then switch <FflFwName n="Bot Defense" /> on. If you turn the switch on without ticking the box, you get an error and <FflFwName n="Bot Defense" /> stays off. Once you have agreed, the tab shows the date you agreed, recorded against the current notice version.</p></div><div class="stp"><div class="n">3</div><h3>After you agree and switch it on</h3><p>The plugin then connects the site key and adds the dealer embed script for you, and it starts keeping bots and scrapers off your store once that script has checked in within the past day. Your plugin dashboard marks it active while its dealer embed check-in is current. On the <FflFwName n="Bot Defense" /> tab you can then save an IP allow list and trusted proxies, add protected paths, and use a month picker for past monthly counts. Recent activity on that tab shows the 5 most recent times <FflFwName n="Bot Defense" /> blocked, slowed or challenged a request, with a View full log button under the table. You also get a Log screen that keeps events for 30 days, up to 5,000, and the daily traffic view on the Bot Defense tab. Blocked shoppers see a 403 or 429 page.</p></div></div>
-  <p>If you update from a version before 1.0.7, <FflFwName n="Bot Defense" /> is switched off once, and you then follow the same agree step. The 1.0.8 update leaves your <FflFwName n="Bot Defense" /> setting as it is. Your bill doesn't change either way, because Threat Intelligence is free with Bot Defense.</p></div></section>
-  
-  <section class="fwl-sec" data-section="pricing"><div class="col"><div class="eb">Pricing</div><h2>You can install the plugin and use the free features, or pay $79 a month to unlock all features.</h2><div class="price"><div><div class="amt">$79<small> / month</small></div></div>
-  <div><p class="pos pos-sm">A managed ecommerce security and compliance service that updates itself in real-time and adapts automatically to emergent threats <span class="shield" aria-hidden="true">🛡️</span></p><p>Unlock all features</p><ul><li>All four protections</li><li>Every future feature we add</li></ul><div class="features-card"><p>Free features</p><p><FflFwName n="Bot Defense" /> and <FflFwName n="Threat Intelligence" /></p><p><FflFwName n="Bot Defense" /> detects and blocks abusive bots, scrapers, and AI agents</p></div><p class="small">You can install the plugin and use the free features, or pay $79 a month to unlock all features. Threat Intelligence is free with Bot Defense. Billing runs monthly in advance through Stripe Checkout, and you can cancel at any time. <a href={terms} class="lnk">Read the FFL Firewall terms</a></p><div class="btns tight">
-              <a href={download} class="btn red" download data-download="pricing">{getLabel}</a>
-            </div></div></div></div></section>
-  
-  <section class="fwl-sec faq" data-section="faq"><div class="col"><div class="eb">Questions</div><h2>The questions dealers ask about FFL Firewall</h2><div class="q"><b>What do I get for $79 a month?</b><p>Pay $79 a month to unlock all features. That includes unlimited <FflFwName n="State Compliance" /> checks and <FflFwName n="Fraud Detection" />, and every feature we add later is included at the same price. You can also install the plugin and use the free features without paying. Threat Intelligence is free with Bot Defense. <FflFwName n="Bot Defense" /> stays off until you agree to the data notice on the <FflFwName n="Bot Defense" /> tab and switch it on, then starts once your dealer embed script checks in. Without the license, the <FflFwName n="State Compliance" /> test panel, <FflFwName n="Bot Defense" /> and <FflFwName n="Threat Intelligence" /> are the parts that work.</p></div><div class="q"><b>Does <FflFwName n="State Compliance" /> look at every order?</b><p>It looks at items that carry a UPC when the shopper reaches checkout. Items with no UPC pass through, and when the check can't finish, the order goes through with a Flagged label so you can review it yourself.</p></div><div class="q"><b>When does <FflFwName n="Bot Defense" /> start working?</b><p><FflFwName n="Bot Defense" /> stays off until you agree to the data notice on the <FflFwName n="Bot Defense" /> tab and switch it on. Your plugin dashboard marks it active while its dealer embed check-in is current.</p></div><div class="q"><b>What happens to a bot that <FflFwName n="Bot Defense" /> catches?</b><p>The request is blocked or slowed down, whether it was caught by a rate limit, a honeypot form field or one of the other checks. Those checks run on your own site; while your store is in the shared reputation feed, it also reports the bots it catches as salted hashes of their IP addresses, IPv6 networks and user agents, with no shopper names, emails, orders or payment details. Checkout, login, the cart, My Account and wp-admin are never touched by the feed.</p></div><div class="q"><b>Is FFL Firewall legal advice?</b><p>No. FFL Firewall is a tool that helps you catch restricted items at checkout, and every shipping decision stays with you and your own counsel.</p></div></div></section>
-  
-  <section id="buy" class="fwl-sec last" data-section="download"><div class="col"><div class="eb">Get FFL Firewall</div><h2>Put FFL Firewall on your WooCommerce store</h2><p>This is a Coriolis plugin for FFL dealers who already run WooCommerce. You can install it and use the free features, Bot Defense and Threat Intelligence, or pay $79 a month to unlock all features. If you'd like a hand with your store first, talk to Coriolis.</p><div class="btns"><a href={download} class="btn red" download data-download="footer">{getLabel}</a><a href={contact} class="btn">{contactLabel}</a></div>
-  <p class="small">FFL Firewall helps you protect your store and catch restricted items at checkout. You're still responsible for what you ship, and this is not legal advice.</p><p><a href={setup} class="lnk" data-setup-link>Read the setup guide</a></p><p><a href="mailto:support@coriolisagency.com" class="lnk">support@coriolisagency.com</a></p></div></section>
-  </div>
-  <FflFiltersDownloadGate
-    href={download}
-    title={gate.title}
-    description={gate.description}
-    submitLabel={gate.submitLabel}
-    emailInvalid={gate.emailInvalid}
-    leadMessage={gate.leadMessage}
-    thanksLead={gate.thanksLead}
-    buyHref={buyHref}
-    buyLabel={gate.buyLabel}
-  />
+      <h2>On FFLFirewall.com</h2>
+      <ul class="links">
+        <li><a class="lnk" href={home} target="_blank" rel="noopener noreferrer">See FFL Firewall</a></li>
+        <li><a class="lnk" href={pricing} target="_blank" rel="noopener noreferrer">See pricing</a></li>
+        <li><a class="lnk" href={setup} target="_blank" rel="noopener noreferrer">Read the setup guide</a></li>
+        <li><a class="lnk" href={terms} target="_blank" rel="noopener noreferrer">Read the FFL Firewall terms</a></li>
+      </ul>
+      <p class="close">
+        FFL Firewall helps you protect your store and catch restricted items at checkout. You're still responsible for what you ship, and this is not legal advice. If you need help, write to <a class="lnk" href="mailto:support@coriolisagency.com">support@coriolisagency.com</a> or <a class="lnk" href={contact}>talk to Coriolis</a>.
+      </p>
+    </div>
+  </article>
+
+  <style>
+    .fwl { color: #e4e4e7; font-size: 16px; line-height: 1.6; }
+    .col { max-width: 880px; margin: 0 auto; padding: 72px 32px 96px; }
+    h1 { margin: 0 0 20px; font-size: 2rem; font-weight: 650; letter-spacing: -0.02em; color: #fff; line-height: 1.2; }
+    h2 { margin: 40px 0 12px; font-size: 1.25rem; font-weight: 650; color: #fff; }
+    p { margin: 0 0 16px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
+    .btn { display: inline-block; padding: 12px 22px; border-radius: 6px; font-weight: 600; text-decoration: none; border: 1px solid #3f4c63; color: #e4e4e7; }
+    .btn:hover { border-color: #c8960c; color: #fff; }
+    .btn.red { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+    .btn.red:hover { background: #991b1b; border-color: #991b1b; color: #fff; }
+    .lnk { color: #7dd3fc; text-underline-offset: 2px; }
+    .lnk:hover { color: #bae6fd; }
+    .links { margin: 0 0 24px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .close { margin-top: 8px; }
+  </style>
 </BaseLayout>
-
-<style>
-  .fwl { color: #E4E4E7; font-size: 16px; line-height: 1.6; }
-  .col { max-width: 880px; margin: 0 auto; padding: 0 32px; }
-  .fwl-sec { padding: 72px 0; border-bottom: 1px solid #1c2738; }
-  .fwl-sec.last { border-bottom: 0; }
-  .hero-marks {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px 24px;
-    margin: 0 0 26px;
-    flex-wrap: wrap;
-  }
-  .lock {
-    height: 64px;
-    width: auto;
-    display: block;
-    margin: 0; /* bottom margin moves to .hero-marks */
-  }
-  .endorse {
-    display: block;
-    flex: none;
-    line-height: 0;
-  }
-  .endorse img {
-    height: 72px; /* 1.2x prior 60px rendered height, aspect ratio kept */
-    width: auto;
-    display: block;
-  }
-  .eb { color: #E53E3E; font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; margin: 0 0 10px; }
-  h1 { font-size: 46px; line-height: 1.1; margin: 0 0 20px; letter-spacing: -.8px; color: #fff; font-weight: 700; }
-  h2 { font-size: 32px; line-height: 1.2; margin: 0 0 16px; letter-spacing: -.4px; color: #fff; font-weight: 700; }
-  .fwl p { margin: 0 0 14px; color: #d4d4d8; }
-  .fwl p.hero-lede { margin: 0 0 26px; }
-  .pos { font-size: 21px; line-height: 1.45; color: #fff !important; font-weight: 500; border-left: 3px solid #E53E3E; padding-left: 16px; }
-  .pos-sm { font-size: 18px; }
-  .btns { display: flex; gap: 12px; margin: 26px 0 12px; flex-wrap: wrap; }
-  .btns.tight { margin: 4px 0 0; }
-  .btn { display: inline-block; padding: 13px 22px; border-radius: 6px; font-weight: 700; font-size: 15px; border: 1px solid #3a4658; color: #fff; text-decoration: none; }
-  .btn.red { background: #E53E3E; border-color: #E53E3E; }
-  .btn:hover { filter: brightness(1.1); }
-  .fwl .small { font-size: 13px; color: #A1A1AA; }
-  .console { margin-top: 40px; margin-bottom: 40px; background: #0F1B2D; border: 1px solid #26344a; border-radius: 14px; padding: 18px; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
-  .crow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .cc { background: #0A1220; border: 1px solid #26344a; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-  .cc .hd { display: flex; align-items: center; gap: 10px; }
-  .cc .hd .glyph { flex: none; }
-  .cc .nm { font-weight: 700; letter-spacing: .6px; font-size: 17px; color: #fff; white-space: nowrap; }
-  .cc .k { font-size: 12px; color: #A1A1AA; }
-  .fwl .cap { font-size: 12px; color: #A1A1AA; margin: 10px 0 0; text-align: center; }
-  .svc { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 26px; }
-  .sv { background: #0F1B2D; border: 1px solid #26344a; border-radius: 12px; padding: 26px 28px; display: grid; grid-template-columns: 64px 1fr; gap: 18px; }
-  .sv h3 { margin: 0; font-size: 21px; color: #fff; font-weight: 500; }
-  .sv .k { color: #A1A1AA; font-size: 14px; margin: 2px 0 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .fwl .sv p { font-size: 15.5px; }
-  .fwl .sv p:last-child { margin: 0; }
-  .svc-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--color-gold); border: 1px solid color-mix(in srgb, var(--color-gold) 50%, transparent); border-radius: 4px; padding: 2px 8px; align-self: flex-start; }
-  .fwl .foot { font-size: 13px; color: #A1A1AA; margin-top: 16px; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 26px 0 18px; }
-  .stp { background: #0F1B2D; border: 1px solid #26344a; border-radius: 12px; padding: 22px; }
-  .stp .n { width: 32px; height: 32px; border-radius: 50%; background: #E53E3E; color: #fff; font-weight: 700; display: grid; place-items: center; margin: 0 0 12px; }
-  .stp h3 { margin: 0 0 6px; font-size: 17px; color: #fff; font-weight: 600; }
-  .fwl .stp p { font-size: 14.5px; margin: 0; }
-  .price { background: #0F1B2D; border: 1px solid #E53E3E; border-radius: 14px; padding: 32px; margin-top: 22px; display: grid; grid-template-columns: 240px 1fr; gap: 28px; }
-  .amt { font-size: 64px; font-weight: 700; color: #fff; line-height: 1; }
-  .amt small { font-size: 20px; color: #A1A1AA; font-weight: 500; }
-  .price ul { margin: 0 0 16px; padding: 0; list-style: none; }
-  .price li { padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid #26344a; color: #e4e4e7; }
-  .price li::before { content: ""; position: absolute; left: 4px; top: 15px; width: 10px; height: 10px; border-radius: 2px; background: #E53E3E; }
-  .lnk { color: #fca5a5; text-decoration: underline; }
-  .faq .q { border-top: 1px solid #26344a; padding: 18px 0; }
-  .faq .q > b { display: block; color: #fff; font-size: 17px; margin: 0 0 6px; }
-  .fwl .faq .q p { margin: 0; }
-  @media (max-width: 600px) {
-    .col { padding: 0 20px; }
-    .fwl-sec { padding: 48px 0; }
-    .hero-marks {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 12px;
-    }
-    .lock { height: 48px; }
-    .endorse img { height: 72px; }
-    h1 { font-size: 32px; }
-    h2 { font-size: 25px; }
-    .pos { font-size: 18px; }
-    .crow, .steps { grid-template-columns: 1fr; }
-    .sv { grid-template-columns: 1fr; padding: 22px; gap: 10px; }
-    .price { grid-template-columns: 1fr; padding: 24px; gap: 14px; }
-    .amt { font-size: 52px; }
-    .btn { width: 100%; text-align: center; }
-  }
-
-  /* CA-FFLFW-PAGE-TRUTH: card console from cleared index.html */
-  .cc p { margin: 2px 0 0; color: #d4d4d8; font-size: 13.5px; line-height: 1.5; }
-  .st { min-height: 22px; }
-  /* Card badges only. Services-section .svc-tag stays on --color-gold. */
-  .cc .svc-tag { color: var(--color-green-500); border-color: color-mix(in srgb, var(--color-green-500) 50%, transparent); }
-  .svc-tag.live { color: #a1a1aa; border-color: #3a4658; }
-  @media (max-width: 600px) {
-    .cc p { font-size: 14.5px; }
-  }
-</style>

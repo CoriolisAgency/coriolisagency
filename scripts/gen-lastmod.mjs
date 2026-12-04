@@ -5,7 +5,6 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fflfwLandingNoindex } from "../src/lib/ffl-firewall-release.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pagesDir = path.join(root, "src", "pages");
@@ -27,9 +26,7 @@ const SKIP = new Set([
   // CA-SEO-ORPHAN-LINKS (Paul 2026-12-04 5:38 AM ET): off the sitemap; the page stays live.
   "/press/eggnog-sales-151-million-pounds-nog-wars",
   "/grok-bot-setup",
-  // FFLFW-LANDING: noindex at launch, off the sitemap. FFLFW-LANDING-1-0: /ffl-firewall is dated once
-  // FFLFW_V1_LIVE flips (src/lib/ffl-firewall-release.mjs); terms and the setup guide stay out.
-  ...(fflfwLandingNoindex() ? ["/ffl-firewall"] : []),
+  // CA-FFLFW-BRIDGE: /ffl-firewall is dated; terms and the retired setup path stay out.
   "/ffl-firewall/terms",
   "/ffl-firewall/setup",
 ]);
