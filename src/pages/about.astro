@@ -1,22 +1,32 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import CtaRow from "../components/CtaRow.astro";
 import { md } from "../lib/md";
-import { LINKS, linkClass } from "../lib/links";
-import { CANON_PATHS } from "../lib/site";
+import { btnPlan, btnSecondary } from "../lib/links";
 import { withBase } from "../lib/base";
 
-const ext = { target: "_blank", rel: "noopener noreferrer" };
+const heroWebp = "brand/about/about-ffl-ecommerce-1600x900.webp";
+const heroPng = "brand/about/about-ffl-ecommerce-1600x900.png";
+const heroWebp2x = "brand/about/about-ffl-ecommerce-3200x1800.webp";
+const heroAlt =
+  "Coriolis FFL Ecommerce: core services FFL Accelerator and POS integrations, products FFL Firewall and FFL Messenger";
 
-// CA-VOICE-P1 batch 3 (Paul yes via Chief, 2026-11-10 12:49 PM ET): copy from batch-3/about.md, shipped as drafted.
-const company = ["[GunStoreGame.com](https://www.gunstoregame.com) (the game)","[GunSearchEngine.com](https://www.gunsearchengine.com/for-dealers?utm_source=coriolisagency&utm_medium=referral&utm_campaign=about&utm_content=dealer-program) (on the dealer's site)","[GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=about&utm_content=shoppers-and-demand-intelligence) (shoppers and Demand Intelligence)","[Botopticon.com](https://botopticon.com) (the control room for your AI agents)","[FFL Accelerator](https://fflaccelerator.com) ($569 program)","[FFLIntel](https://fflintel.com) (NICS, sell-through, and search intent)","[FFL Messenger seats, the API and SSO](/ffl-messenger-enterprise) (private, encrypted messaging between verified FFLs)","[Press](/press) (releases)"];
+const alsoFrom = [
+  "[GunStoreGame.com](https://www.gunstoregame.com) (the game)",
+  "[GunSearchEngine.com](https://www.gunsearchengine.com/for-dealers) (on the dealer's site)",
+  "[Botopticon.com](https://botopticon.com) (the control room for your AI agents)",
+  "[FFLIntel](https://fflintel.com) (NICS, sell-through, and search intent)",
+  "[Press](/press) (releases)",
+];
 ---
 
 <BaseLayout
-  title="About Coriolis, LLC | Greenville, SC"
-  description="Coriolis, LLC builds FFL ecommerce, AI products, and Demand Intelligence for OEMs. Greenville, SC."
+  title="About Coriolis, LLC: FFL Ecommerce, FFL Firewall and FFL Messenger"
+  description="Coriolis builds and manages FFL Ecommerce: FFL Accelerator and POS integrations are our core services, and FFL Firewall and FFL Messenger are our products."
   path="/about"
-  ogImagePath={CANON_PATHS.unmet}
+  ogImagePath={heroWebp}
+  ogImageAlt={heroAlt}
+  ogImageWidth={1600}
+  ogImageHeight={900}
 >
   <section class="border-b border-zinc-800/80 py-12 sm:py-16">
     <div
@@ -31,37 +41,88 @@ const company = ["[GunStoreGame.com](https://www.gunstoregame.com) (the game)","
         <h1
           class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white sm:text-4xl"
         >
-          Coriolis, LLC
+          FFL Ecommerce from Coriolis
         </h1>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300" set:html={md("Coriolis, LLC is in Greenville, SC, and the work falls into three lines: ecommerce websites for licensed dealers, an AI Studio that builds on what we already shipped, and Demand Intelligence for the brands that need to know what the market asked for, including what it could not find.")} />
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300" set:html={md("We have consulted 5,000+ FFLs, nearly 2,000 of them got online, the company is at $1M+ ARR, and we have audited thousands of sites. The people at Coriolis are Paul and Joel, and you can write us at [support@coriolisagency.com](mailto:support@coriolisagency.com).")} />
+        <p
+          class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300"
+          set:html={md(
+            "Coriolis builds and manages [FFL Ecommerce](/ecommerce) for gun shops, online-only FFLs, ranges and gunsmiths: WooCommerce stores on a domain you own, where you can sell what's on the shelf, dropship, or both. Our core services are [FFL Accelerator](https://fflaccelerator.com), our managed ecommerce plan, and [POS integrations](/gun-store-pos) that connect the register you already run.",
+          )}
+        />
+        <p
+          class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300"
+          set:html={md(
+            "Our products are [FFL Firewall](https://fflfirewall.com), a WooCommerce plugin for ecommerce security, and [FFL Messenger](https://fflmessenger.com), private, end-to-end encrypted messaging for licensed FFLs.",
+          )}
+        />
+        <p
+          class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300"
+          set:html={md(
+            "Coriolis has 100+ clients and a 5-star Google rating from 17 reviews, and is a member of NSSF, FPC and GOA.",
+          )}
+        />
       </div>
-      <img
-        src={withBase(CANON_PATHS.unmet)}
-        alt="Shop floor: a shopper checks a product on their phone"
-        width="1600"
-        height="900"
-        class="w-full min-w-0 rounded-2xl object-cover ring-1 ring-white/10"
-      />
+      <picture>
+        <source
+          type="image/webp"
+          srcset={`${withBase(heroWebp)} 1x, ${withBase(heroWebp2x)} 2x`}
+        />
+        <img
+          src={withBase(heroPng)}
+          alt={heroAlt}
+          width="1600"
+          height="900"
+          class="w-full min-w-0 rounded-2xl object-cover ring-1 ring-white/10"
+        />
+      </picture>
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"What we build for dealers, and what we sell to brands"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("We build the store you own, and we sell anonymized category demand to brands. The dealer gets WooCommerce on a domain they own. The brand gets a full-market read of demand, including searches that came back empty.")} />
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Coriolis is not 4473 software, a NICS system, or a bound-book replacement, and we are not affiliated with Gearfire or RetailBI.")} />
-      <h2 class="mt-10 text-xl font-semibold text-white">{"The rest of the company, including the sites we already run"}</h2>
+      <h2 class="text-xl font-semibold text-white">Coriolis core services</h2>
+      <h3 class="mt-6 text-lg font-semibold text-white">FFL Accelerator</h3>
+      <p
+        class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400"
+        set:html={md(
+          "[FFL Accelerator](https://fflaccelerator.com) is FFL Ecommerce as a Service: a managed WooCommerce website for FFL dealers, on your domain. We build, host, support and promote your store, and the site is yours.",
+        )}
+      />
+      <h3 class="mt-6 text-lg font-semibold text-white">POS integrations</h3>
+      <p
+        class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400"
+        set:html={md(
+          "We connect the WooCommerce store we build to the register you already run, so the floor and the site stay in sync. That works with AIM, MicroBiz, Rapid Gun Systems, Trident 1, or any other POS that works with WooCommerce, and the [Gun Store POS](/gun-store-pos) page lists each one. The POS company runs the register, and you own the website.",
+        )}
+      />
+      <h2 class="mt-10 text-xl font-semibold text-white">Coriolis products</h2>
+      <h3 class="mt-6 text-lg font-semibold text-white">FFL Firewall</h3>
+      <p
+        class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400"
+        set:html={md(
+          "[FFL Firewall](https://fflfirewall.com) is a WooCommerce plugin that watches your checkout for items that can't ship to the shopper's ZIP, puts risky orders on hold for you to review, and blocks or slows abusive bots, scrapers and AI agents. The features and pricing are on FFLFirewall.com.",
+        )}
+      />
+      <h3 class="mt-6 text-lg font-semibold text-white">FFL Messenger</h3>
+      <p
+        class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400"
+        set:html={md(
+          "[FFL Messenger](https://fflmessenger.com) is a private, opt-in messaging app for licensed FFLs, and every message, document and transfer ticket is end-to-end encrypted. It's free, and for seats, the API and SSO, see [FFL Messenger Enterprise](/ffl-messenger-enterprise).",
+        )}
+      />
+      <h2 class="mt-10 text-xl font-semibold text-white">Also from Coriolis</h2>
       <ul class="mt-4 space-y-1.5 text-sm text-zinc-400">
-        {company.map((item) => <li set:html={md(item)} />)}
+        {alsoFrom.map((item) => <li set:html={md(item)} />)}
       </ul>
-      <p class="mt-8 max-w-3xl text-sm text-zinc-500" set:html={md("FFLIntel is the industry desk that keeps three numbers from becoming one: background checks (NICS), register sell-through (including the RetailBI Firearm Sales Index), and search intent. It is published by Coriolis, LLC, and is not affiliated with Gearfire.")} />
     </div>
   </section>
 
   <section class="py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <CtaRow primary="contact" />
+      <div class="flex w-full min-w-0 flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+        <a href={withBase("contact")} class={btnPlan}>Talk to Coriolis</a>
+        <a href={withBase("ecommerce")} class={btnSecondary}>See FFL Ecommerce plans</a>
+      </div>
     </div>
   </section>
 </BaseLayout>
