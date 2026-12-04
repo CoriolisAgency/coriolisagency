@@ -12,11 +12,14 @@ const hrefs = [...navSrc.matchAll(/href:\s*"([^"]+)"/g)].map((m) => m[1]);
 
 assert.deepEqual(labels, [
   "FFL Ecommerce",
+  "Bot Defense",
+  "Case Studies",
+  "FFL Accelerator",
   "FFL Ecommerce",
   "FFL Sovereignty",
-  "Case Studies",
+  "Fraud Detection",
   "Hosting Plans",
-  "FFL Accelerator",
+  "State Compliance",
   "FFL Dropshipping",
   "FFL Dropshipping",
   "FFL Cockpit",
@@ -29,11 +32,14 @@ assert.deepEqual(labels, [
 ]);
 assert.deepEqual(hrefs, [
   "ecommerce",
+  "https://fflfirewall.com",
+  "case-studies",
+  "https://fflaccelerator.com",
   "ecommerce",
   "ffl-sovereignty",
-  "case-studies",
+  "https://fflfirewall.com",
   "ecommerce#plans",
-  "https://fflaccelerator.com",
+  "https://fflfirewall.com",
   "firearms-dropshipping",
   "firearms-dropshipping",
   "ffl-cockpit",
