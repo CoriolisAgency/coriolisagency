@@ -85,8 +85,8 @@ function active(slug: string) {
   class="w-full border-b border-zinc-800/80 bg-[#1a2a44] px-4 py-2 text-center text-xs leading-snug text-zinc-200 text-balance [overflow-wrap:anywhere] sm:px-6 sm:text-sm print:hidden"
 >
   <div class="mx-auto max-w-7xl">
-    {/* QC-CA-TOPBAR (Paul 7:40 PM ET): no rotation. sm and up: both messages side by side with a middle dot. Below sm: the short FFLFirewall.com line only. */}
-    <p class="hidden sm:block" data-promo-msg>
+    {/* CA-TOPBAR-FFLM-CLAIM (Paul 2026-12-04 5:35 AM ET): three messages with middle dots, same line at every width. The bar wraps; no overflow clip. */}
+    <p data-promo-msg>
       Download the{" "}
       <a
         href={withBase("ffl-filters")}
@@ -106,7 +106,7 @@ function active(slug: string) {
         target="_blank"
         rel="noopener"
         class="rounded-sm font-semibold !text-[#c8960c] !underline !decoration-[#c8960c] underline-offset-2 hover:!text-[#e0a910] hover:!decoration-[#e0a910] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8960c]"
-        >FFLFirewall.com</a
+        >FFL Firewall</a
       ><img
         src={withBase("brand/ffl-x/ffl-firewall-icon-small.svg")}
         alt=""
@@ -114,18 +114,16 @@ function active(slug: string) {
         width="20"
         height="20"
         class="ml-1.5 inline-block h-[1.25em] w-[1.25em] align-[-0.25em]"
-      />
-    </p>
-    <p class="sm:hidden" data-promo-msg-short>
-      Secure your ecommerce with{" "}
+      /><span class="mx-2" data-promo-sep>·</span>Claim your{" "}
       <a
-        href="https://www.fflfirewall.com"
+        href="https://fflmessenger.com"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="rounded-sm font-semibold !text-[#c8960c] !underline !decoration-[#c8960c] underline-offset-2 hover:!text-[#e0a910] hover:!decoration-[#e0a910] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c8960c]"
-        >FFLFirewall.com</a
-      ><img
-        src={withBase("brand/ffl-x/ffl-firewall-icon-small.svg")}
+        >FFL Messenger</a
+      >{" "}
+      account<img
+        src={withBase("brand/ffl-x/fflm-mark-on-dark.svg")}
         alt=""
         aria-hidden="true"
         width="20"
