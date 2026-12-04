@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { fflfwLandingNoindex } from "../src/lib/ffl-firewall-release.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
@@ -203,7 +202,7 @@ assert.match(astro, /\/ffl-filters\/connect/, "sitemap filter must exclude conne
 
 const robots = read("public/robots.txt");
 assert.doesNotMatch(robots, /Disallow:\s*\/ffl-filters\/?\s*$/m, "landing page must not be disallowed");
-assert.equal(/^Disallow: \/ffl-firewall$/m.test(robots), fflfwLandingNoindex(), "robots.txt Disallow: /ffl-firewall matches FFLFW_V1_LIVE");
+assert.doesNotMatch(robots, /^Disallow: \/ffl-firewall$/m, "robots.txt does not disallow /ffl-firewall");
 
 const pkg = JSON.parse(read("package.json"));
 assert.match(pkg.scripts["test:ci"], /test-ffl-filters-connect\.mjs/);
