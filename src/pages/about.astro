@@ -5,10 +5,17 @@ import { btnPlan, btnSecondary } from "../lib/links";
 import { withBase } from "../lib/base";
 
 const heroWebp = "brand/about/about-ffl-ecommerce-1600x900.webp";
-const heroPng = "brand/about/about-ffl-ecommerce-1600x900.png";
-const heroWebp2x = "brand/about/about-ffl-ecommerce-3200x1800.webp";
 const heroAlt =
   "Coriolis FFL Ecommerce: core services FFL Accelerator and POS integrations, products FFL Firewall and FFL Messenger";
+
+const lockups = [
+  { slug: "accelerator", name: "FFL Accelerator", w: 936 },
+  { slug: "firewall", name: "FFL Firewall", w: 753 },
+  { slug: "messenger", name: "FFL Messenger", w: 901 },
+  { slug: "filters", name: "FFL Filters", w: 711 },
+  { slug: "gse", name: "GunSearchEngine", w: 1061 },
+  { slug: "ai-studio", name: "AI Studio", w: 640 },
+];
 
 const alsoFrom = [
   "[GunStoreGame.com](https://www.gunstoregame.com) (the game)",
@@ -62,19 +69,25 @@ const alsoFrom = [
           )}
         />
       </div>
-      <picture>
-        <source
-          type="image/webp"
-          srcset={`${withBase(heroWebp)} 1x, ${withBase(heroWebp2x)} 2x`}
-        />
-        <img
-          src={withBase(heroPng)}
-          alt={heroAlt}
-          width="1600"
-          height="900"
-          class="w-full min-w-0 rounded-2xl object-cover ring-1 ring-white/10"
-        />
-      </picture>
+      <div
+        class="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 rounded-2xl bg-[#0A0A0C] p-5 ring-1 ring-white/10 sm:grid-cols-2 sm:p-6"
+      >
+        {
+          lockups.map((l) => (
+            <div class="flex min-w-0 items-center">
+              <img
+                src={withBase(`brand/ffl-x/lockups/${l.slug}-lockup.webp`)}
+                alt={`${l.name} logo`}
+                width={l.w}
+                height="192"
+                decoding="async"
+                class="block h-auto max-w-full"
+                style={`width: ${((l.w / 1061) * 100).toFixed(2)}%`}
+              />
+            </div>
+          ))
+        }
+      </div>
     </div>
   </section>
 
