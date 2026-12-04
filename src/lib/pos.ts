@@ -337,7 +337,7 @@ export const POS_PAGES: PosPage[] = [
     h1: "WooCommerce for MicroBiz POS",
     // CA-VOICE-P1 batch 4 (Paul yes via Chief, 2026-11-10 12:49 PM ET): copy from batch-4/microbiz-pos.md, shipped as drafted.
     lede: "WooCommerce for MicroBiz POS starts with this: MicroBiz has a WooCommerce integration, so you keep MicroBiz at the counter, and Coriolis builds the store on your domain. MicroBiz publishes products and prices to it and pulls web orders back in.",
-    ledeMore: "MicroBiz POS is MicroBiz's gun-store product. If you run MicroBiz POS at the counter, this is your page, and the integration below is the one you get.",
+    ledeMore: "If you run MicroBiz POS at the counter, this is your page, and the integration below is the one you get.",
     voice: {
       sections: [
         {
@@ -365,7 +365,7 @@ export const POS_PAGES: PosPage[] = [
           ],
         },
       ],
-      faqHeading: "The questions shops ask about connecting MicroBiz, or MicroBiz POS, to a store they own",
+      faqHeading: "The questions shops ask about connecting MicroBiz to a store they own",
       talkHeading: "Tell us about the website you want and we'll make it happen.",
       talkSubline: "We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time.",
       dropshipLabel: "listing distributor catalogs on a store you own",
