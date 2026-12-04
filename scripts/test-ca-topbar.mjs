@@ -16,7 +16,7 @@ if (html) {
   assert.ok(!/data-promo-msg-short/.test(bar[1]), "no short mobile line in the built bar");
   assert.equal(
     flat(wide[1]),
-    "Download the FFL Filters plugin for WooCommerce (it's free)·Secure your ecommerce eco-system with FFL Firewall·Claim your FFL Messenger account",
+    "Download the FFL Filters plugin for WooCommerce (it's free)·Secure your ecommerce eco-system with FFL Firewall·Claim your free FFL Messenger account",
     "text exact: three messages with middle dots, no emoji",
   );
   assert.equal([...wide[1].matchAll(/<span[^>]*data-promo-sep[^>]*>·<\/span>/g)].length, 2, "two middle-dot separators");
@@ -38,6 +38,6 @@ if (html) {
   for (const im of imgs) assert.ok(/alt=""/.test(im) && /aria-hidden="true"/.test(im), "marks are decorative");
   assert.match(imgs[0], /ffl-filters-icon-small\.svg/);
   assert.match(imgs[1], /ffl-firewall-icon-small\.svg/);
-  assert.match(imgs[2], /fflm-mark-on-dark\.svg/);
+  assert.match(imgs[2], /fflm-app-icon\.svg/);
 }
 console.log("ok  ca-topbar: no rotation, three messages with middle dots at every width, FFL Firewall label, FFL Messenger claim + mark, no 500REASONS, bar bg");
