@@ -24,6 +24,8 @@ const SKIP = new Set([
   "/unum",
   "/press/unum-partners-with-coriolis",
   "/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",
+  // CA-SEO-ORPHAN-LINKS (Paul 2026-12-04 5:38 AM ET): off the sitemap; the page stays live.
+  "/press/eggnog-sales-151-million-pounds-nog-wars",
   "/grok-bot-setup",
   // FFLFW-LANDING: noindex at launch, off the sitemap. FFLFW-LANDING-1-0: /ffl-firewall is dated once
   // FFLFW_V1_LIVE flips (src/lib/ffl-firewall-release.mjs); terms and the setup guide stay out.
