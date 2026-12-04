@@ -198,6 +198,8 @@ const allowed = new Set([
   "tests/ffl-filters-download-gate.spec.ts",
   // robots.txt may mention /ffl-filters paths historically; a crawl rule, not a link.
   "public/robots.txt",
+  // CA-SEO-LATTICE-DOCS (Paul 2026-12-04 5:38 AM ET retired CA-NAV-FFLF): the lattice documents /ffl-filters; the links stay.
+  "docs/seo-lattice.md",
 ]);
 const pageRef = /\/ffl-filters(?!\/connect|-connect)(?=["'`)\s/?#]|$)/m;
 // FFL Firewall zips also live under /downloads/ (Paul 10:28 AM ET, FFL Filters pattern), so only other /downloads/ paths count.
