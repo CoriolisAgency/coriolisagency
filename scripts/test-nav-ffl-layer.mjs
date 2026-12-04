@@ -186,7 +186,7 @@ assert.doesNotMatch(chrome, /newTab/);
     assert.match(a.attrs, /rel="noopener"/, `${a.label} carries rel=noopener`);
   }
   assert.deepEqual(anchors.filter((a) => /target=/.test(a.attrs)).map((a) => a.label), ["FFL Accelerator", "FFL Firewall"], "only FFL Accelerator and FFL Firewall open a new tab");
-  assert.deepEqual(anchors.slice(4).map((a) => a.label), ["Case studies", "News", "Privacy", "Master Services Agreement"], "all other footer links share the one row");
+  assert.deepEqual(anchors.slice(4).map((a) => a.label), ["About", "Case studies", "News", "Privacy", "Master Services Agreement"], "all other footer links share the one row");
   assert.doesNotMatch(footer, /withBase\("stack"\)|>Stack<\/a>|withBase\("ffl-filters"\)|>FFL Filters<\/a>/, "Stack and FFL Filters are not footer links");
   assert.equal([...footer.matchAll(/<a\b/g)].length, anchors.length, "every footer link sits in the one row");
   // Centered, one row from lg up (wraps, centered, below lg).

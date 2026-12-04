@@ -81,6 +81,8 @@ export default defineConfig({
         !page.includes("/press/unum-partners-with-coriolis") &&
         // ORCHID-FFLFW-PR-UNLISTED (Paul 2026-11-30 7:42 AM ET): unlisted release, noindex, off the sitemap.
         !page.includes("/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security") &&
+        // CA-SEO-ORPHAN-LINKS (Paul 2026-12-04 5:38 AM ET): drop /press/eggnog from the CA sitemap; leave the page live (canonical is on GSE).
+        !page.includes("/press/eggnog-sales-151-million-pounds-nog-wars") &&
         // AGENCY-GROKBOT-NOINDEX (Paul via Chief 2026-11-05 6:02 PM ET): keep page, unlinked, noindex.
         !page.includes("/grok-bot-setup") &&
         // CA-FFLF-LEAD-RECEIVER: public lead-handoff page, noindex, off the sitemap.
