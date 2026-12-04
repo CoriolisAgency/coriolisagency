@@ -33,6 +33,10 @@
  * to read at the same weight as MicroBiz POS and OtterText. In both loop tracks.
  * CA-HOMEPAGE-PARTNERS-ORCHID size (Paul 2026-11-30 10:19 AM ET): "too big, reduce by
  * 20%": Orchid only, 80% of the old size (h-[25.6px] / sm:h-[38.4px]).
+ * CA-PARTNERS-FFLLAW (Paul 2026-12-04 6:07 AM ET): add the official FFL Law
+ * white lockup from https://ffllaw.com/wp-content/uploads/2020/03/white-logo.png
+ * at the end of the row with the shared silhouette treatment, linked to
+ * https://ffllaw.com in a new tab. In both loop tracks.
  */
 import { withBase } from "../lib/base";
 
@@ -57,6 +61,7 @@ const PARTNERS: {
   { name: "FFL Filters", src: "partners/ffl-filters.svg", width: 129, height: 40, href: "ffl-filters" },
   { name: "FFL Firewall", src: "partners/ffl-firewall.svg", width: 139, height: 40 },
   { name: "Orchid Advisors", src: "partners/orchid-advisors-logo-color.png", width: 171, height: 38, href: "https://orchidadvisors.com", alt: "Orchid Advisors", imgClass: "h-[25.6px] w-auto opacity-70 brightness-0 invert sm:h-[38.4px]" },
+  { name: "FFL Law", src: "partners/ffl-law.png", width: 198, height: 40, href: "https://ffllaw.com" },
 ];
 
 const isExternalHref = (href: string) => /^https?:\/\//.test(href);
