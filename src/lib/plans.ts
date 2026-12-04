@@ -68,6 +68,8 @@ export const PLANS: Plan[] = [
       {
         label: "Marketplace Integrations:",
         items: [
+          // CA-MILITIA-GSE-LINK (Paul 2026-12-04 5:27 AM ET via Chief): first; gse-links turns the name into a new-tab link. The other entries stay plain text.
+          "GunSearchEngine.com",
           "GunBroker.com",
           "AmmoSeek.com",
           "Gun.Deals",
