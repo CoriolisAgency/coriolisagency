@@ -1,5 +1,7 @@
 # Coriolis, LLC — SEO lattice
 
+> **Updated Fri Dec 4, 2026, about 5:45 AM ET (SERP, live crawl).** Added `/website-plans`, `/ffl-filters` and `/ffl-firewall`. Paul (via Chief, 5:38 AM ET) retired the FFL Filters link lock (CA-NAV-FFLF); the `/ffl-filters` links on coriolisagency.com stay. Orphan inlinks (`/about`, `/stack`), homepage pillar links to `/ai-studio` and `/demand-intelligence`, and `/ecommerce` → `/stack` shipped in #308 (06797ac). GSC for this update is MISSING (`GSC_SERVICE_ACCOUNT_JSON` unset).
+
 > **Governed by `coriolis/docs/seo/`.** The canonical ecosystem SEO docs live in `CoriolisAgency/coriolis` under [`docs/seo/`](https://github.com/CoriolisAgency/coriolis/tree/main/docs/seo); start with [`ARCHITECTURE.md`](https://github.com/CoriolisAgency/coriolis/blob/main/docs/seo/ARCHITECTURE.md). This file keeps only this site's page table and points back there. Where they differ for agency terms, `docs/seo/PAGE-MAP.md` wins.
 
 ## Role
@@ -20,12 +22,16 @@
 - GunSearchEngine owns shopper intents in its own lattice (`gunsearchengine/docs/seo-lattice.md`); no page on this site targets them.
 - **2abetsy.com** stays up. It is **not** a door.
 - **GunSearchAgent** (gunsearchagent.com) is **retired**. It owns nothing. Do not link it.
+- **fflfirewall.com** is the FFL Firewall product site. The agency landing and zip download stay on this host at `/ffl-firewall`.
 
 | Intent | Ranking owner |
 |--------|----------------|
 | Coriolis / Coriolis Agency / Coriolis LLC | **This site** `/`. Legacy 301 (SEO-TECH-WEEK1): `/firearms-digital-marketing-agency` 301s here |
-| FFL website plans / WooCommerce hosting ladder / plan prices (Minute Man $169 → FFL Accelerator $569), "ffl website pricing", "gun store website plans" | **This site** `/ecommerce` — owns the ladder. The `#ffl-accelerator` card links once to `https://fflaccelerator.com/` (S3.1). Legacy 301s (SEO-TECH-WEEK1): `/custom-gun-store-websites-branding-matters-firearms-ecommerce` and `/ammoseek-automation-for-gun-stores` 301 here |
+| FFL website plans / WooCommerce hosting ladder / plan prices (Minute Man $169 → FFL Accelerator $569), "ffl website pricing", "gun store website plans" | **This site** `/ecommerce` — owns the ladder. `/website-plans` is the header CTA companion and does **not** own these terms (see its row). The `#ffl-accelerator` card links once to `https://fflaccelerator.com/` (S3.1). Legacy 301s (SEO-TECH-WEEK1): `/custom-gun-store-websites-branding-matters-firearms-ecommerce` and `/ammoseek-automation-for-gun-stores` 301 here |
 | Support (OPS-3): "ffl website cost", "how much does an ffl website cost" | **This site** `/ffl-website-cost`. Support page, not an owner: links to `/ecommerce`, never takes the `/ecommerce` H1 or "plans / pricing" terms in a title or H1. Prices render from `src/lib/plans.ts`. No AmmoReady or Gearfire prices. No FAQ or HowTo JSON-LD |
+| Website plans comparison (header CTA; monthly plans and setup packages on one page) | **This site** `/website-plans`. Conversion companion in the FFL Ecommerce cluster. **Does not own** the plan-price head terms (`/ecommerce` owns them). Live title: "FFL Website Hosting Plans and Setup Packages \| Coriolis". Live H1: "The five monthly plans, from Minute Man through FFL Accelerator". Self-canonical (Paul/Karp, 2026-11-27, CA-WPLANS-TITLE-META). Shares plan and setup data with `/ecommerce`. SERP watches both in GSC for cannibalization (GSC MISSING as of this update). |
+| FFL Filters (free WooCommerce product-filter plugin for FFL dealers) | **This site** `/ffl-filters`. Supporting product page in the FFL Ecommerce cluster. Owns the product name and FFL or gun-store WooCommerce filter-plugin terms on this host. Indexable (CA-FFLF-INDEX, #196). Live title: "FFL Filters: a free WooCommerce filter plugin for gun stores \| Coriolis". Live H1: "A free WooCommerce filter plugin built for FFL dealers". |
+| FFL Firewall (state shipping compliance, fraud detection, bot defense, threat intelligence) | **This site** `/ffl-firewall` is the agency landing and plugin download, in the FFL Ecommerce cluster. Indexable since FFLFW-RELEASE-1-0 (#244, 2026-11-25). Live title: "FFL Firewall: state shipping checks and managed security for WooCommerce FFL dealers \| Coriolis". Live H1: "State Compliance, Fraud Detection, Bot Defense and Threat Intelligence for FFLs". The product site is **fflfirewall.com**; the FFL Ecommerce dropdown items (Bot Defense, Fraud Detection, State Compliance, #305) and the footer "FFL Firewall" link go there, not to this URL. `/ffl-firewall/setup` is noindex and stays out of the sitemap. `/ffl-firewall/terms` is indexable and allowed in robots.txt; it is not in the sitemap today. Watch overlap with fflfirewall.com; no consolidation call without GSC. |
 | Firearms dropshipping / FFL dropshipping | **This site** `/firearms-dropshipping` |
 | FFL Cockpit + “what website do I use” | **This site** `/ffl-cockpit` |
 | AmmoReady alternative | **This site** `/ammoready-alternative`. Retired duplicates redirect here (OPS-2): `/ammoready-alternative-why-ffls-are-switching-to-coriolis` 301s here; the old trailing-slash blog URL `/ammoready-alternative/` 308s here (Vercel trailing-slash rule, one hop) |
@@ -76,16 +82,23 @@
    - No thin pages built to carry links.
    - Accepted in-body paths: GSE dealer posts → `/ecommerce`, `/firearms-dropshipping`, `/ffl-cockpit`, `/case-studies/*` (one per post), and `/gun-store-pos` on dealer post D2 only (Paul 2026-11-10 8:36 AM ET (via Chief)); GSE industry or dealer news posts → `/ecommerce`, `/firearms-dropshipping`, `/ffl-cockpit`, `/case-studies/*` (one per post), never `/gun-store-pos`; GSE shopper posts → none; GSE political news posts → none unless it genuinely fits; FFLIntel notes → one soft line at the end only, to `/ecommerce`, `/firearms-dropshipping` or `/demand-intelligence` (never `/gun-store-pos`). Never `/ffl-messenger-enterprise`.
    - Outside links matter most: partner, press, roundup and association links stay the main authority plan (LINK-PLAN §5).
+10. **CA-NAV-FFLF is retired** (Paul, 2026-12-04 5:38 AM ET, via Chief). The earlier "no `/ffl-filters` links" rule, including the Nov 17 extension to off-site posts, no longer applies. `/ffl-filters` links on this site stay. Off-site posts may link to `/ffl-filters` where it fits the reader's next question, under the same family-link rules as other agency pages (rule 9).
 
 ## Internal links
 
-- Home → four pillars (FFL Ecommerce, Gun Store POS, AI Studio, Demand Intelligence)
-- Ecommerce → Accelerator (external) + contact + setup checkout + dropshipping / Cockpit / AmmoReady / Gearfire / best-store / email / POS cluster (Gun Store POS `/gun-store-pos`, AIM POS, MicroBiz POS `/microbiz-pos`, Trident 1 POS, Rapid Gun Systems) + `/stack`
+Live inlinks and outlinks below are from the Dec 4, 2026, about 5:32 AM ET crawl, except items marked shipped in #308 (06797ac), which are live as of that merge.
+
+- Home → four pillars (FFL Ecommerce, Gun Store POS, AI Studio, Demand Intelligence). **Live:** the homepage body links `/ecommerce`, `/gun-store-pos`, `/ai-studio` and `/demand-intelligence` (#308, 06797ac).
+- Ecommerce → Accelerator (external) + contact + setup checkout + dropshipping / Cockpit / AmmoReady / Gearfire / best-store / email / POS cluster (Gun Store POS `/gun-store-pos`, AIM POS, MicroBiz POS `/microbiz-pos`, Trident 1 POS, Rapid Gun Systems) + `/stack`. **Live:** those ecommerce body links are present, including `/stack` (#308, 06797ac).
+- `/website-plans` (header "Website Plans" CTA, sitewide nav, Paul 2026-11-27): no body inlinks today. Outbound (live): `/ffl-website-cost`, `/websites-for-ranges-gunsmiths-instructors`, one plan-card link to `https://fflaccelerator.com/`, `https://www.fflfirewall.com/`, GunSearchEngine.com first in the Militia marketplace list (CA-MILITIA-GSE-LINK, #306), and the two setup checkout links.
+- `/ffl-filters` inbound (live; CA-NAV-FFLF retired 2026-12-04 5:38 AM ET, Paul via Chief; the links stay): sitewide top bar, homepage partners marquee, and the FFL Filters pop-up. The footer no longer includes FFL Filters (CA-FOOTER-PRODUCT-LINKS, #284). Outbound (live): the plugin zip, `/contact`, and support@.
+- `/ffl-firewall` inbound (live): only `/ffl-firewall/setup`. Outbound (live): the plugin zip, `/contact`, `/ffl-firewall/terms`, `/ffl-firewall/setup`, support@, and the license checkout.
 - Support pages (OPS-3, one per owned intent) → their owner: `/leave-ammoready` → `/ammoready-alternative`, `/leave-gearfire` → `/gearfire-alternative`, `/ffl-website-cost` → `/ecommerce`. They also link each other and `/ecommerce`. FFLA gets no comparison posts.
 - Gun Store POS `/gun-store-pos` → `/aim-pos`, `/rapid-gun-systems-pos`, `/microbiz-pos` (`/gunbiz-pos` 301s here), `/trident-1-pos` (equal cards, "WooCommerce for ..." anchors), `/contact`
 - AI Studio → live product URLs (proof, not a catalog)
 - Demand Intelligence lives on this site at `/demand-intelligence` (D-N16). Accounts, the portal and the API stay on GunSearchEngine.
-- About → family lattice
+- About → family lattice. **Live:** the footer "About" link points to `/about` (#308, 06797ac).
+- `/stack` has an `/ecommerce` body inlink (#308, 06797ac). Stack stays out of the footer (Paul 2026-11-30 10:18 AM ET lock).
 - Press → `/press` (releases). First post: five FFL AIM POS integrations. Not a product page.
 
 ## FFLA keyword split (FFLA-L1, locked by Paul 2026-10-16)
