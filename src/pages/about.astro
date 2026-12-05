@@ -4,9 +4,10 @@ import { md } from "../lib/md";
 import { btnPlan, btnSecondary } from "../lib/links";
 import { withBase } from "../lib/base";
 
-const heroWebp = "brand/about/about-ffl-ecommerce-1600x900.webp";
-const heroAlt =
-  "Coriolis FFL Ecommerce: core services FFL Accelerator and POS integrations, products FFL Firewall and FFL Messenger";
+const ogImage = "brand/about/about-six-logos-og-1200x630.png";
+// CA-ABOUT-OG-IMAGE: og:image:alt cleared by Karp (sidecar sha8 90588120)
+const ogAlt =
+  "Logos for the six Coriolis products: FFL Accelerator, FFL Firewall, FFL Messenger, FFL Filters, GunSearchEngine and AI Studio.";
 
 const lockups = [
   { slug: "accelerator", name: "FFL Accelerator", w: 936 },
@@ -30,10 +31,10 @@ const alsoFrom = [
   title="About Coriolis, LLC: FFL Ecommerce, FFL Firewall and FFL Messenger"
   description="Coriolis builds and manages FFL Ecommerce: FFL Accelerator and POS integrations are our core services, and FFL Firewall and FFL Messenger are our products."
   path="/about"
-  ogImagePath={heroWebp}
-  ogImageAlt={heroAlt}
-  ogImageWidth={1600}
-  ogImageHeight={900}
+  ogImagePath={ogImage}
+  ogImageAlt={ogAlt}
+  ogImageWidth={1200}
+  ogImageHeight={630}
 >
   <section class="border-b border-zinc-800/80 py-12 sm:py-16">
     <div
