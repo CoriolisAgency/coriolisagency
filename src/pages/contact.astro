@@ -40,6 +40,15 @@ import { md } from "../lib/md";
       </div>
 
       <LeadForm site="coriolisagency" />
+      {/* FFLFW-PARTNERS-LOGOS: ?message= prefills the message box as plain text (value, never HTML), capped at 500 chars, still editable. */}
+      <script is:inline>
+        (function () {
+          var m = new URLSearchParams(location.search).get("message");
+          if (!m) return;
+          var box = document.querySelector('form[data-lf-form] textarea[name="message"]');
+          if (box && !box.value) box.value = m.slice(0, 500);
+        })();
+      </script>
     </div>
   </section>
 </BaseLayout>
