@@ -1,6 +1,6 @@
 // CA-CASESTUDY-BRAND-STORE (Paul 2026-12-08 5:11 PM ET via Chief: "Post it but don't link to it from the Case Study page
 // until we get Jason's approval."): the route builds noindex, and nothing lists or links it (hub, cards, ItemList,
-// nav, llms.txt, sitemap, lastmod). No placeholder text, sign-off, host name or held tee row on the page.
+// nav, llms.txt, sitemap, lastmod). No placeholder text, sign-off or host name on the page.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -18,9 +18,9 @@ assert.ok(start > 0, "TPA entry exists");
 const entry = data.slice(start, data.indexOf("draft:", start) + 20);
 assert.match(entry, /draft:\s*true/, "TPA entry is draft (noindex, unlisted)");
 assert.doesNotMatch(entry, /cardMd:/, "TPA entry has no hub card sentence");
-assert.doesNotMatch(entry.replace(/^\s*\/\/.*$/gm, ""), /tee-back-preview|TPA_TEE_ROW/, "tee back-print row is held");
+assert.equal((entry.match(/tee-back-preview/g) ?? []).length, 4, "tee back-print row (4 tees) is in");
 assert.doesNotMatch(entry, /PLACEHOLDER|WP Engine|SCAVENGE|ZERO GARBAGE/i, "no placeholder, host name or sign-off");
-ok("data: draft entry, tee row held, no placeholder/host/sign-off");
+ok("data: draft entry, tee row in, no placeholder/host/sign-off");
 
 assert.ok(read("astro.config.mjs").includes(`!page.includes("${ROUTE}")`), "sitemap filter drops the TPA route");
 assert.ok(read("scripts/gen-lastmod.mjs").includes(`"${ROUTE}",`), "lastmod generator skips the TPA route");
@@ -41,7 +41,7 @@ for (const rel of [...walk("src"), ...walk("scripts")]) {
 ok("no other source file links it");
 
 const srcs = [...entry.matchAll(/(?:src|hero|og):\s*"([^"]+)"/g)].map((m) => m[1]);
-assert.equal(srcs.length, 16, "hero, og and 14 body images are referenced");
+assert.equal(srcs.length, 20, "hero, og and 18 body images are referenced");
 for (const s of srcs) assert.ok(fs.existsSync(path.join(root, "public", s)), `public${s} exists`);
 ok(`${srcs.length} image files present`);
 

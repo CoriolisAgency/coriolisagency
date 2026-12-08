@@ -24,8 +24,8 @@ export interface CaseImage {
 
 export interface CaseFigureGroup {
   position: "top" | "bottom";
-  /** single: one image. pair: two side by side. strip: a wrapping grid of small images. */
-  layout: "single" | "pair" | "strip";
+  /** single: one image. pair: two side by side. strip: a wrapping grid of small images (5 across). row: 4 across. */
+  layout: "single" | "pair" | "strip" | "row";
   images: CaseImage[];
 }
 
@@ -86,18 +86,6 @@ export const CASE_STUDIES_HUB = {
   intro:
     "Every gun shop sells a little differently, so every store we build is set up for the shop that owns it. Naples Gun Shop keeps AIM POS on the counter, Allegheny Arms sells through its own online store, Target Shotguns is a shotgun specialist on MicroBiz POS, Jim's Armory sells online alongside a YouTube channel, and Parapet Outfitters is a Virginia ammunition maker's online store, each running WooCommerce on the shop's own domain, hosted on WP Engine.",
 } as const;
-
-/** CA-CASESTUDY-BRAND-STORE: Trash Panda Armory tee back-print row, held (not rendered, files not shipped) until Karp rules on it. */
-export const TPA_TEE_ROW: CaseFigureGroup = {
-  position: "bottom",
-  layout: "strip",
-  images: [
-    { src: "/case-studies/trash-panda-armory/tpa-black-label-tomcat-tee-back-preview.webp", alt: "Black Label Tomcat tee, back print.", width: 280, height: 350 },
-    { src: "/case-studies/trash-panda-armory/tpa-dual-view-tee-back-preview.webp", alt: "Dual View tee, back print.", width: 280, height: 350 },
-    { src: "/case-studies/trash-panda-armory/tpa-gi-ghost-tee-back-preview.webp", alt: "GI Ghost tee, back print.", width: 280, height: 350 },
-    { src: "/case-studies/trash-panda-armory/tpa-jurassic-pack-tee-back-preview.webp", alt: "Jurassic Pack tee, back print.", width: 280, height: 350 },
-  ],
-};
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -593,8 +581,16 @@ export const CASE_STUDIES: CaseStudy[] = [
               { src: "/case-studies/trash-panda-armory/Deaths-Whisper-Approved-Website-Mockup.png", alt: "Death's Whisper tee back print.", width: 793, height: 992 },
             ],
           },
-          // Tee back-print row held while Karp rules on it. To add: copy the four tee files to public/case-studies/trash-panda-armory/ and uncomment.
-          // TPA_TEE_ROW,
+          {
+            position: "bottom",
+            layout: "row",
+            images: [
+              { src: "/case-studies/trash-panda-armory/tpa-black-label-tomcat-tee-back-preview.webp", alt: "Black Label Tomcat tee, back print.", width: 280, height: 350 },
+              { src: "/case-studies/trash-panda-armory/tpa-dual-view-tee-back-preview.webp", alt: "Dual View tee, back print.", width: 280, height: 350 },
+              { src: "/case-studies/trash-panda-armory/tpa-gi-ghost-tee-back-preview.webp", alt: "GI Ghost tee, back print.", width: 280, height: 350 },
+              { src: "/case-studies/trash-panda-armory/tpa-jurassic-pack-tee-back-preview.webp", alt: "Jurassic Pack tee, back print.", width: 280, height: 350 },
+            ],
+          },
         ],
       },
       {
