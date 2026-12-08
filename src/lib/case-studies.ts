@@ -14,9 +14,25 @@
 export type Segment = string | { text: string; href: string };
 export type Paragraph = Segment[];
 
+/** CA-CASESTUDY-BRAND-STORE: optional in-body images, rendered under the paragraphs (or under the heading with position "top"). */
+export interface CaseImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export interface CaseFigureGroup {
+  position: "top" | "bottom";
+  /** single: one image. pair: two side by side. strip: a wrapping grid of small images. */
+  layout: "single" | "pair" | "strip";
+  images: CaseImage[];
+}
+
 export interface CaseSection {
   heading: string;
   paragraphs: Paragraph[];
+  figures?: CaseFigureGroup[];
 }
 
 export interface CaseFact {
@@ -70,6 +86,18 @@ export const CASE_STUDIES_HUB = {
   intro:
     "Every gun shop sells a little differently, so every store we build is set up for the shop that owns it. Naples Gun Shop keeps AIM POS on the counter, Allegheny Arms sells through its own online store, Target Shotguns is a shotgun specialist on MicroBiz POS, Jim's Armory sells online alongside a YouTube channel, and Parapet Outfitters is a Virginia ammunition maker's online store, each running WooCommerce on the shop's own domain, hosted on WP Engine.",
 } as const;
+
+/** CA-CASESTUDY-BRAND-STORE: Trash Panda Armory tee back-print row, held (not rendered, files not shipped) until Karp rules on it. */
+export const TPA_TEE_ROW: CaseFigureGroup = {
+  position: "bottom",
+  layout: "strip",
+  images: [
+    { src: "/case-studies/trash-panda-armory/tpa-black-label-tomcat-tee-back-preview.webp", alt: "Black Label Tomcat tee, back print.", width: 280, height: 350 },
+    { src: "/case-studies/trash-panda-armory/tpa-dual-view-tee-back-preview.webp", alt: "Dual View tee, back print.", width: 280, height: 350 },
+    { src: "/case-studies/trash-panda-armory/tpa-gi-ghost-tee-back-preview.webp", alt: "GI Ghost tee, back print.", width: 280, height: 350 },
+    { src: "/case-studies/trash-panda-armory/tpa-jurassic-pack-tee-back-preview.webp", alt: "Jurassic Pack tee, back print.", width: 280, height: 350 },
+  ],
+};
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -450,6 +478,165 @@ export const CASE_STUDIES: CaseStudy[] = [
     og: "/case-studies/parapet-outfitters-og.png",
     alt: "Parapet Outfitters' WooCommerce store by Coriolis, shown on a desktop browser and a phone.",
     draft: false,
+  },
+  {
+    // CA-CASESTUDY-BRAND-STORE (Paul 2026-12-08 5:09 PM ET via Chief: "Get Brandy to write a Case Study for TrashpandaArmory.com and get it live on the site."
+    // 5:11 PM ET: "Post it but don't link to it from the Case Study page until we get Jason's approval." 5:27 PM ET: "And all artwork is approved.
+    // Get the improved version published and give me the link."). Copy: Brandy, case-study.md sha 1068909a7253; handoff-neo.md sha af8a91009988.
+    // Unlinked until Jason approves: draft: true keeps the route (noindex,nofollow) and drops it from the hub cards, hub ItemList, sitemap and lastmod.
+    // Hub card fields stay empty on purpose: never carded until Jason approves and Brandy writes the card.
+    slug: "trash-panda-armory",
+    name: "Trash Panda Armory",
+    kicker: "",
+    cardLine: "",
+    cardLink: "",
+    title: "Trash Panda Armory Case Study: Characters, Art and Apparel | Coriolis",
+    meta: "How Coriolis and owner Jason Panchou built Trash Panda Armory a WooCommerce store with ten original characters, a department for each, and an apparel line.",
+    h1: "Trash Panda Armory: a Florida gun shop with its own cast, art and apparel",
+    facts: [
+      { label: "Store", value: "Trash Panda Armory" },
+      { label: "Type", value: "Owner-operated firearms, gear and apparel shop, Brooksville, Florida" },
+      { label: "Brand", value: "Ten original characters, one for each department" },
+      { label: "Site", value: "trashpandaarmory.com", href: "https://trashpandaarmory.com/" },
+    ],
+    sections: [
+      {
+        heading: "The shop",
+        paragraphs: [
+          [
+            "Jason Panchou owns Trash Panda Armory in Brooksville, on Florida's Nature Coast, and from the start he wanted to build something different, a shop with its own personality and identity. That meant the work covered the whole brand (the characters, the departments, the artwork and an original apparel line) along with the store itself.",
+          ],
+        ],
+        figures: [
+          {
+            position: "bottom",
+            layout: "single",
+            images: [
+              { src: "/case-studies/trash-panda-armory/tpa-official-company-seal-640.webp", alt: "Trash Panda Armory company seal.", width: 640, height: 640 },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The Pack",
+        paragraphs: [
+          [
+            "The center of the brand is the Pack, a cast of ten original characters, and each one runs a department of the store. Ghost, the raccoon, leads the Pack and fronts Featured Gear and New Arrivals. Tomcat runs pistols, Tracer the fox runs hunting rifles and shotguns, and Wraith the crow handles tactical and precision rifles.",
+          ],
+          [
+            "Grim the opossum keeps the ammunition, the Armored Dillo covers body armor and vests, Radar the bat watches over optics and night vision, and Riot the rat sorts parts and accessories. Fuse looks after suppressors and NFA items, and The Collector keeps the used and collectible guns, along with the history behind each one.",
+          ],
+          [
+            "Every character has a name, a written personality and a \"Meet the hero\" page beside a \"Shop gear\" button. A visitor can walk in through the story and meet Tomcat (sharp-eyed, confident and loyal, by the site's account) on the way to a pistol, or skip straight to the shelves.",
+          ],
+        ],
+        figures: [
+          {
+            position: "bottom",
+            layout: "strip",
+            images: [
+              { src: "/case-studies/trash-panda-armory/tpa-ghost-480.webp", alt: "Ghost, Trash Panda Armory character.", width: 480, height: 853 },
+              { src: "/case-studies/trash-panda-armory/tpa-tomcat-480.webp", alt: "Tomcat, Trash Panda Armory character.", width: 480, height: 853 },
+              { src: "/case-studies/trash-panda-armory/tpa-tracer-480.webp", alt: "Tracer, Trash Panda Armory character.", width: 480, height: 869 },
+              { src: "/case-studies/trash-panda-armory/tpa-wraith-480.webp", alt: "Wraith, Trash Panda Armory character.", width: 480, height: 900 },
+              { src: "/case-studies/trash-panda-armory/tpa-grim-480.webp", alt: "Grim, Trash Panda Armory character.", width: 480, height: 855 },
+              { src: "/case-studies/trash-panda-armory/tpa-dillo-480.webp", alt: "The Armored Dillo, Trash Panda Armory character.", width: 480, height: 867 },
+              { src: "/case-studies/trash-panda-armory/tpa-radar-quad-nvg-480.webp", alt: "Radar, Trash Panda Armory character.", width: 480, height: 888 },
+              { src: "/case-studies/trash-panda-armory/tpa-riot-480.webp", alt: "Riot, Trash Panda Armory character.", width: 480, height: 866 },
+              { src: "/case-studies/trash-panda-armory/tpa-fuse-480.webp", alt: "Fuse, Trash Panda Armory character.", width: 480, height: 891 },
+              { src: "/case-studies/trash-panda-armory/tpa-collector-480.webp", alt: "The Collector, Trash Panda Armory character.", width: 480, height: 1091 },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The departments",
+        paragraphs: [
+          [
+            "The catalog is laid out the way the Pack is, so the store reads like ten rooms inside one armory, each with its own host at the door. Each department page opens with its character before the products, which gives a first visit the feel of walking into a shop where somebody knows the stock.",
+          ],
+          [
+            "Behind the departments sit the working parts of a firearms store: a cart and checkout, customer accounts, and a plain-language page on how an online gun purchase moves through a receiving dealer to pickup. A Field Knowledge section adds short guides on firearm basics, optics, cleaning, maintenance, safe storage and choosing gear.",
+          ],
+        ],
+      },
+      {
+        heading: "The artwork",
+        paragraphs: [
+          [
+            "All of the art is original to Trash Panda Armory: the company seal, the character portraits, a lineup poster of the whole Pack, a set of character posters called The Field Roster, and a swamp scene at dusk for the About page. The palette of bronze, steel and bone comes from the Brooksville setting Jason describes there, with cypress, still water and warm evening light.",
+          ],
+        ],
+        figures: [
+          {
+            position: "bottom",
+            layout: "single",
+            images: [
+              { src: "/case-studies/trash-panda-armory/tpa-story-swamp-refocused.webp", alt: "Cypress trees and still water at dusk on Florida's Nature Coast.", width: 2171, height: 724 },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "The apparel line",
+        paragraphs: [
+          [
+            "The original apparel grew out of the same cast, so the shirts carry the characters off the website and into town. The first pieces include the Death's Whisper tee, the Ghost tee, the Ghost Sketch Hoodie, a Florida patch, and graphic tees called GI Ghost, Black Label Tomcat, Jurassic Pack and Dual View. Shoppers can sign up by email to hear when new designs drop.",
+          ],
+        ],
+        figures: [
+          {
+            position: "bottom",
+            layout: "pair",
+            images: [
+              { src: "/case-studies/trash-panda-armory/tpa-ghost-hoodie-preview.webp", alt: "Ghost Sketch Hoodie, front and back.", width: 1536, height: 1024 },
+              { src: "/case-studies/trash-panda-armory/Deaths-Whisper-Approved-Website-Mockup.png", alt: "Death's Whisper tee back print.", width: 793, height: 992 },
+            ],
+          },
+          // Tee back-print row held while Karp rules on it. To add: copy the four tee files to public/case-studies/trash-panda-armory/ and uncomment.
+          // TPA_TEE_ROW,
+        ],
+      },
+      {
+        heading: "How it got made",
+        paragraphs: [
+          [
+            "AI was used heavily throughout this project, and Jason is happy to say so, because the result came from four things working together: the AI tools, human creativity, our team's technical work on the store, and Jason's vision for what the business should become. It took long days, late nights and plenty of changes along the way to get every character, page and shirt where he wanted it.",
+          ],
+        ],
+      },
+      {
+        heading: "What comes next",
+        paragraphs: [
+          [
+            "Jason asked us to pass along his thanks to Joel and the whole Coriolis team, and we owe him the same for the long days he put into getting the details right. He has a long list of plans for Trash Panda Armory, so this case study covers the first chapter of the brand, and we're looking forward to building the next one with him.",
+          ],
+        ],
+      },
+      {
+        heading: "If your shop has a story",
+        paragraphs: [
+          [
+            "If your shop has a mascot, a house style or a story that belongs on the website, a WooCommerce store on your own domain can carry all of it next to the catalog and the FFL checkout. See ",
+            { text: "FFL website plans", href: "/website-plans" },
+            " for pricing, ",
+            { text: "firearms drop shipping", href: "/firearms-dropshipping" },
+            " for listing distributor catalogs, and ",
+            { text: "FFL Cockpit", href: "/ffl-cockpit" },
+            " for the catalog tools our stores run on.",
+          ],
+        ],
+      },
+    ],
+    cta: [],
+    modified: "2026-12-08",
+    pos: null,
+    posHref: null,
+    siteUrl: "https://trashpandaarmory.com/",
+    hero: "/case-studies/trash-panda-armory-hero.webp",
+    og: "/case-studies/trash-panda-armory-og.png",
+    alt: "Trash Panda Armory's original character lineup: a raccoon leader with an armadillo, fox, cat, crow, opossum, rat and bat.",
+    draft: true,
   },
   {
     // DRAFT (Chief 9:06): committed route, noindex,nofollow, off the sitemap, unlinked, not in the hub ItemList.

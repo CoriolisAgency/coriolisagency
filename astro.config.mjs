@@ -75,6 +75,8 @@ export default defineConfig({
         // SEO-U8v2 draft case studies (Chief 9:06): committed routes, noindex,nofollow, off the sitemap.
         !page.includes("/case-studies/the-gun-range") &&
         !page.includes("/case-studies/acme") &&
+        // CA-CASESTUDY-BRAND-STORE (Paul 2026-12-08 5:11 PM ET): posted but unlinked until Jason approves; noindex, off the sitemap.
+        !page.includes("/case-studies/trash-panda-armory") &&
         // UNUM-RETAILER-WELCOME (Paul 2026-11-04 9:39 AM ET): unlinked, noindex, off the sitemap.
         !page.includes("/unum") &&
         !page.includes("/press/unum-partners-with-coriolis") &&
