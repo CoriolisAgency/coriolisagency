@@ -151,6 +151,22 @@ const heroSlides = [
     <div
       class="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:py-20 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
     >
+      <a
+        href="https://ffllaw.com/"
+        target="_blank"
+        rel="noopener"
+        class="ffllaw-hero"
+        data-ffllaw-hero
+      >
+        <img
+          src={withBase("partners/ffl-law-endorsed-by-badge-navy.png")}
+          alt="FFL Law"
+          width="1600"
+          height="535"
+          class="ffllaw-hero__img"
+          decoding="async"
+        />
+      </a>
       <div class="flex min-h-0 w-full min-w-0 flex-col">
         <p
           class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold"
@@ -256,6 +272,30 @@ const heroSlides = [
   </section>
 
   <style>
+    /* CA-FFLLAW-HOME-LOGO: FFL Law badge sits in the hero's top padding (absolute), so it never moves the hero CTA. */
+    .ffllaw-hero {
+      position: absolute;
+      top: 8px;
+      left: 1rem;
+      z-index: 2;
+      display: block;
+      padding: 4px;
+      border-radius: 6px;
+      background: #fff;
+      line-height: 0;
+    }
+    .ffllaw-hero__img {
+      display: block;
+      height: 32px;
+      width: auto;
+    }
+    @media (min-width: 640px) {
+      .ffllaw-hero { left: 1.5rem; }
+    }
+    @media (min-width: 1024px) {
+      .ffllaw-hero { top: 14px; padding: 5px; border-radius: 8px; }
+      .ffllaw-hero__img { height: 42px; }
+    }
     .hero-slider__slide {
       opacity: 0;
       visibility: hidden;
