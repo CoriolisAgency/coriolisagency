@@ -20,6 +20,8 @@ const SKIP = new Set([
   "/unsubscribe",
   "/case-studies/the-gun-range",
   "/case-studies/acme",
+  // CA-CASESTUDY-BRAND-STORE: unlinked until Jason approves, off the sitemap.
+  "/case-studies/trash-panda-armory",
   "/unum",
   "/press/unum-partners-with-coriolis",
   "/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",
