@@ -23,6 +23,21 @@ export type PressPost = {
 
 export const PRESS_POSTS: PressPost[] = [
   {
+    // FFLFW Partner Program release (Paul 2026-12-09 9:16 AM ET via Chief): listed on /press and in the sitemap. CA row id pending.
+    slug: "ffl-firewall-announces-partner-program-to-turn-ecommerce-security-into-revenue-for-2a-companies",
+    path: "/press/ffl-firewall-announces-partner-program-to-turn-ecommerce-security-into-revenue-for-2a-companies",
+    kicker: "Press release",
+    title: "FFL Firewall Announces Partner Program to Turn Ecommerce Security Into Revenue for 2A Companies",
+    dek: "Approved Official Partners share fraud and bot data, build FFL Firewall into their own platforms with help from the team, and earn revenue from every store they bring in.",
+    date: "2026-12-09",
+    dateLabel: "December 9, 2026",
+    location: "Greenville, S.C.",
+    ogImagePath: "brand/fflfw-partner-program-pr-og-1200x630.jpg",
+    heroImagePath: "brand/fflfw-partner-program-pr-hero-1600x900.jpg",
+    imageAlt: "FFL Firewall Partner Program, Official Partner, fflfirewall.com/partners",
+    standalone: true,
+  },
+  {
     // ORCHID-FFLFW-PR-UNLISTED (Paul 2026-11-30 7:42 AM ET via Chief): posted, not on /press yet.
     slug: "orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",
     path: "/press/orchid-partners-with-fflfirewall-com-to-deliver-advanced-ecommerce-security",

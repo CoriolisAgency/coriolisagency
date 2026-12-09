@@ -1,0 +1,122 @@
+---
+/**
+ * /press/ffl-firewall-announces-partner-program-to-turn-ecommerce-security-into-revenue-for-2a-companies
+ * FFLFW Partner Program release (Brandy copy final 2026-12-09, release.md sha 233c315f92f7; Paul 9:16 AM ET via Chief: get it live).
+ * CA row id pending. Same layout, metadata, hero figure and NewsArticle schema as the Orchid release (CC-11),
+ * but listed: indexable, on /press and in the sitemap. Body is release.md verbatim from the H1 down.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CtaRow from "../../components/CtaRow.astro";
+import { LINKS } from "../../lib/links";
+import { pressBySlug } from "../../lib/press";
+import { SITE, SITE_ORIGIN } from "../../lib/site";
+import { withBase } from "../../lib/base";
+
+const post = pressBySlug("ffl-firewall-announces-partner-program-to-turn-ecommerce-security-into-revenue-for-2a-companies")!;
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
+const pageUrl = new URL(withBase(post.path), siteOrigin).href;
+const imageUrl = new URL(withBase(post.ogImagePath), siteOrigin).href;
+const heroPath = post.heroImagePath ?? post.ogImagePath;
+---
+
+<BaseLayout
+  title={`${post.title} | Coriolis Agency`}
+  description={post.dek}
+  path={post.path}
+  ogImagePath={post.ogImagePath}
+  ogType="article"
+  publishedTime={post.date}
+  extraJsonLd={[
+    {
+      "@type": "NewsArticle",
+      "@id": `${pageUrl}#article`,
+      headline: post.title,
+      description: post.dek,
+      datePublished: post.date,
+      dateModified: post.modified ?? post.date,
+      url: pageUrl,
+      image: imageUrl,
+      inLanguage: "en-US",
+      author: {
+        "@type": "Organization",
+        name: SITE.legalName,
+        url: LINKS.home,
+      },
+      publisher: { "@id": `${LINKS.home}/#organization` },
+      isPartOf: { "@id": `${pageUrl}#webpage` },
+    },
+  ]}
+>
+  <article class="border-b border-zinc-800/80 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="text-xs text-zinc-500">
+        <a href={withBase("press")} class="hover:text-sky-300">Press</a>
+        <span class="px-1.5">/</span>
+        Release
+      </p>
+      <p
+        class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold"
+      >
+        For immediate release
+      </p>
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl text-balance"
+      >
+        {post.title}
+      </h1>
+      <p class="mt-4 text-base italic leading-relaxed text-zinc-400">{post.dek}</p>
+      <p class="mt-4 text-sm text-zinc-500">
+        {post.location}, {post.dateLabel}
+      </p>
+
+      <figure class="mt-8 overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <a href="https://www.fflfirewall.com/partners" target="_blank" rel="noopener noreferrer">
+          <picture>
+            <source srcset={withBase(heroPath.replace(/\.jpg$/, ".webp"))} type="image/webp" />
+            <img
+              src={withBase(heroPath)}
+              alt={post.imageAlt}
+              width="1600"
+              height="900"
+              class="w-full bg-[#F6F5F1] object-contain"
+            />
+          </picture>
+        </a>
+      </figure>
+
+<div class="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-zinc-300">
+
+<p>Coriolis Agency today announced the FFL Firewall Partner Program, which has 2A companies work together to turn ecommerce security into a profitable value add, in place of the expensive competitive differentiator it has been for each platform on its own. The program has one tier, Official Partner, and every applicant must be approved before joining.</p>
+
+<p>Card testers, scrapers and fraud rings move from one gun store to the next, and each platform sees only the attacks that land on its own stores. Fraud and bot data sharing in the program is give-to-get: partners report the confirmed fraud and bad bots their own servers catch, and in return they receive the signed reputation feed that FFL Firewall stores already share.</p>
+
+<p>Official Partners earn revenue from every store they bring in. FFL Firewall works with each partner to build the implementation on that partner's own platform, and the playbook is provided once the partner is accepted; the program includes no plugin, because each implementation is built for the partner's own platform. Accepted partners receive three logos: the FFL Firewall brand logo, an "Official Partner" logo and a "Protected by" logo.</p>
+
+<p>"Every gun store platform ends up fighting the same card testers and scrapers by itself, and each one pays to do it," said Paul Angell, Founder of Coriolis Agency. "When 2A companies share what they catch, the security that used to be a cost each platform carried alone generates recurring revenue."</p>
+
+<p>The program is open to custom ecommerce platforms and services built for the 2A industry, and to large online sellers that run their own technology stack. The partners page at fflfirewall.com currently lists <a href="https://orchidadvisors.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">Orchid Advisors</a>, <a href="https://ffllaw.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">FFL Law</a>, <a href="https://fflcockpit.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">FFL Cockpit</a> and <a href="https://firearmcart.com/" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">FirearmCart</a>, along with Coriolis.</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">How to apply</h2>
+
+<p>Companies that want to join can apply at <a href="https://www.fflfirewall.com/partners" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">fflfirewall.com/partners</a>.</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">About FFL Firewall</h2>
+
+<p>FFL Firewall gives firearms sellers fraud detection, bot defense and restricted-item checks at checkout, and it is built by Coriolis Agency in Greenville, S.C. More at <a href="https://www.fflfirewall.com" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">fflfirewall.com</a>.</p>
+
+<h2 class="pt-4 text-lg font-semibold text-white">About Coriolis Agency</h2>
+
+<p>Coriolis Agency (Coriolis, LLC) builds ecommerce websites for FFLs and gun stores on a domain the shop owns, connected to dropshipping and to the register the store already runs. It has more than 100 clients and is a member of NSSF, FPC and GOA. Visit <a href="https://www.coriolisagency.com" target="_blank" rel="noopener noreferrer" class="font-medium !text-sky-400 hover:!underline underline-offset-2">CoriolisAgency.com</a>.</p>
+
+</div>
+
+<p class="mt-10 text-xs leading-relaxed text-zinc-600">FFL Firewall helps you protect your store and catch restricted items at checkout. Sellers are still responsible for what they ship, and this release is not legal advice.</p>
+    </div>
+  </article>
+
+  <section class="py-12">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <CtaRow primary="contact" />
+    </div>
+  </section>
+</BaseLayout>
