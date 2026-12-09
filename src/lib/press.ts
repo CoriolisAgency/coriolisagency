@@ -34,7 +34,7 @@ export const PRESS_POSTS: PressPost[] = [
     location: "Greenville, S.C.",
     ogImagePath: "brand/fflfw-partner-program-pr-og-1200x630.jpg",
     heroImagePath: "brand/fflfw-partner-program-pr-hero-1600x900.jpg",
-    imageAlt: "FFL Firewall Partner Program, Official Partner, fflfirewall.com/partners",
+    imageAlt: "FFL Firewall Partner Program announcement graphic with the FFL Firewall logo, the words Official Partner, and fflfirewall.com/partners",
     standalone: true,
   },
   {
