@@ -6,7 +6,6 @@
  * but listed: indexable, on /press and in the sitemap. Body is release.md verbatim from the H1 down.
  */
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import CtaRow from "../../components/CtaRow.astro";
 import { LINKS } from "../../lib/links";
 import { pressBySlug } from "../../lib/press";
 import { SITE, SITE_ORIGIN } from "../../lib/site";
@@ -111,7 +110,33 @@ const heroPath = post.heroImagePath ?? post.ogImagePath;
 
   <section class="py-12">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
-      <CtaRow primary="contact" />
+      {/* CA-PRESS-BADGE-CTA: Paul 2026-12-09 12:37 PM ET via Chief. Static "Protected by FFL Firewall" badge (light card, Brandy mock 2026-12-09) replaces the CtaRow on this page only. */}
+      <a
+        href="https://www.fflfirewall.com"
+        target="_blank"
+        rel="noopener"
+        aria-label="Protected by FFL Firewall"
+        data-cta="fflfw-badge"
+        class="inline-flex h-[100px] w-[300px] items-center gap-[15px] rounded-[17.5px] bg-white px-[18px] shadow-[0_8px_28px_rgba(0,0,0,0.30)] transition hover:ring-2 hover:ring-sky-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:h-[120px] sm:w-[360px] sm:gap-[18px] sm:rounded-[21px] sm:pl-[22px] sm:pr-6"
+      >
+        <img
+          src={withBase("brand/ffl-firewall/badge/ffl-firewall-badge-tile-156.png")}
+          alt="Protected by FFL Firewall"
+          width="156"
+          height="156"
+          class="h-16 w-16 flex-none rounded-[15px] sm:h-[78px] sm:w-[78px] sm:rounded-[18px]"
+        />
+        <span class="flex flex-col gap-1.5 sm:gap-[7px]">
+          <span aria-hidden="true" class="text-[12.5px] font-medium leading-none tracking-[0.01em] text-[#5a6372] sm:text-[15px]">Protected by</span>
+          <img
+            src={withBase("brand/ffl-firewall/badge/ffl-firewall-wordmark-on-light-50.png")}
+            alt=""
+            width="335"
+            height="50"
+            class="block h-[20.5px] w-auto sm:h-[25px]"
+          />
+        </span>
+      </a>
     </div>
   </section>
 </BaseLayout>
