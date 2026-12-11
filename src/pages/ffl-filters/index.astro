@@ -25,8 +25,8 @@ import { btnPlan, btnSecondary } from "../../lib/links";
 import { withBase } from "../../lib/base";
 import FflFiltersDownloadGate from "../../components/FflFiltersDownloadGate.astro";
 
-const fflfVersion = "1.4.3";
-const fflfChangelog = "On a page that lists its own products with a WooCommerce Product Collection block limited to categories, tags, brands or attributes, the In Stock filter and the other filter counts now count only that collection's products instead of the whole shop.\n\nPicking a filter, using Clear all or removing a chip on that kind of page keeps the shopper on the page instead of sending them to /shop/; pages without their own Product Collection still filter the shop as before.\n\nWhile In Stock is on, out-of-stock products in that page's Product Collection are hidden so the products shown match the counts, and turning In Stock off shows them again.\n\nNew Display tab switch, Start with In Stock on, which is on by default so existing shops keep working the way they do now; the In Stock row has to be enabled on the Filters tab for it to apply.";
+const fflfVersion = "1.4.4";
+const fflfChangelog = "Fix: Out-of-stock single-product pages no longer return a 404 when the In Stock filter is enabled. Out-of-stock items stay hidden in shop, category, tag, search and Product Collection listings, while direct product URLs load normally.\n\nUpdated plugin icons and verified compatibility with WordPress 7.2.";
 const download = `https://github.com/CoriolisAgency/ffl-filters-releases/releases/download/v${fflfVersion}/ffl-filters-${fflfVersion}.zip`;
 const contact = withBase("contact");
 const logo = withBase("brand/ffl-filters/ffl-filters-lockup-on-dark.svg");
