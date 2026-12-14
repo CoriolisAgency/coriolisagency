@@ -88,16 +88,13 @@ assert.match(chrome, /const outlineDesktop =\s*"[^"]*border-zinc-500 bg-transpar
 assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Website Plans CTA in desktop and drawer");
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
-// FFLFW-BADGE-FLOATING-CARD (Paul 1:21 PM ET via Chief): the inline header badge is gone, replaced by the floating card from the
-// FFL Firewall badge script (data-layout="float"), embedded once after the footer on every page with the shared chrome.
+// Paul 2026-12-14 11:34 AM ET: the Threat Level slide-out badge is removed. No replacement badge.
 {
-  assert.doesNotMatch(chrome, /data-threat-badge|data-layout="inline"/, "the inline header badge is removed");
+  assert.doesNotMatch(chrome, /threat-level\.js|data-layout="float"|data-layout="inline"|data-threat-badge|FFLFW-BADGE/, "the Threat Level badge script, mounts, and badge-only padding comments are gone");
+  assert.doesNotMatch(chrome, /Threat Level/, "no Threat Level badge copy remains in the shared chrome");
+  assert.match(chrome, /<p class="px-4 pb-6 text-center text-\[11px\] text-zinc-600">/, "footer copyright padding is pb-6, the spacing from before the floating badge");
   const talk = chrome.indexOf("Talk to Coriolis\n      </a>");
-  assert.ok(talk > 0 && /^\s*<\/nav>/.test(chrome.slice(talk + "Talk to Coriolis\n      </a>".length)), "Talk to Coriolis is the last item in the desktop nav again");
-  assert.equal([...chrome.matchAll(/threat-level\.js/g)].length, 1, "the badge script is embedded once");
-  assert.match(chrome, /<\/footer>[\s\S]*<script is:inline async src="https:\/\/www\.fflfirewall\.com\/badge\/threat-level\.js\?v=[0-9a-f]{7}" data-layout="float"><\/script>/, "floating card script after the footer, data-layout=float, versioned src");
-  assert.match(chrome, /<p class="px-4 pb-\[88px\] text-center text-\[11px\] text-zinc-600 md:pb-\[104px\]">/, "page-end padding clears the floating shield (88 px mobile, 104 px from md)");
-  assert.doesNotMatch(chrome, /threat-level-\d|Threat Level \d/, "no level or badge art is baked into the site; the script draws it");
+  assert.ok(talk > 0 && /^\s*<\/nav>/.test(chrome.slice(talk + "Talk to Coriolis\n      </a>".length)), "Talk to Coriolis is the last item in the desktop nav");
 }
 // Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): FFL Filters left the footer (the ffl-filters page and its other links stay).
 assert.doesNotMatch(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Filters<\/a>/, "footer no longer links FFL Filters");
