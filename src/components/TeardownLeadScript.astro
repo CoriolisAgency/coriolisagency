@@ -1,0 +1,168 @@
+---
+/**
+ * FX-05 client wiring for the shared LeadForm.
+ * LeadForm posts a fixed JSON payload, so offer=teardown is written into the
+ * message on submit (same pattern as TalkSection segment=). Hidden offer field
+ * stays on the form for inspection.
+ */
+import {
+  TEARDOWN_CONFIRM_BODY,
+  TEARDOWN_CONFIRM_HEADING,
+  TEARDOWN_CONFIRM_LINK,
+  TEARDOWN_ERRORS,
+  TEARDOWN_FORM,
+  TEARDOWN_MESSAGE,
+  TEARDOWN_OFFER,
+  TEARDOWN_TAG,
+} from "../lib/teardown";
+import { withBase } from "../lib/base";
+
+interface Props {
+  /** When true, every marked form is a teardown form. When false, only ?offer=teardown. */
+  always?: boolean;
+}
+
+const { always = false } = Astro.props;
+const ecommerceHref = withBase("ecommerce");
+---
+
+<script
+  is:inline
+  define:vars={{
+    always,
+    ecommerceHref,
+    offer: TEARDOWN_OFFER,
+    tag: TEARDOWN_TAG,
+    prefill: TEARDOWN_MESSAGE,
+    labels: TEARDOWN_FORM,
+    errors: TEARDOWN_ERRORS,
+    confirmHeading: TEARDOWN_CONFIRM_HEADING,
+    confirmBody: TEARDOWN_CONFIRM_BODY,
+    confirmLink: TEARDOWN_CONFIRM_LINK,
+  }}
+>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var fromQuery = params.get("offer") === offer;
+    if (!always && !fromQuery) return;
+
+    function setLabel(form, name, text) {
+      var field = form.querySelector('[name="' + name + '"]');
+      var label = field && field.closest("label");
+      if (!label) return;
+      var node = label.childNodes[0];
+      if (node && node.nodeType === 3) node.textContent = text;
+      else label.insertBefore(document.createTextNode(text), label.firstChild);
+    }
+
+    function ensureHidden(form) {
+      var input = form.querySelector('input[name="offer"]');
+      if (!input) {
+        input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "offer";
+        form.appendChild(input);
+      }
+      input.value = offer;
+      var door = form.querySelector('input[name="door"]');
+      if (!door) {
+        door = document.createElement("input");
+        door.type = "hidden";
+        door.name = "door";
+        form.appendChild(door);
+      }
+      door.value = form.getAttribute("data-lf-site") || "coriolisagency";
+    }
+
+    function wireForm(form) {
+      if (form.getAttribute("data-teardown-ready") === "1") return;
+      form.setAttribute("data-teardown-ready", "1");
+      form.setAttribute("data-lf-error", errors.send);
+      form.setAttribute(
+        "data-lf-success",
+        confirmHeading + " " + confirmBody,
+      );
+
+      setLabel(form, "website", labels.website);
+      setLabel(form, "name", labels.name);
+      setLabel(form, "email", labels.email);
+      setLabel(form, "phone", labels.phone);
+      setLabel(form, "company", labels.company);
+
+      var website = form.querySelector('input[name="website"]');
+      var email = form.querySelector('input[name="email"]');
+      var company = form.querySelector('input[name="company"]');
+      var message = form.querySelector('textarea[name="message"]');
+      var submit = form.querySelector("[data-lf-submit]");
+      var note = form.querySelector(".lf-note");
+
+      if (website) {
+        website.required = true;
+        website.placeholder = labels.placeholder;
+        website.addEventListener("invalid", function () {
+          website.setCustomValidity(website.value.trim() ? "" : errors.website);
+        });
+        website.addEventListener("input", function () {
+          website.setCustomValidity("");
+        });
+      }
+      if (email) {
+        email.addEventListener("invalid", function () {
+          email.setCustomValidity(errors.email);
+        });
+        email.addEventListener("input", function () {
+          email.setCustomValidity("");
+        });
+      }
+      if (company) company.required = false;
+      if (submit) submit.textContent = labels.submit;
+      if (note) note.textContent = labels.footnote;
+      if (message && !message.value) message.value = prefill;
+      ensureHidden(form);
+
+      form.addEventListener(
+        "submit",
+        function () {
+          ensureHidden(form);
+          if (!message) return;
+          var body = message.value.replace(/\s*offer=teardown\s*$/, "").trim();
+          if (!body) body = prefill;
+          message.value = body + "\n\n" + tag;
+        },
+        true,
+      );
+
+      var statusEl = form.querySelector("[data-lf-status]");
+      if (statusEl) {
+        var observer = new MutationObserver(function () {
+          if (!statusEl.classList.contains("lf-status-ok")) return;
+          var wrap = form.parentElement;
+          if (!wrap || wrap.querySelector("[data-teardown-confirm-link]")) return;
+          var link = document.createElement("p");
+          link.className = "mt-3 text-sm";
+          link.setAttribute("data-teardown-confirm-link", "1");
+          var a = document.createElement("a");
+          a.href = ecommerceHref;
+          a.className = "font-medium !text-sky-400 hover:!underline underline-offset-2";
+          a.textContent = confirmLink;
+          link.appendChild(a);
+          statusEl.insertAdjacentElement("afterend", link);
+        });
+        observer.observe(statusEl, { attributes: true, childList: true, characterData: true, subtree: true });
+      }
+    }
+
+    function wireAll() {
+      var forms = always
+        ? document.querySelectorAll("[data-teardown-form] form[data-lf-form]")
+        : document.querySelectorAll("form[data-lf-form]");
+      forms.forEach(wireForm);
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", wireAll);
+    } else {
+      wireAll();
+    }
+  })();
+</script>
