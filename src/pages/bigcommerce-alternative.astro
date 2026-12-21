@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaRow from "../components/CtaRow.astro";
+import EcommerceCluster from "../components/EcommerceCluster.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import SwitchChecklist from "../components/SwitchChecklist.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
+import { FAQ_BIGCOMMERCE } from "../lib/faq";
+import { HOWTO_SWITCH } from "../lib/howto";
+import { CANON_PATHS } from "../lib/site";
+import TalkSection from "../components/TalkSection.astro";
+import { md } from "../lib/md";
+
+// FX-11 (Paul 2026-12-21 9:07 AM ET): Brandy Wave 1 copy pack, verbatim.
+const checklist = [
+  "**Ownership.** Is the store hosted on the platform's account, or WooCommerce on your domain that leaves with you?",
+  "**FFL checkout.** Does the buyer pick a receiving dealer at checkout, and who sets that up?",
+  "**Catalogs.** Can you list your shelf stock next to distributor catalogs, and how many distributors?",
+  "**Register.** Can the site connect to the register at your counter?",
+  "**Total cost.** Monthly plan, setup, apps, payment fees and support. Compare invoices, not brochure claims.",
+  "**Exit.** What exports, what redirects, and does the storefront come with you?",
+  "**Support.** Who answers when a mixed cart fails on a Friday?",
+];
+const switchSteps = [
+  "Keep your domain. We build the new WooCommerce store on it before you close anything on BigCommerce.",
+  "Export your products, customers and orders from BigCommerce, and we map the catalog, whether that's shelf stock, FFL Cockpit distributor feeds or both.",
+  "Redirect the URLs that already rank to their new pages, using Google Search Console to find the ones that bring traffic.",
+  "Wire FFL Checkout, payments and taxes, then test a mixed cart with a firearm and an accessory together.",
+  "Connect the register only if you want the counter and the site to share inventory, which happens on Warlord and FFL Accelerator.",
+  "Point the domain to the new store once it checks out cleanly, and the WooCommerce site stays yours.",
+];
+---
+
+<BaseLayout
+  title="BigCommerce Alternative for Gun Stores | Coriolis"
+  description="Moving a gun store off BigCommerce or Shopify? Coriolis migrates it to WooCommerce on your domain, with FFL Checkout and 21 distributor catalogs."
+  path="/bigcommerce-alternative"
+  ogImagePath={CANON_PATHS.rangeMckinney}
+  faq={FAQ_BIGCOMMERCE}
+  extraJsonLd={[HOWTO_SWITCH]}
+>
+  <section class="border-b border-zinc-800/80 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+        Ecommerce · Switch
+      </p>
+      <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+        BigCommerce alternative for brick-and-mortar gun stores
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("BigCommerce is a general ecommerce platform, and it markets a firearms and tactical setup for regulated sellers, so a gun store can run on it. Many independent gun stores still move to WooCommerce because they want the store itself on their own domain, with FFL checkout, distributor catalogs and their register connected by people who work with FFLs every day. Coriolis is the BigCommerce alternative for brick-and-mortar gun stores: we migrate your store to WooCommerce that you own, connect 21 distributor catalogs through FFL Cockpit, and keep the register at your counter.")} />
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Comparing Shopify instead? See [WooCommerce vs Shopify for gun stores](/woocommerce-vs-shopify-for-gun-stores). Leaving AmmoReady, Gearfire or Coreware? See the [AmmoReady alternative](/ammoready-alternative), the [Gearfire alternative](/gearfire-alternative) or the [Coreware alternative](/coreware-alternative).")} />
+      <div class="mt-8">
+        <CtaRow talk primary="ecommerce" showGsa={false} />
+      </div>
+      <EcommerceCluster current="bigcommerce-alternative" />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"Why brick-and-mortar gun stores move off BigCommerce"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("A mainstream cart is built for general retail, so the pieces a gun store needs, like picking a receiving dealer at checkout, routing serialized firearms FFL to FFL, and listing distributor catalogs next to shelf stock, usually come from add-on apps and custom setup. On a Coriolis WooCommerce store, FFL Checkout handles dealer selection at checkout and FFL Cockpit brings in 21 distributor catalogs, and we set both up and support them. You also own the WooCommerce site, so if you ever leave us, the store goes with you.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("BigCommerce's acceptable use policy, published by its parent company Commerce, lists firearms and ammunition among \"Highly Regulated Products\" that carry extra responsibilities for the seller. Read the current policy for the products you sell before you decide, and this is not legal advice.")} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"How to compare a BigCommerce gun store setup with WooCommerce"}</h2>
+      <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
+        {checklist.map((item) => <li set:html={md(item)} />)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"How to migrate from BigCommerce to WooCommerce, in this order"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Keep your BigCommerce store live until the new WooCommerce store is ready. Your counter keeps selling the whole time, because nothing changes on the floor until the domain points to the new site.")} />
+      <SwitchChecklist steps={switchSteps} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"What stays yours when you move off BigCommerce"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Your domain stays in your name, and the WooCommerce store belongs to you. Your products, customers and orders come across from your BigCommerce export, and we'll check the export with you before the move so nothing important gets left behind. The register at your counter, your 4473s and your bound book stay where they are, and Coriolis doesn't run them.")} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"Moving off Shopify works the same way"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If your gun store is on Shopify, the migration follows the same six steps, and the ownership question is covered in detail on [WooCommerce vs Shopify for gun stores](/woocommerce-vs-shopify-for-gun-stores). Shopify's Terms of Service say that on termination \"your Shopify Store will be taken offline\", while a WooCommerce store on your domain stays yours if you cancel with us.")} />
+    </div>
+  </section>
+
+  <TeardownOffer variant="switcher" />
+
+  <FaqBlock items={FAQ_BIGCOMMERCE} heading={"The questions gun stores ask about moving off BigCommerce or Shopify"} />
+
+  <TalkSection heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} />
+</BaseLayout>

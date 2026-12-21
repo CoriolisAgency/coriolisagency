@@ -31,7 +31,9 @@ for (const [name, src] of [["ecommerce.astro", eco], ["website-plans.astro", wp]
 }
 assert.doesNotMatch(eco, /PLANS\.map|SETUP\.map|PLAN_TAGLINE_EMOJI/, "ecommerce.astro has no private copy of the plan or setup cards");
 const wpBody = wp.slice(wp.indexOf("---", 3) + 3); // markup after the frontmatter comments
-assert.doesNotMatch(wpBody, /PLANS|SETUP|BulletList|set:html|<p[ >]|<h2/, "website-plans.astro composes no cards or copy of its own");
+assert.doesNotMatch(wpBody, /PLANS|SETUP|BulletList|set:html/, "website-plans.astro composes no plan or setup cards of its own");
+assert.match(wpBody, /<TeardownOffer band \/>/, "FX-13 teardown CTA band after setup");
+assert.match(wpBody, /<FflaRunItBridge \/>/, "FX-13 run-it-for-me bridge after teardown");
 const plansComp = read("src/components/HostingPlansSection.astro");
 const setupComp = read("src/components/SetupPackagesSection.astro");
 assert.match(plansComp, /PLANS\.map/, "plan cards read plans.ts");
@@ -113,6 +115,10 @@ if (fs.existsSync(dist)) {
     return html.slice(s, html.indexOf("</section>", s) + 10);
   };
   assert.equal(block(wpHtml, "plans").replace("<h1 ", "<h2 ").replace("</h1>", "</h2>"), block(ecoHtml, "plans"), "plan cards identical on both pages");
+  assert.match(block(wpHtml, "plans"), /Want us to run it for you\? FFL Accelerator is our managed ecommerce plan, where Paul and Joel run the store for you\./, "FX-13 run-it-for-me line on the FFL Accelerator card");
+  assert.match(wpHtml, /See how FFL Accelerator runs it for you/);
+  assert.match(wpHtml, /href="https:\/\/fflaccelerator.com\/"/);
+  assert.doesNotMatch(wpHtml, /fflaccelerator\.com\/\?[^"]*utm_/);
   assert.equal(block(wpHtml, "setup"), block(ecoHtml, "setup"), "setup packages identical on both pages");
   assert.ok(block(wpHtml, "setup").includes("<li>GunSearchEngine.com setup (free plan)</li>"), "setup bullet stays plain text on /website-plans, as on /ecommerce");
   assert.ok(block(ecoHtml, "setup").includes("<li>GunSearchEngine.com setup (free plan)</li>"), "setup bullet stays plain text on /ecommerce");

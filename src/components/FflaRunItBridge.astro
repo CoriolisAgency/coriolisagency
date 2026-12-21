@@ -1,0 +1,15 @@
+---
+/** FX-13: "run it for me" bridge. Clean B2B link to FFL Accelerator, no UTM. */
+import { linkClass } from "../lib/links";
+import { FFLA_HREF, FFLA_RUN_IT_BODY, FFLA_RUN_IT_HEADING, FFLA_RUN_IT_LINK } from "../lib/teardown";
+---
+
+<section class="border-t border-zinc-800/80 py-12">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <h2 class="text-xl font-semibold text-white">{FFLA_RUN_IT_HEADING}</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">{FFLA_RUN_IT_BODY}</p>
+    <p class="mt-4 text-sm">
+      <a href={FFLA_HREF} class={linkClass} target="_blank" rel="noopener noreferrer">{FFLA_RUN_IT_LINK}</a>
+    </p>
+  </div>
+</section>
