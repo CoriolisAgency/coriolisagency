@@ -35,17 +35,12 @@ const acceleratorHref = `${withBase("ecommerce")}#ffl-accelerator`;
 >
   {
     primary === "stack" ? (
-      <>
-        <a href={withBase("ecommerce")} class={btnPlan}>
-          FFL Ecommerce
-        </a>
-        <a href={withBase(LINKS.demandIntel)} class={btnSky}>
-          Demand Intelligence
-        </a>
-      </>
+      <a href={withBase("ecommerce")} class={btnPlan}>
+        FFL Ecommerce
+      </a>
     ) : primary === "demo" ? (
-      <a href={withBase(LINKS.demandIntel)} class={btnPlan}>
-        Demand Intelligence Home
+      <a href={withBase("ecommerce")} class={btnPlan}>
+        FFL Ecommerce Plans
       </a>
     ) : primary === "ecommerce" ? (
       <a href={ecommerceHref} class={btnPlan}>

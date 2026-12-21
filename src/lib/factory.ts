@@ -36,7 +36,7 @@ export const STUDIO_PROOF: StudioProof[] = [
   {
     id: "di",
     name: "Demand Intelligence",
-    urlLabel: "coriolisagency.com/demand-intelligence",
+    urlLabel: "coriolisagency.com/ecommerce",
     href: LINKS.demandIntel,
     job: "Full-market search intent for OEMs, distributors, and brands.",
     proof: [
@@ -44,7 +44,7 @@ export const STUDIO_PROOF: StudioProof[] = [
       { label: "Book a demo", href: LINKS.demandDemo },
       ". The dashboard and API run on GunSearchEngine.com.",
     ],
-    cta: "See Demand Intelligence",
+    cta: "See FFL Ecommerce",
   },
   {
     id: "game",

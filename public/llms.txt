@@ -35,7 +35,6 @@ GunSearchAgent is retired. FFLIntel is our journal on gun demand numbers (fflint
 - /case-studies/jims-armory: Jim's Armory, a WooCommerce store built to work with a YouTube channel
 - /case-studies/parapet-outfitters: Parapet Outfitters, a WooCommerce store for a Virginia ammunition maker
 - /contact: talk
-- /ai-studio: live software, not a catalog
 - /ammoready-alternative: AmmoReady alternative
 - /gearfire-alternative: Gearfire alternative
 - /leave-ammoready, /leave-gearfire: how to leave without going dark (switch guides). Support /ammoready-alternative and /gearfire-alternative.
@@ -43,13 +42,12 @@ GunSearchAgent is retired. FFLIntel is our journal on gun demand numbers (fflint
 - /gun-friendly-hosting: FFL website hosting that allows a gun store. Every client store runs on WP Engine. Supports /ecommerce.
 - /email-marketing-for-ffl-ecommerce: Accelerator email (no LTV claim)
 - /woocommerce-vs-shopify-for-gun-stores: owned Woo vs hosted Shopify
-- /demand-intelligence: Demand Intelligence for brands, plans, use cases, demo request. Accounts run on GunSearchEngine.
 - /demand-intelligence-vs-retailbi: what shoppers typed vs what sold. Not a RetailBI replacement.
 - /ffl-analytics: how we read a gun store's site search. Our take, not a separate FFL Analytics product.
 - /ffl-search-console: how site search sits next to Google Search Console. Our take, not a separate FFL Search Console product.
 - /gun-store-pos (Gun Store POS pillar: WooCommerce for AIM, Rapid, MicroBiz and Trident 1), /aim-pos, /rapid-gun-systems-pos, /microbiz-pos, /trident-1-pos
 - /privacy, /msa, /confirmed, /unsubscribe: legal and list
 
-Old /ai-factory links go to /ai-studio. /plans goes to /ecommerce.
+Old /ai-factory, /ai-studio, and /demand-intelligence links go to /ecommerce. /plans goes to /ecommerce.
 
 We do not file a 4473, run NICS, write a bound book, or run the register. We are not affiliated with Gearfire or RetailBI.

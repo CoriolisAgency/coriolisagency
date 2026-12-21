@@ -17,7 +17,7 @@ Source: `Downloads/coriolisagency.com-Performance-on-Search-2026-08-16/` (Pages 
 | **`scripts/cloudflare-bulk-redirects.csv`** | Reference / historical import for Cloudflare Bulk Redirects. Same map as paths; **not** the runtime after DNS-only cutover. |
 | **Cloudflare** | DNS-only. Do not re-enable proxy for these 301s. |
 
-Highest-priority rule: `/ffl-website-plans` → `/ecommerce` (also `/ffl-ecommerce` → `/ecommerce`). Keep `/ai-factory` → `/ai-studio`.
+Highest-priority rule: `/ffl-website-plans` → `/ecommerce` (also `/ffl-ecommerce` → `/ecommerce`). Retired plates: `/ai-factory`, `/ai-studio`, and `/demand-intelligence` 301 to `/ecommerce`.
 
 ## How to read the numbers
 
@@ -38,9 +38,9 @@ Same path, new voice, still answer the old query in the first 80 words. **Do not
 | `/ammoready-alternative` | 19 | 1,780 | Query pos 6.1, 9 clicks. **AmmoReady pillar.** |
 | `/best-ffl-ecommerce-website` | 17 | 3,047 | Comparison intent still sells ecommerce. |
 
-Also live (do not redirect): `/about`, `/ai-studio`, `/contact`, `/ecommerce`, `/privacy`, `/msa`, `/stack`, **`/gearfire-alternative`** (Gearfire pillar), `/email-marketing-for-ffl-ecommerce`, `/woocommerce-vs-shopify-for-gun-stores`, `/can-you-use-woocommerce-to-sell-guns`, `/gun-store-pos` (Gun Store POS pillar), `/aim-pos`, `/microbiz-pos`, `/trident-1-pos`, `/rapid-gun-systems-pos`. `/gunbiz-pos` 301s to `/microbiz-pos` (MicroBiz is canonical) and `/corestore-pos` 301s to `/gun-store-pos`.
+Also live (do not redirect): `/about`, `/contact`, `/ecommerce`, `/privacy`, `/msa`, `/stack`, **`/gearfire-alternative`** (Gearfire pillar), `/email-marketing-for-ffl-ecommerce`, `/woocommerce-vs-shopify-for-gun-stores`, `/can-you-use-woocommerce-to-sell-guns`, `/gun-store-pos` (Gun Store POS pillar), `/aim-pos`, `/microbiz-pos`, `/trident-1-pos`, `/rapid-gun-systems-pos`. `/gunbiz-pos` 301s to `/microbiz-pos` (MicroBiz is canonical) and `/corestore-pos` 301s to `/gun-store-pos`.
 
-`/demand-intelligence` is a page on this host (SEO-U24, D-N16; moved from GunSearchEngine). The old 301 to GunSearchEngine is removed from `vercel.json`.
+Retired public plates (2026-12-19): `/ai-studio` and `/demand-intelligence` 301 to `/ecommerce`. `/demand-intelligence-vs-retailbi` stays live as the comparison page.
 
 Optional keep (editorial accidents — not company juice, but real clicks). Only if you want the traffic; otherwise 301 or die:
 
@@ -153,7 +153,7 @@ Accepted (Chief, 2026-10-08): Vercel's trailing-slash 308s stay; no site-wide ro
 | `/can-you-use-woocommerce-to-sell-guns-…/` | `/can-you-use-woocommerce-to-sell-guns` | 4 | Old long-slug article → new SEO page. |
 | `/woocommerce-for-guns` | `/can-you-use-woocommerce-to-sell-guns` | 0 | 203 impressions, was 404. |
 | `/is-woocommerce-good-for-firearms/` | `/can-you-use-woocommerce-to-sell-guns` | 1 | 1,267 impr, 1 click. Retargeted from `/ecommerce` (SEO-REDIRECTS-BCD). |
-| `/coriolis-agency-launches-betsy-ai-gun-search-engine-and-gun-search-agent/` | `/ai-studio` | 1 | Only Betsy URL with a click. (`/ai-factory` 301s to `/ai-studio`.) |
+| `/coriolis-agency-launches-betsy-ai-gun-search-engine-and-gun-search-agent/` | `/ecommerce` | 1 | Only Betsy URL with a click. (`/ai-factory` and `/ai-studio` 301 to `/ecommerce`.) |
 
 ### Distributor clones → `/firearms-dropshipping`
 
@@ -273,4 +273,4 @@ Soft 404. Not worth a rule unless the Links export later shows real backlinks.
 
 1. Edit **`vercel.json`** `redirects` (paths only, `permanent: true`). Skip keep-slugs and trailing-slash duplicates. Retired named-vendor slugs go in `rewrites` → `/api/gone` (410), not `redirects`.
 2. Optionally mirror path changes in `scripts/cloudflare-bulk-redirects.csv` for reference — it is not the runtime.
-3. Keep-slugs already exist on this Astro site (`/`, `/firearms-dropshipping`, `/ffl-cockpit`, `/ammoready-alternative`, `/gearfire-alternative`, `/best-ffl-ecommerce-website`, `/email-marketing-for-ffl-ecommerce`, plus `/about`, `/ai-studio`, `/contact`, `/ecommerce`, `/privacy`, `/stack`, the five live POS slugs (`/gun-store-pos`, `/aim-pos`, `/microbiz-pos`, `/rapid-gun-systems-pos`, `/trident-1-pos`; `/gunbiz-pos` is not a keep-slug — it 301s to `/microbiz-pos`), `/woocommerce-vs-shopify-for-gun-stores`, `/demand-intelligence`). Do not 301 those.
+3. Keep-slugs already exist on this Astro site (`/`, `/firearms-dropshipping`, `/ffl-cockpit`, `/ammoready-alternative`, `/gearfire-alternative`, `/best-ffl-ecommerce-website`, `/email-marketing-for-ffl-ecommerce`, plus `/about`, `/contact`, `/ecommerce`, `/privacy`, `/stack`, the five live POS slugs (`/gun-store-pos`, `/aim-pos`, `/microbiz-pos`, `/rapid-gun-systems-pos`, `/trident-1-pos`; `/gunbiz-pos` is not a keep-slug — it 301s to `/microbiz-pos`), `/woocommerce-vs-shopify-for-gun-stores`, `/demand-intelligence-vs-retailbi`). Do not 301 those. `/ai-studio` and `/demand-intelligence` 301 to `/ecommerce`.
