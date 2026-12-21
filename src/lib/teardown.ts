@@ -21,6 +21,27 @@ export const TEARDOWN_CTA_TEXT =
 
 export const TEARDOWN_CTA_BUTTON = "Get my free teardown";
 
+/** FX-05 switcher variant, word for word (FX-08 / FX-09 / FX-11). */
+export const TEARDOWN_SWITCHER_CTA_TEXT =
+  "Thinking about switching? Send us your current store's web address before you move, and we'll record a free 10-minute video on how fast your site loads, how checkout works on a phone, and how much bot traffic is hitting it. You'll get the video and a one-page score sheet with the top three fixes, and there's no obligation to hire us.";
+
+export const TEARDOWN_SWITCHER_SECONDARY = "We'll move your store. Talk to Coriolis.";
+
+export const TEARDOWN_CONTACT_HREF = "/contact?offer=teardown";
+
+/** FX-13 "run it for me" bridge. Clean B2B link, no UTM. */
+export const FFLA_RUN_IT_HEADING = "Want us to run it for you?";
+
+export const FFLA_RUN_IT_BODY =
+  "If you'd rather hand off the website and spend your time at the counter, FFL Accelerator is the managed ecommerce plan where Paul and Joel run the store for you. It includes premium hosting, updates and backups, managed email marketing, and the register you already run connected to the site.";
+
+export const FFLA_RUN_IT_LINK = "See how FFL Accelerator runs it for you";
+
+export const FFLA_RUN_IT_CARD =
+  "Want us to run it for you? FFL Accelerator is our managed ecommerce plan, where Paul and Joel run the store for you.";
+
+export const FFLA_HREF = "https://fflaccelerator.com/";
+
 export const TEARDOWN_FORM = {
   website: "Store website (required)",
   name: "Your name (required)",

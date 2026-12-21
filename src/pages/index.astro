@@ -4,6 +4,7 @@ import CtaRow from "../components/CtaRow.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import PartnerLogos from "../components/PartnerLogos.astro";
 import FaqBlock from "../components/FaqBlock.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
 import SnowHero from "../components/SnowHero.astro";
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
 import { FAQ_HOME } from "../lib/faq";
@@ -168,6 +169,7 @@ const heroSlides = [
             primary="ecommerce"
             showGsa={false}
             showContact
+            showTeardown
             class="sm:!flex-nowrap"
           />
         </div>
@@ -463,11 +465,13 @@ const heroSlides = [
           ))
         }
       </div>
-      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Plans run from Minute Man at $169 a month to FFL Accelerator at $569, and setup is $500 or $2,500. See [FFL ecommerce plans](/ecommerce) for the full ladder. If you're comparing platforms, read [a side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website). If you need a merchant account that allows guns, see [FFL payment processing](/ffl-payment-processing). If you need a host that allows a gun store, see [gun-friendly hosting](/gun-friendly-hosting).")} />
+      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Plans run from Minute Man at $169 a month to FFL Accelerator at $569, and setup is $500 or $2,500. If you'd rather have us run it for you, [FFL Accelerator](https://fflaccelerator.com/) is our managed ecommerce plan. See [FFL ecommerce plans](/ecommerce) for the full ladder. If you're comparing platforms, read [a side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website). If you need a merchant account that allows guns, see [FFL payment processing](/ffl-payment-processing). If you need a host that allows a gun store, see [gun-friendly hosting](/gun-friendly-hosting).")} />
     </div>
   </section>
 
   <FaqBlock items={FAQ_HOME} heading={"The questions gun dealers ask us before they start"} />
+
+  <TeardownOffer band />
 
   <section id="talk" class="border-t border-zinc-800/80 py-12">
     <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2">

@@ -36,6 +36,8 @@ GunSearchAgent is retired. FFLIntel is our journal on gun demand numbers (fflint
 - /contact: talk
 - /ammoready-alternative: AmmoReady alternative
 - /gearfire-alternative: Gearfire alternative
+- /coreware-alternative: Coreware alternative for gun stores
+- /bigcommerce-alternative: BigCommerce alternative for gun stores
 - /leave-ammoready, /leave-gearfire: how to leave without going dark (switch guides). Support /ammoready-alternative and /gearfire-alternative.
 - /best-ffl-ecommerce-website, /firearms-dropshipping, /ffl-cockpit, /can-you-use-woocommerce-to-sell-guns: store pages
 - /gun-friendly-hosting: FFL website hosting that allows a gun store. Every client store runs on WP Engine. Supports /ecommerce.

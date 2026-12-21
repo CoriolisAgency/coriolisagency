@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CtaRow from "../components/CtaRow.astro";
+import EcommerceCluster from "../components/EcommerceCluster.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import PlatformTable from "../components/PlatformTable.astro";
+import SwitchChecklist from "../components/SwitchChecklist.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
+import { FAQ_COREWARE } from "../lib/faq";
+import { HOWTO_SWITCH } from "../lib/howto";
+import { CANON_PATHS } from "../lib/site";
+import TalkSection from "../components/TalkSection.astro";
+import { md } from "../lib/md";
+
+// FX-10 (Paul 2026-12-21 9:24 AM ET): Brandy Wave 1 copy pack, verbatim.
+const table = [
+  ["", "Coreware", "Coriolis WooCommerce"],
+  ["How it's sold", "One platform for the counter, inventory, ecommerce, customers and FFL records (per coreware.com)", "The website, built and hosted as WooCommerce on your domain"],
+  ["Website", "Part of the Coreware platform", "WooCommerce on your domain, which you own"],
+  ["Catalogs", "One catalog across the platform", "Your shelf stock, plus 21 distributor catalogs through FFL Cockpit (Militia and up)"],
+  ["Register", "Part of the Coreware platform", "Keep the register you already run; connected on Warlord and FFL Accelerator"],
+  ["4473 and bound book", "Coreware lists FFL records as part of its platform", "Stays with the systems you use today; Coriolis doesn't run them"],
+  ["Exit", "Ask Coreware what exports", "Take the site; it's WooCommerce"],
+  ["Price", "We don't republish their fee card", "See the published plans on [FFL Ecommerce](/ecommerce)"],
+];
+const checklist = [
+  "**Ownership.** Is the website part of one vendor's platform, or WooCommerce on your domain that leaves with you?",
+  "**SEO control.** Who writes titles, slugs, schema, the about page and the transfer page?",
+  "**Total cost.** Monthly plan, setup, payment fees, add-ons and support. Compare invoices, not brochure claims.",
+  "**Catalogs.** Own stock, distributor feeds, or both. How many distributors, and who routes orders?",
+  "**Register and records.** Can you keep the counter systems you already run?",
+  "**Exit.** What exports, what redirects, and does the storefront come with you?",
+  "**Support.** Who answers when checkout breaks on a Friday?",
+];
+const switchSteps = [
+  "Keep your domain. We build the new WooCommerce store on it before you give notice.",
+  "Export what Coreware lets you export: products, customers and orders. We map the catalog, whether that's shelf stock, FFL Cockpit distributor feeds or both.",
+  "Redirect the URLs that already rank to their new pages, using Google Search Console to find the ones that bring traffic.",
+  "Wire FFL Checkout, payments and taxes, then test a mixed cart with a firearm and an accessory together.",
+  "Connect the register only if you want the counter and the site to share inventory, which happens on Warlord and FFL Accelerator.",
+  "Cut DNS once the new store checks out cleanly, and the WooCommerce site stays yours.",
+];
+---
+
+<BaseLayout
+  title="Coreware Alternative: WooCommerce for Gun Stores | Coriolis"
+  description="A Coreware alternative for brick-and-mortar gun stores: WooCommerce on your domain, 21 distributor catalogs through FFL Cockpit, and your own register."
+  path="/coreware-alternative"
+  ogImagePath={CANON_PATHS.rangeMckinney}
+  faq={FAQ_COREWARE}
+  extraJsonLd={[HOWTO_SWITCH]}
+>
+  <section class="border-b border-zinc-800/80 py-12 sm:py-16">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">
+        Ecommerce · Switch
+      </p>
+      <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+        Coreware alternative for brick-and-mortar gun stores
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Coreware sells gun stores one connected platform for the counter, inventory, ecommerce, customers and FFL records, and for some stores that all-in-one setup is the right call. If you'd rather keep the register and records you already run and put your website on WooCommerce that you own, Coriolis is the Coreware alternative for independent brick-and-mortar gun stores. We build the store on your domain, connect 21 distributor catalogs through FFL Cockpit, and leave your counter systems where they are.")} />
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If you're leaving AmmoReady or Gearfire, see the [AmmoReady alternative](/ammoready-alternative) or the [Gearfire alternative](/gearfire-alternative), and if you're choosing across platforms, start with [a side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website).")} />
+      <div class="mt-8">
+        <CtaRow talk primary="ecommerce" showGsa={false} />
+      </div>
+      <EcommerceCluster current="coreware-alternative" />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"Which brick-and-mortar gun stores a Coreware alternative fits"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("This fits a storefront gun store that likes the register, bound book or records system it runs today and wants the website handled separately, on its own domain. It also fits stores that want to write their own titles, slugs and local pages, sell shelf stock next to distributor catalogs brought in by FFL Cockpit, and take the site with them if they ever leave.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("It's a weaker fit if you want one vendor to run the counter, the website and your firearm records as a single system, because Coriolis builds and runs the website and connects to the register you already use. Coriolis is not 4473, NICS or bound book software, and this is not legal advice.")} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"How to compare Coreware alternatives before you switch"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Score Coreware and any Coreware alternative on the same seven points, so you're comparing the same things.")} />
+      <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
+        {checklist.map((item) => <li set:html={md(item)} />)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"Coreware vs Coriolis WooCommerce, compared"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Coreware describes its product as one platform connecting the storefront, catalog, orders, fulfillment, transfers and firearm records. Coriolis builds the website as WooCommerce on your domain and connects it to the counter systems you already run. We don't republish Coreware's fee card, so compare your current invoice with our published plans on [FFL Ecommerce](/ecommerce).")} />
+      <PlatformTable head={table[0]} rows={table.slice(1)} note={"Coreware cells restate how Coreware describes its own product on coreware.com, read December 21, 2026. Coriolis is not affiliated with Coreware."} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"What stays yours when you move off Coreware"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Your domain stays in your name, and the WooCommerce store belongs to you, so it leaves with you if you cancel. Your customer list, order history and product data come with you as far as your current export allows, and we'll tell you up front what Coreware will hand over. The register at your counter, your 4473s and your bound book stay with the systems you use for them today.")} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"Keep the register at your counter, and replace only the website"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If your register works for your counter staff, there's no reason to replace it to get a better website. Warlord and FFL Accelerator connect any POS that works with WooCommerce, such as AIM, MicroBiz, Rapid Gun Systems or Trident 1, so the counter and the site can share inventory when you want them to. If your store runs Coreware at the counter and only wants a new website, tell us which register you use and we'll confirm whether it connects.")} />
+    </div>
+  </section>
+
+  <section class="border-b border-zinc-800/80 py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <h2 class="text-xl font-semibold text-white">{"How a Coreware migration works for a brick-and-mortar gun store, in this order"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Keep your current Coreware storefront live until the new store is ready, and don't give notice first. Your counter keeps selling the whole time, because nothing changes on the floor until the domain points to the new site.")} />
+      <SwitchChecklist steps={switchSteps} />
+    </div>
+  </section>
+
+  <TeardownOffer variant="switcher" />
+
+  <FaqBlock items={FAQ_COREWARE} heading={"The questions gun stores ask about a Coreware alternative"} />
+
+  <TalkSection heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} />
+</BaseLayout>

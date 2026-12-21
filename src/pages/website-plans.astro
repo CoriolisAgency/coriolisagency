@@ -6,9 +6,12 @@
 //                  ends in " | Coriolis" and BaseLayout does not append a suffix, so it is passed whole.
 //   description  = Brandy's meta description, same clearance, verbatim.
 //   H1           = "The five monthly plans, from Minute Man through FFL Accelerator" (HostingPlansSection headingTag="h1"), cleared verbatim.
+// FX-13: teardown CTA band and FFL Accelerator "run it for me" bridge after setup.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HostingPlansSection from "../components/HostingPlansSection.astro";
 import SetupPackagesSection from "../components/SetupPackagesSection.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
+import FflaRunItBridge from "../components/FflaRunItBridge.astro";
 import { CANON_PATHS } from "../lib/site";
 ---
 
@@ -20,4 +23,6 @@ import { CANON_PATHS } from "../lib/site";
 >
   <HostingPlansSection headingTag="h1" />
   <SetupPackagesSection />
+  <TeardownOffer band />
+  <FflaRunItBridge />
 </BaseLayout>

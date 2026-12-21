@@ -5,6 +5,7 @@ import EcommerceCluster from "../components/EcommerceCluster.astro";
 import HostingPlansSection from "../components/HostingPlansSection.astro";
 import SetupPackagesSection from "../components/SetupPackagesSection.astro";
 import FaqBlock from "../components/FaqBlock.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
 import { FAQ_ECOMMERCE } from "../lib/faq";
 import { HOWTO_SWITCH, HOWTO_WOO_SELL_GUNS } from "../lib/howto";
 import { POS_PAGES } from "../lib/pos";
@@ -51,7 +52,7 @@ import TalkSection from "../components/TalkSection.astro";
         </h1>
         <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("FFL website design at Coriolis is a WooCommerce store on your own domain that we build, host, and support, and you own it. You can sell what's on the shelf, dropship from 21 distributor catalogs, or both, and keep the register you already run. Plans run from Minute Man at $169 a month to FFL Accelerator at $569, and setup is $500 or $2,500, with no contract.")} />
         <div class="mt-8">
-          <CtaRow talk showGsa={false} />
+          <CtaRow talk showGsa={false} showTeardown />
         </div>
         <EcommerceCluster current="ecommerce" />
       </div>
@@ -79,6 +80,8 @@ import TalkSection from "../components/TalkSection.astro";
     heading={"If you're not sure which plan fits, tell us how you sell today and we'll point you to the right one."}
     subline=""
   />
+
+  <TeardownOffer band />
 
   <section class="border-b border-zinc-800/80 py-12" id="every-build">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -173,6 +176,8 @@ import TalkSection from "../components/TalkSection.astro";
       <p class="max-w-3xl text-sm leading-relaxed text-zinc-400">{"Our Founder and CEO is the guy that built and ran AmmoReady.com for 9 years."}</p>
     </div>
   </section>
+
+  <TeardownOffer band />
 
   <TalkSection heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} contact={"You can reach us at [(279) 258-6771](tel:+12792586771) or [support@coriolisagency.com](mailto:support@coriolisagency.com)."} />
 </BaseLayout>
