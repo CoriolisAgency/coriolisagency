@@ -263,8 +263,33 @@
     },
     {
       "source": "/ai-factory",
-      "destination": "/ai-studio",
-      "permanent": true
+      "destination": "/ecommerce",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-factory/",
+      "destination": "/ecommerce",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-studio",
+      "destination": "/ecommerce",
+      "statusCode": 301
+    },
+    {
+      "source": "/ai-studio/",
+      "destination": "/ecommerce",
+      "statusCode": 301
+    },
+    {
+      "source": "/demand-intelligence",
+      "destination": "/ecommerce",
+      "statusCode": 301
+    },
+    {
+      "source": "/demand-intelligence/",
+      "destination": "/ecommerce",
+      "statusCode": 301
     },
     {
       "source": "/ffl-website-plans",
@@ -603,8 +628,8 @@
     },
     {
       "source": "/coriolis-agency-launches-betsy-ai-gun-search-engine-and-gun-search-agent",
-      "destination": "/ai-studio",
-      "permanent": true
+      "destination": "/ecommerce",
+      "statusCode": 301
     },
     {
       "source": "/coriolis-agency-partners-with-aim-pos-to-deliver-integrated-pos-and-woocommerce-solutions-for-gun-stores-and-shooting-ranges",

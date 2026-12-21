@@ -268,16 +268,14 @@ assert.ok(fs.existsSync(path.join(root, "public/images/ffl-demand-intelligence-s
 // SEO-U24 PR A (Chief, 2026-10-21 7:35 PM ET).
 {
   const flat = (rel) => read(rel).replace(/\s+/g, " ").replace(/\{" "\}/g, " ").replace(/\s+/g, " ");
-  // Embargo: no "warehouse" on the DI page, its FAQ, or the proof cards; stale NBS date gone.
-  for (const rel of ["src/pages/demand-intelligence.astro", "src/lib/faq.ts", "src/lib/factory.ts", "src/lib/stack-preview.ts"]) {
+  // Embargo: no "warehouse" on remaining DI FAQ or the proof cards; stale NBS date gone.
+  // Retired public plates: /ai-studio and /demand-intelligence are unpublished and 301 to /ecommerce.
+  assert.equal(fs.existsSync(path.join(root, "src/pages/demand-intelligence.astro")), false, "retired /demand-intelligence page must stay unpublished");
+  assert.equal(fs.existsSync(path.join(root, "src/pages/ai-studio.astro")), false, "retired /ai-studio page must stay unpublished");
+  for (const rel of ["src/lib/faq.ts", "src/lib/factory.ts", "src/lib/stack-preview.ts"]) {
     assert.doesNotMatch(read(rel), /warehouse/i, `${rel} mentions the embargoed term`);
   }
-  assert.doesNotMatch(read("src/pages/demand-intelligence.astro") + read("src/lib/faq.ts"), /NBS Fall Market|Aug(ust)? 24/);
-  const di = flat("src/pages/demand-intelligence.astro");
-  assert.match(di, /Tell us what you want to see, and we'll book your demo\./);
-  assert.match(di, /\[Start on GunSearchEngine\.com\]\(https:\/\/www\.gunsearchengine\.com\/betsy\/enterprise-copilot\?[^)]*#demo\)/);
-  assert.match(di, /const APPLY_HREF = `\$\{GSE\}\/betsy\/enterprise-copilot#demo`;/);
-  assert.match(di, /<LeadForm site="coriolisagency" defaultPillar="Demand Intelligence" \/>/);
+  assert.doesNotMatch(read("src/lib/faq.ts"), /NBS Fall Market|Aug(ust)? 24/);
   // Owner-term links: same tab, withBase + linkClass.
   const anchor = (rel, before, path, label, after) => {
     const src = flat(rel);
@@ -298,20 +296,14 @@ assert.ok(fs.existsSync(path.join(root, "public/images/ffl-demand-intelligence-s
   for (const rel of ["src/pages/ammoready-alternative.astro", "src/pages/gearfire-alternative.astro"]) {
     mdAnchor(rel, "[FFL Ecommerce](/ecommerce)");
   }
-  // AGENCY-GROKBOT-NOINDEX: /grok-bot-setup unlinked; CTA goes to /contact.
-  {
-    const ai = flat("src/pages/ai-studio.astro");
-    assert.doesNotMatch(ai, /withBase\("grok-bot-setup"\)/);
-    assert.doesNotMatch(ai, /grok-bot-setup/);
-    assert.match(ai, /href="#talk"[^>]*>Talk to Coriolis/);
-  }
-  // Proof cards.
+  // Proof cards no longer point at the retired Demand Intelligence plate.
   const fx = read("src/lib/factory.ts");
-  assert.match(fx, /urlLabel: "coriolisagency\.com\/demand-intelligence"/);
+  assert.match(fx, /urlLabel: "coriolisagency\.com\/ecommerce"/);
   assert.match(fx, /"What shoppers searched for, including what they couldn't find\. ",\s*\{ label: "Book a demo", href: LINKS\.demandDemo \},\s*"\. The dashboard and API run on GunSearchEngine\.com\."/);
   assert.match(fx, /GSE Basic is free forever\. FFL Analytics and FFL Search Console included, no Pro required\./);
   assert.doesNotMatch(fx, /Core is free forever/);
-  assert.match(read("src/lib/links.ts"), /demandIntel: "\/demand-intelligence",\s*demandDemo: "\/demand-intelligence#demo",/);
+  assert.doesNotMatch(fx, /\/demand-intelligence/);
+  assert.match(read("src/lib/links.ts"), /demandIntel: "\/ecommerce",\s*demandDemo: "\/ecommerce",/);
 }
 {
   const v = JSON.parse(read("vercel.json"));

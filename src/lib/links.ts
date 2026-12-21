@@ -17,8 +17,6 @@ export const LINKS = {
   microbizPosPage: "/microbiz-pos",
   tridentPosPage: "/trident-1-pos",
   rapidPosPage: "/rapid-gun-systems-pos",
-  aiStudio: "/ai-studio",
-  demandIntelPage: "/demand-intelligence",
   diVsRetailbi: "/demand-intelligence-vs-retailbi",
   stack: "/stack",
   about: "/about",
@@ -40,9 +38,9 @@ export const LINKS = {
   gsa: "https://www.gunsearchengine.com/for-dealers",
   gsaGa: "https://www.gunsearchengine.com/google-analytics-alternative-for-ffls",
   gse: "https://www.gunsearchengine.com",
-  // SEO-U24 (D-N16): Demand Intelligence lives on this site now.
-  demandIntel: "/demand-intelligence",
-  demandDemo: "/demand-intelligence#demo",
+  // Retired public plates (2026-12-19): old /demand-intelligence URLs 301 to /ecommerce.
+  demandIntel: "/ecommerce",
+  demandDemo: "/ecommerce",
   /** GSE B2B page that keeps the Unmet Demand lightbox. */
   unmetDemand: "https://www.gunsearchengine.com/oem-firearms-demand-analytics#unmet",
   copilot: "https://www.gunsearchengine.com/betsy/enterprise-copilot",

@@ -61,15 +61,22 @@ export default defineConfig({
   base,
   trailingSlash: "never",
   redirects: {
-    "/ai-factory": "/ai-studio",
+    "/ai-factory": "/ecommerce",
+    "/ai-studio": "/ecommerce",
+    "/demand-intelligence": "/ecommerce",
   },
   integrations: [
     gseLinks(),
     sitemap({
       // Keep out: preview/legacy pages and the noindex list pages.
-      filter: (page) =>
+      filter: (page) => {
+        const pathname = new URL(page).pathname.replace(/\/$/, "") || "/";
+        return (
         !page.includes("/stack-preview") &&
         !page.includes("/gun-store-pos-comparison") &&
+        // Retired public plates (2026-12-19): /ai-studio and /demand-intelligence 301 to /ecommerce.
+        pathname !== "/ai-studio" &&
+        pathname !== "/demand-intelligence" &&
         !page.includes("/confirmed") &&
         !page.includes("/unsubscribe") &&
         // SEO-U8v2 draft case studies (Chief 9:06): committed routes, noindex,nofollow, off the sitemap.
@@ -89,7 +96,9 @@ export default defineConfig({
         // CA-FFLF-LEAD-RECEIVER: public lead-handoff page, noindex, off the sitemap.
         !page.includes("/ffl-filters/connect") &&
         // CA-FFLFW-BRIDGE: /ffl-firewall is indexed; /ffl-firewall/* (terms, and the retired setup path) stays out.
-        !/^\/ffl-firewall\/.+$/.test(new URL(page).pathname),
+        !/^\/ffl-firewall\/.+$/.test(new URL(page).pathname)
+        );
+      },
       serialize(item) {
         item.lastmod = pageLastmod(item.url);
         return item;
