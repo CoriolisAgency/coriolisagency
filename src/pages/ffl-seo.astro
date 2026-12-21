@@ -6,6 +6,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import TalkSection from "../components/TalkSection.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
 import { btnPlan, linkClass } from "../lib/links";
 import { withBase } from "../lib/base";
 import { TRUSTINDEX_REVIEWS_HREF } from "../lib/google-reviews";
@@ -88,11 +89,15 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
       <h2 class="text-xl font-semibold text-white">{"Why your own website matters for SEO"}</h2>
       <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("On template platforms like AmmoReady and Gearfire, you don't control the title tag, the slugs or the markup, which is a problem when you are trying to rank for your own shop. On WooCommerce on your own domain, you write the H1, the about page, the transfer page and the schema. The longer platform comparison is in [a side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website).")} />
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If a template platform is holding back your titles and slugs, read the [AmmoReady alternative](/ammoready-alternative) or the [Gearfire alternative](/gearfire-alternative) before you decide to move. Stores leaving Coreware or BigCommerce can start with the [Coreware alternative](/coreware-alternative) or the [BigCommerce alternative](/bigcommerce-alternative).")} />
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Pages for the products you carry need a clean catalog behind them, and a brick-and-mortar store that dropships can list distributor stock it doesn't keep on the shelf. See [FFL Cockpit setup and hosting](/ffl-cockpit) and [FFL dropshipping for gun stores](/firearms-dropshipping) for how we set that up.")} />
       <p class="mt-8 text-sm text-zinc-400" set:html={md("Coriolis has 100+ clients and a [5-star Google rating](https://www.trustindex.io/reviews/coriolisagency.com), and is a member of NSSF, FPC and GOA.")} />
     </div>
   </section>
 
   <FaqBlock items={FAQ_FFL_SEO} heading={"Questions we get"} />
+
+  <TeardownOffer band />
 
   <TalkSection pillar="Ecommerce" heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} />
 </BaseLayout>

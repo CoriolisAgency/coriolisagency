@@ -13,7 +13,7 @@ export const FAQ_ECOMMERCE: FaqItem[] = [
   faqMd("What is FFL website design?", "FFL website design is a WooCommerce store a licensed dealer owns, on their own domain, with the catalog, FFL checkout, and the option to dropship or connect the register you already run. Coriolis builds it, hosts it and supports it."),
   faqMd("How long does an FFL website take?", "It depends on your catalog and where you're coming from. We'll give you a timeline after we see your current site."),
   faqMd("Can I sell on GunBroker from the site?", "Yes. Militia and above include marketplace integrations, with GunBroker.com and AmmoSeek.com on the list."),
-  faqMd("I'm an online-only FFL. Can you build the store?", "Yes, if you have a valid FFL. We build WooCommerce on your domain, and FFL dropshipping fills the catalog."),
+  faqMd("I'm a brick-and-mortar gun store that wants to sell online. Can you build the store?", "Yes, if you have a valid FFL. We build WooCommerce on your domain, and FFL dropshipping can add distributor stock you don't keep on the shelf."),
   faqMd("What is FFL Accelerator?", "It is the $569 a month Coriolis plan for a gun store that wants the site built, hosted, and run for you on a domain you own, with catalogs and checkout connected."),
   faqMd("What do I pay to start?", "Setup is $500 for a clean launch or $2,500 for the full custom site and email. Monthly plans are Minute Man $169, Militia $269, Gun Runner $369, Warlord $469, and Accelerator $569, with no annual contract, and if you walk, you take the website."),
   faqMd("Can you use WooCommerce to sell guns?", "Yes, when a licensed FFL owns the store and checkout is built for dealer transfer. Coriolis builds that WooCommerce store on your domain, with FFL Cockpit catalogs and FFL Checkout, and serialized firearms ship to a receiving FFL. This is not legal advice. We do not run 4473, NICS, or the bound book."),
@@ -27,7 +27,7 @@ export const FAQ_ECOMMERCE: FaqItem[] = [
 
 /** Agency home (SEO-U4). Facts and prices as FAQ_ECOMMERCE states them. */
 export const FAQ_HOME: FaqItem[] = [
-  faqMd("What does Coriolis do?", "We build and host WooCommerce websites for FFL dealers, including gun shops, online-only FFLs, ranges, and gunsmiths. The store lives on your domain, and you own it."),
+  faqMd("What does Coriolis do?", "We build and host WooCommerce websites for independent brick-and-mortar FFL dealers, including gun shops, ranges, and gunsmiths. The store lives on your domain, and you own it."),
   faqMd("What does an FFL website cost?", "A clean launch is $500; the full custom site and email is $2,500. Monthly plans run from Minute Man at $169 to FFL Accelerator at $569, with no annual contract."),
   faqMd("Can I leave AmmoReady or Gearfire without my site going dark?", "Yes. The switch guides for [AmmoReady](/leave-ammoready) and [Gearfire](/leave-gearfire) walk through it in order, and if you ever leave us, you take the website with you."),
   faqMd("Does it work with my register?", "Yes. We connect the WooCommerce store to the register you already run, including AIM, MicroBiz, Rapid Gun Systems, Trident 1, or another POS that works with WooCommerce."),
