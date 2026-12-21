@@ -1,5 +1,5 @@
 import { MIN_FILL_MS } from "@coriolis/lead-form";
-import { POST as handleLead } from "@coriolis/lead-form/handler";
+import { postLead } from "./teardown-lead";
 
 /**
  * Legacy alias for `/api/lead`. Old callers never sent `started_at`; the
@@ -32,5 +32,5 @@ export async function POST(request: Request): Promise<Response> {
     headers,
     body: serialized,
   });
-  return handleLead(next);
+  return postLead(next);
 }

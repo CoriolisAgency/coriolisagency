@@ -4,6 +4,7 @@ import CtaRow from "../components/CtaRow.astro";
 import EcommerceCluster from "../components/EcommerceCluster.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import TalkSection from "../components/TalkSection.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
 import { FAQ_COCKPIT } from "../lib/faq";
 import { md } from "../lib/md";
 import { CANON_PATHS } from "../lib/site";
@@ -23,8 +24,8 @@ const td = "py-3 pr-3 align-top";
 ---
 
 <BaseLayout
-  title="FFL Cockpit Websites and Hosting Partner | Coriolis"
-  description="FFL Cockpit websites from Coriolis, the hosting partner: we build and host your WooCommerce store. Militia ($269/mo) includes the Cockpit licenses."
+  title="FFL Cockpit Hosting Partner for Gun Stores | Coriolis"
+  description="Coriolis is the FFL Cockpit hosting partner for brick-and-mortar gun stores. We build, host and support the WooCommerce store your Cockpit runs on."
   path="/ffl-cockpit"
   ogImagePath={CANON_PATHS.storefront}
   faq={FAQ_COCKPIT}
@@ -137,13 +138,15 @@ const td = "py-3 pr-3 align-top";
     </div>
   </section>
 
-  <FaqBlock items={FAQ_COCKPIT} heading={"The questions gun dealers ask us about FFL Cockpit setup and hosting"} />
-
   <section class="border-t border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <p class={p} set:html={md("Coriolis doesn't own FFL Cockpit; it is a separate company, and its marks belong to it, and we build and host the WooCommerce stores it runs on.")} />
     </div>
   </section>
+
+  <FaqBlock items={FAQ_COCKPIT} heading={"The questions gun dealers ask us about FFL Cockpit setup and hosting"} />
+
+  <TeardownOffer />
 
   <TalkSection heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} contact={"You can also reach us at [(279) 258-6771](tel:+12792586771) or [support@coriolisagency.com](mailto:support@coriolisagency.com)."} />
 </BaseLayout>

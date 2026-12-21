@@ -1,1 +1,1 @@
-export { POST } from "@coriolis/lead-form/handler";
+export { postLead as POST } from "./teardown-lead";
