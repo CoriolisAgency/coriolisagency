@@ -22,7 +22,7 @@ const splitCard = (s: string) => {
   if (!m) throw new Error("home card: " + s);
   return { title: m[1], body: m[2], link: m[3] };
 };
-const audiences = (["**Gun shops.** Your store goes online on your domain, connected to the register you already run. [See FFL website design](/ecommerce)","**Online-only FFLs.** You can list 21 distributor catalogs and dropship to your buyers without keeping a shelf of your own. [See FFL dropshipping](/firearms-dropshipping)","**Ranges, gunsmiths and instructors.** Lane time, classes, and memberships sit on the same site as the store. [See range and instructor websites](/websites-for-ranges-gunsmiths-instructors)","**Firearms brands.** Your own builds go up front, with a full catalog behind them. [See what we built for Tier 1 Kinetics](/press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores)"] as const).map(splitCard);
+const audiences = (["**Gun shops.** Your store goes online on your domain, connected to the register you already run. [See FFL website design](/ecommerce)","**Brick-and-mortar shops that dropship.** Your store can list 21 distributor catalogs and dropship to buyers, so the website sells past what's on the shelf. [See FFL dropshipping](/firearms-dropshipping)","**Ranges, gunsmiths and instructors.** Lane time, classes, and memberships sit on the same site as the store. [See range and instructor websites](/websites-for-ranges-gunsmiths-instructors)","**Firearms brands.** Your own builds go up front, with a full catalog behind them. [See what we built for Tier 1 Kinetics](/press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores)"] as const).map(splitCard);
 
 type Pillar = {
   href: string;
@@ -163,7 +163,7 @@ const heroSlides = [
         >
           Coriolis Builds and Manages Ecommerce Websites for FFLs, Retailers, and Brands
         </h1>
-        <p class="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg" set:html={md("Coriolis builds WooCommerce websites for gun shops, online-only FFLs, ranges, and gunsmiths, on a domain you own. You can sell what's on the shelf, dropship through [FFL Cockpit](/ffl-cockpit) and FFL Checkout, or do both, and we can connect the register you already run. If you're leaving a template platform, we build the new store on your domain first so the switch doesn't take you offline.")} />
+        <p class="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg" set:html={md("Coriolis builds WooCommerce websites for independent brick-and-mortar gun shops, ranges, and gunsmiths, on a domain you own. You can sell what's on the shelf, dropship through [FFL Cockpit](/ffl-cockpit) and FFL Checkout, or do both, and we can connect the register you already run. If you're leaving a template platform, we build the new store on your domain first so the switch doesn't take you offline.")} />
         <div class="mt-5 w-full min-w-0">
           <CtaRow
             primary="ecommerce"
@@ -453,7 +453,7 @@ const heroSlides = [
 
   <section class="border-b border-zinc-800/80" data-who-we-build-for>
     <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-      <h2 class="text-2xl font-semibold tracking-tight text-white">{"The gun shops, online FFLs, ranges, and brands we build for"}</h2>
+      <h2 class="text-2xl font-semibold tracking-tight text-white">{"The brick-and-mortar gun shops, ranges, and brands we build for"}</h2>
       <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           audiences.map((a) => (

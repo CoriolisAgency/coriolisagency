@@ -89,15 +89,15 @@ ok("shopify page expansion");
 const eco = read("src/pages/ecommerce.astro");
 assert.match(eco, /showTeardown/);
 assert.match(eco, /<TeardownOffer band \/>/);
-assert.match(eco, /Online-only FFLs need a valid FFL and a store/);
-ok("ecommerce hero teardown, CTA bands, online-only kept");
+assert.match(eco, /Brick-and-mortar gun stores need a valid FFL and a store/);
+ok("ecommerce hero teardown, CTA bands, dropshipping paragraph");
 
 const home = read("src/pages/index.astro");
 assert.match(home, /showTeardown/);
 assert.match(home, /<TeardownOffer band \/>/);
 assert.match(home, /If you'd rather have us run it for you, \[FFL Accelerator\]\(https:\/\/fflaccelerator\.com\/\) is our managed ecommerce plan\./);
-assert.match(home, /online-only FFLs/);
-ok("home hero teardown, FAQ band, FFLA bridge, online-only kept");
+assert.match(home, /independent brick-and-mortar gun shops/);
+ok("home hero teardown, FAQ band, FFLA bridge, brick-and-mortar copy");
 
 const wp = read("src/pages/website-plans.astro");
 assert.match(wp, /<TeardownOffer band \/>/);
@@ -151,13 +151,13 @@ if (fs.existsSync(dist)) {
   assert.match(ecoHtml, /href="\/contact\?offer=teardown"/);
   assert.match(ecoHtml, /Get my free teardown/);
   assert.match(ecoHtml, /Want us to run it for you\? FFL Accelerator is our managed ecommerce plan/);
-  assert.match(ecoHtml, /Online-only FFLs need a valid FFL/);
+  assert.match(ecoHtml, /Brick-and-mortar gun stores need a valid FFL/);
 
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(homeHtml, /href="\/contact\?offer=teardown"/);
   assert.match(homeHtml, /href="https:\/\/fflaccelerator\.com\/"/);
   assert.doesNotMatch(homeHtml, /fflaccelerator\.com\/\?[^"]*utm_/);
-  assert.match(homeHtml, /online-only FFLs/);
+  assert.match(homeHtml, /independent brick-and-mortar gun shops/);
 
   const wpHtml = fs.readFileSync(path.join(dist, "website-plans/index.html"), "utf8");
   assert.match(wpHtml, /href="\/contact\?offer=teardown"/);
