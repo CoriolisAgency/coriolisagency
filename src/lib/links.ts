@@ -17,7 +17,6 @@ export const LINKS = {
   microbizPosPage: "/microbiz-pos",
   tridentPosPage: "/trident-1-pos",
   rapidPosPage: "/rapid-gun-systems-pos",
-  diVsRetailbi: "/demand-intelligence-vs-retailbi",
   stack: "/stack",
   about: "/about",
   press: "/press",

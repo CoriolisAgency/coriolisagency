@@ -7,7 +7,7 @@ import { withBase } from "../lib/base";
 const ogImage = "brand/about/about-six-logos-og-1200x630.png";
 // CA-ABOUT-OG-IMAGE: og:image:alt cleared by Karp (sidecar sha8 90588120)
 const ogAlt =
-  "Logos for the six Coriolis products: FFL Accelerator, FFL Firewall, FFL Messenger, FFL Filters, GunSearchEngine and AI Studio.";
+  "Logos for the Coriolis FFL product family: FFL Accelerator, FFL Firewall, FFL Messenger, FFL Filters, and GunSearchEngine.";
 
 const lockups = [
   { slug: "accelerator", name: "FFL Accelerator", w: 936 },
@@ -15,15 +15,13 @@ const lockups = [
   { slug: "messenger", name: "FFL Messenger", w: 901 },
   { slug: "filters", name: "FFL Filters", w: 711 },
   { slug: "gse", name: "GunSearchEngine", w: 1061 },
-  { slug: "ai-studio", name: "AI Studio", w: 640 },
 ];
 
 const alsoFrom = [
-  "[GunStoreGame.com](https://www.gunstoregame.com) (the game)",
-  "[GunSearchEngine.com](https://www.gunsearchengine.com/for-dealers) (on the dealer's site)",
-  "[Botopticon.com](https://botopticon.com) (the control room for your AI agents)",
-  "[FFLIntel](https://fflintel.com) (NICS, sell-through, and search intent)",
-  "[Press](/press) (releases)",
+  "[GunStoreGame.com](https://www.gunstoregame.com) (a browser game built for gun-shop staff)",
+  "[GunSearchEngine.com](https://www.gunsearchengine.com/for-dealers) (free dealer listings and site search reporting)",
+  "[FFLIntel](https://fflintel.com) (NICS, sell-through, and market notes)",
+  "[Press](/press) (company announcements and client launches)",
 ];
 ---
 
@@ -54,19 +52,19 @@ const alsoFrom = [
         <p
           class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300"
           set:html={md(
-            "Coriolis builds and manages [FFL Ecommerce](/ecommerce) for gun shops, online-only FFLs, ranges and gunsmiths: WooCommerce stores on a domain you own, where you can sell what's on the shelf, dropship, or both. Our core services are [FFL Accelerator](https://fflaccelerator.com), our managed ecommerce plan, and [POS integrations](/gun-store-pos) that connect the register you already run.",
+            "Coriolis builds and runs [FFL Ecommerce](/ecommerce) for independent brick-and-mortar gun shops, shooting ranges, gunsmiths, and firearms brands out of Greenville, SC. Founded by Paul Angell after nine years building and running AmmoReady.com, we put your store on open-source WooCommerce under your own domain so you can sell shelf stock, dropship from 21 distributors, or do both without renting a cookie-cutter template.",
           )}
         />
         <p
           class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300"
           set:html={md(
-            "Our products are [FFL Firewall](https://fflfirewall.com), a WooCommerce plugin for ecommerce security, and [FFL Messenger](https://fflmessenger.com), private, end-to-end encrypted messaging for licensed FFLs.",
+            "Alongside [FFL Accelerator](https://fflaccelerator.com) and [POS integrations](/gun-store-pos) for the register you already run, we build 2A software products including [FFL Firewall](https://fflfirewall.com) for WooCommerce store security, [FFL Filters](/ffl-filters) for fast catalog filtering, and [FFL Messenger](https://fflmessenger.com) for encrypted dealer-to-dealer messaging.",
           )}
         />
         <p
           class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300"
           set:html={md(
-            "Coriolis has 100+ clients and a 5-star Google rating from 17 reviews, and is a member of NSSF, FPC and GOA.",
+            "More than 100 firearms businesses trust Coriolis with their online stores, backing us with a 5.0 Google rating across 17 reviews. We are proud members of NSSF, FPC, and GOA.",
           )}
         />
       </div>

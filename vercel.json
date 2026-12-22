@@ -292,6 +292,11 @@
       "statusCode": 301
     },
     {
+      "source": "/demand-intelligence-vs-retailbi",
+      "destination": "/ffl-analytics",
+      "statusCode": 301
+    },
+    {
       "source": "/ffl-website-plans",
       "destination": "/ecommerce",
       "permanent": true

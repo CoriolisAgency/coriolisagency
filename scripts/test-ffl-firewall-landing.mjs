@@ -31,10 +31,10 @@ assert.ok(page.includes(`description="${META}"`), "cleared meta");
 assert.ok(page.includes(`<h1>${H1}</h1>`), "cleared H1");
 
 assert.ok(
-  page.includes("On both the classic and Blocks checkout, it matches each item's UPC to the shipping ZIP."),
-  "State Compliance uses the cleared 'it matches' subject",
+  page.includes("On both classic and Blocks checkout, State Compliance checks every item's UPC against the destination ZIP code before payment clears."),
+  "State Compliance uses the Wave A shipping-check sentence",
 );
-assert.doesNotMatch(page, /State Compliance matches/, "old State Compliance subject is gone");
+assert.doesNotMatch(page, /Threat Intelligence/, "retired Threat Intelligence label is gone");
 
 const HOME = "https://www.fflfirewall.com/";
 const PRICING = "https://www.fflfirewall.com/#pricing";
@@ -54,7 +54,7 @@ assert.ok(page.includes('href="mailto:support@coriolisagency.com"'));
 assert.ok(page.includes("talk to Coriolis"));
 assert.ok(page.includes("See FFL Firewall"));
 assert.ok(page.includes("See pricing"));
-assert.ok(page.includes("See the features on FFLFirewall.com"));
+assert.ok(page.includes("See the full feature breakdown on FFLFirewall.com"));
 assert.ok(page.includes("Read the setup guide"));
 assert.ok(page.includes("Read the FFL Firewall terms"));
 assert.ok(page.includes("<h2>Bot Defense</h2>"));
@@ -153,8 +153,8 @@ if (fs.existsSync(dist)) {
   assert.doesNotMatch(article[0], /https?:\/\/(?!www\.)fflfirewall\.com/, "body product URLs use www");
   assert.doesNotMatch(article[0], /\/downloads\/ffl-firewall|checkout\.coriolisagency\.com|Buy a license|Get FFL Firewall|FflFiltersDownloadGate|data-download|Your download has started/);
   assert.doesNotMatch(article[0], /\$79|Bot Defense is free|1\.0\.\d+|0\.1\.\d+|ffl-firewall\/setup|ffl-firewall\/terms/);
-  assert.ok(text.includes("it matches each item's UPC to the shipping ZIP"));
-  assert.ok(!text.includes("State Compliance matches"));
+  assert.ok(text.includes("State Compliance checks every item's UPC against the destination ZIP code before payment clears"));
+  assert.ok(!text.includes("Threat Intelligence"));
   assert.ok(!fs.existsSync(path.join(dist, "ffl-firewall", "setup")), "setup page is not built");
   const distDownloads = path.join(dist, "downloads");
   if (fs.existsSync(distDownloads)) {

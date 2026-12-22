@@ -16,6 +16,7 @@ const CASES = [
   ["/ai-factory", "/ecommerce"],
   ["/ai-factory/", "/ecommerce"],
   ["/coriolis-agency-launches-betsy-ai-gun-search-engine-and-gun-search-agent", "/ecommerce"],
+  ["/demand-intelligence-vs-retailbi", "/ffl-analytics"],
 ];
 
 for (const [src, dest] of CASES) {
@@ -38,5 +39,11 @@ const astro = fs.readFileSync(new URL("../astro.config.mjs", import.meta.url), "
 assert.match(astro, /"\/ai-studio": "\/ecommerce"/);
 assert.match(astro, /"\/demand-intelligence": "\/ecommerce"/);
 assert.match(astro, /"\/ai-factory": "\/ecommerce"/);
+assert.match(astro, /"\/demand-intelligence-vs-retailbi": "\/ffl-analytics"/);
+assert.equal(
+  fs.existsSync(new URL("../src/pages/demand-intelligence-vs-retailbi.astro", import.meta.url)),
+  false,
+  "retired /demand-intelligence-vs-retailbi page must stay unpublished",
+);
 
 console.log("test-redirects-retired-plates: ok");

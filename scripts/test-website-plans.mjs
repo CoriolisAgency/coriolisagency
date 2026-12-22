@@ -71,7 +71,7 @@ if (fs.existsSync(dist)) {
   assert.match(wpHtml, /<link rel="canonical" href="https:\/\/www\.coriolisagency\.com\/website-plans"/, "built canonical");
   assert.doesNotMatch(wpHtml, /<meta name="robots" content="[^"]*noindex/i, "built page is indexable");
   assert.equal((wpHtml.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
-  assert.match(wpHtml, new RegExp(`<h1 class="mb-6 text-xl font-semibold text-white">${H1}</h1>`), "built H1 text");
+  assert.match(wpHtml, new RegExp(`<h1 class="text-xl font-semibold text-white">${H1}</h1>`), "built H1 text");
   assert.ok(wpHtml.includes(`<title>${TITLE}</title>`), "built title");
   assert.ok(wpHtml.includes(`content="${DESC}"`), "built meta description");
   for (const [name, html] of [["/website-plans", wpHtml], ["/ecommerce", ecoHtml]]) {
@@ -115,8 +115,8 @@ if (fs.existsSync(dist)) {
     return html.slice(s, html.indexOf("</section>", s) + 10);
   };
   assert.equal(block(wpHtml, "plans").replace("<h1 ", "<h2 ").replace("</h1>", "</h2>"), block(ecoHtml, "plans"), "plan cards identical on both pages");
-  assert.match(block(wpHtml, "plans"), /Want us to run it for you\? FFL Accelerator is our managed ecommerce plan, where Paul and Joel run the store for you\./, "FX-13 run-it-for-me line on the FFL Accelerator card");
-  assert.match(wpHtml, /See how FFL Accelerator runs it for you/);
+  assert.match(block(wpHtml, "plans"), /Want our team to run the store for you\? FFL Accelerator is our fully managed ecommerce plan\./, "FX-13 run-it-for-me line on the FFL Accelerator card");
+  assert.match(wpHtml, /See how FFL Accelerator works/);
   assert.match(wpHtml, /href="https:\/\/fflaccelerator.com\/"/);
   assert.doesNotMatch(wpHtml, /fflaccelerator\.com\/\?[^"]*utm_/);
   assert.equal(block(wpHtml, "setup"), block(ecoHtml, "setup"), "setup packages identical on both pages");

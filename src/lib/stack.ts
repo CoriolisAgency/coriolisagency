@@ -5,47 +5,55 @@ import { faqMd } from "./md";
 // Lede, store section, map captions and join are inline markdown.
 
 export const STACK_TITLE =
-  "How the Coriolis stack fits: store, search, demand | Coriolis";
+  "How the Coriolis FFL ecommerce stack fits together | Coriolis";
 
 export const STACK_META =
-  "A gun store owns the website and the search on it. Brands buy category demand on the network. Coriolis does not replace the register or the 4473.";
+  "Coriolis builds self-hosted WooCommerce gun stores on WP Engine with FFL Cockpit, your existing POS, 2A security plugins, and site search analytics.";
 
 export const STACK_EYEBROW = "Stack";
 
-export const STACK_H1 = "Two maps. One store. One market.";
+export const STACK_H1 = "One store you own, wired to the tools your shop runs on";
 
-export const STACK_LEDE = ["A gun store should own its website and see what people typed on it. A brand should see what the category asked for, without buying a shopper list. Those are different jobs that share a map, and they are not one product.", "Coriolis builds the store, and [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=stack&utm_content=store-search) sits on that store and writes down the searches, including the ones that came back empty. Demand Intelligence is the category read of that same search, sold to brands, and the register and the 4473 stay where they are."] as const;
+export const STACK_LEDE = [
+  "Coriolis builds the ecommerce stack around one rule: your gun store owns its website, its domain, and its customer list. We pair self-hosted WooCommerce on WP Engine with [FFL Cockpit](/ffl-cockpit) for distributor catalogs and FFL Checkout, connect the POS register you already run at the counter, and add 2A plugins like [FFL Firewall](/ffl-firewall) and [FFL Filters](/ffl-filters) to keep checkout fast and protected.",
+  "Every store also connects to [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=stack&utm_content=store-search) for free site search reporting, so you can see what local buyers typed into your search bar, including the guns and ammo you did not have in stock.",
+] as const;
 
-export const STACK_STORE_TITLE = "The store you own, and the search that is written on it";
-export const STACK_STORE = ["The store is yours: WooCommerce on your domain, and GunSearchEngine.com on that site, and you leave with both.", "The useful number is what shoppers typed, including the model you did not have, because bounce rate does not tell you that.", "We do not run the counter, fill a Form 4473, or write the bound book, and those stay with the systems licensed for them.", "Brands buy the network, not your customers, and Demand Intelligence is anonymized search across the stores on the map. It is not a shopper CRM, and it does not sell your customer list."] as const;
+export const STACK_STORE_TITLE = "What stays yours and what stays at the counter";
+export const STACK_STORE = [
+  "Your website runs on open-source WooCommerce on your own domain, hosted on WP Engine with a 99.95% uptime SLA. If you ever decide to move, you take your files, your database, and your customer list with you.",
+  "Your counter software stays right where it belongs. Coriolis does not replace your bound book, file a Form 4473, or force you onto a new register; on Warlord and FFL Accelerator, we sync WooCommerce directly to AIM, MicroBiz, Rapid Gun Systems, Trident 1, or any POS with a WooCommerce integration.",
+  "For security and operations, you can layer on [FFL Firewall](/ffl-firewall) for bot defense, fraud scoring, and State Compliance shipping checks, [FFL Filters](/ffl-filters) for fast catalog browsing, and [FFL Messenger](/ffl-messenger-enterprise) for encrypted dealer-to-dealer transfer messaging.",
+  "On the analytics side, [FFL Analytics](/ffl-analytics) shows what shoppers typed into your store search without ever exposing or selling your customer list.",
+] as const;
 
-export const STACK_MAPS_TITLE = "The product map and the company map, and where they join";
-export const STACK_FAQ_TITLE = "The questions dealers and brands ask about the two maps";
+export const STACK_MAPS_TITLE = "How your store, catalog, and site search connect";
+export const STACK_FAQ_TITLE = "Questions gun dealers ask about the Coriolis stack";
 
 export const STACK_ADVANTAGE = [
   {
-    head: "The store is yours.",
-    body: "WooCommerce on your domain. GunSearchEngine.com on that site. You leave with both.",
+    head: "You own the storefront.",
+    body: "Self-hosted WooCommerce on your domain with WP Engine hosting. There is no annual lock-in, and the site leaves with you if you ever cancel.",
   },
   {
-    head: "Search, not bounce.",
-    body: "The useful number is what they typed, including the model you did not have. Bounce rate does not tell you that.",
+    head: "See what buyers actually searched.",
+    body: "Bounce rate never tells you which caliber or pistol a shopper wanted. Site search reporting shows the exact models they typed, including misses.",
   },
   {
-    head: "Not the register. Not the 4473.",
-    body: "We do not run the counter, fill a Form 4473, or write the bound book. Those stay with the systems licensed for them.",
+    head: "Keep your register and 4473.",
+    body: "We do not run your counter, file Form 4473s, or touch your bound book. Those stay in the POS and A&D software your staff already knows.",
   },
   {
-    head: "Brands buy the network, not your customers.",
-    body: "Demand Intelligence is anonymized search across the stores on the map. It is not a shopper CRM and it does not sell your customer list.",
+    head: "Your customer list stays private.",
+    body: "Your orders, emails, and buyer records belong strictly to your shop. Coriolis never sells or shares your customer list.",
   },
 ] as const;
 
-export const STACK_GRAPH_A_CAPTION = "The product map is the aisle, and a Seller is the shop that listed the gun, not the company file. The terms on that map are manufactured by, listed by, asked for, or asked and missed: Product, Brand, Seller, and Search. [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=stack&utm_content=writes-search) writes Search, and the store publishes Seller.";
+export const STACK_GRAPH_A_CAPTION = "On the catalog side, every live SKU links a Product to its Brand, the Seller listing it, and the Search queries shoppers type. [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=stack&utm_content=writes-search) logs what shoppers searched for, including empty results, while your store publishes the live catalog.";
 
-export const STACK_GRAPH_B_CAPTION = "The company map is the account, and Company is not Seller. One company can own a store, and that store can list as a Seller on the product map.";
+export const STACK_GRAPH_B_CAPTION = "On the business side, your Company owns the WooCommerce Store on your domain, and that store carries the search script and publishes your public Seller listing.";
 
-export const STACK_JOIN = "The join is the point: search on a store you own becomes demand a brand can buy, and your customers do not go with it.";
+export const STACK_JOIN = "Where the two sides meet is simple: your store publishes your catalog and records what shoppers searched for, while your customer records stay locked inside your own database.";
 
 /** Plain text of an inline-markdown string, for aria labels. */
 export const plainMd = (s: string) => s.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*\*([^*]+)\*\*/g, "$1");
@@ -54,10 +62,10 @@ export const STACK_FOOTER =
   "Not affiliated with Gearfire or RetailBI. Not 4473 software. Not a register.";
 
 export const STACK_FAQ: FaqItem[] = [
-  faqMd("Is this a new product?", "No. It is the picture of the two you already sell. The store is FFL Ecommerce, and the category read is Demand Intelligence."),
-  faqMd("Does the brand see my customers?", "No. They see anonymized search on the network, and they do not get a shopper list."),
-  faqMd("Do I have to give up my register?", "No. Keep the register you already run. This page is the website and the search on it."),
-  faqMd("Is Coriolis the 4473?", "No. The 4473 sentence is in the section above."),
+  faqMd("Do I have to buy every piece of the stack at once?", "No. Most shops start with an owned WooCommerce store on Minute Man or Militia, then add POS sync, FFL Firewall, or managed email on FFL Accelerator when they are ready."),
+  faqMd("Does Coriolis ever share or sell my customer list?", "No. Your customer database, order history, and email list live on your own WooCommerce store and belong solely to your shop."),
+  faqMd("Do I have to give up my current POS register?", "No. Keep the register your counter staff already uses. Warlord and FFL Accelerator connect WooCommerce to the major 2A counter registers and any POS with a WooCommerce API."),
+  faqMd("Does Coriolis handle Form 4473s or bound books?", "No. Your 4473 workflow, NICS checks, and A&D bound book stay inside the licensed counter software you already run."),
 ];
 
 export type StackNodeId =

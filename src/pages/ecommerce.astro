@@ -9,7 +9,7 @@ import TeardownOffer from "../components/TeardownOffer.astro";
 import { FAQ_ECOMMERCE } from "../lib/faq";
 import { HOWTO_SWITCH, HOWTO_WOO_SELL_GUNS } from "../lib/howto";
 import { POS_PAGES } from "../lib/pos";
-import { linkClass } from "../lib/links";
+import { btnPlan, linkClass } from "../lib/links";
 import { CANON_PATHS } from "../lib/site";
 import { withBase } from "../lib/base";
 import { md } from "../lib/md";
@@ -17,13 +17,13 @@ import { TRUSTINDEX_REVIEWS_HREF } from "../lib/google-reviews";
 
 // CA-VOICE-P1 batch 1 (Paul yes via Chief, 2026-11-10 12:49 PM ET): copy from batch-1/ecommerce.md, as drafted.
 // Plan cards and setup packages stay as template blocks (plans.ts).
-const buildIncludes = ["**Your domain.** The store lives on your domain, and it stays yours if you leave.","**FFL Checkout.** The buyer picks the receiving dealer at checkout, and serialized guns route to that FFL. We configure it at setup. The license is included on Militia and above.","**Distributor catalogs.** FFL Cockpit puts 21 distributor catalogs on your store, with inventory updates every 20 minutes, included on Militia and above. See [FFL dropshipping](/firearms-dropshipping).","**Firearm-friendly payments.** We install and test a payment gateway tied to a merchant account approved for firearms. We work with GOAT Payments and Payroc, or you can bring your own. See [FFL payment processing](/ffl-payment-processing).","**Migration with redirects.** If you're coming off another platform, we build on your domain before you give notice, move the catalog you care about, and redirect the pages that already rank.","**Gun-friendly hosting.** Every store runs on WP Engine, backed by a 99.95% uptime SLA. See [gun-friendly hosting](/gun-friendly-hosting).","**GunSearchEngine.com.** Your inventory goes on [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=ecommerce&utm_content=gse-free-plan) on the free plan."];
+const buildIncludes = ["**Full domain and site ownership.** Your store runs on your own domain, and you keep the WordPress files, database, and customer list if you ever leave.","**FFL Checkout configured at launch.** Buyers select their receiving dealer right inside checkout so serialized firearms route to the proper FFL. The license is included on Militia and above.","**21 distributor catalogs via FFL Cockpit.** Stream wholesale stock with 20-minute inventory updates on Militia and every tier above it. See [FFL dropshipping](/firearms-dropshipping).","**Firearm-friendly payment gateways.** We wire and test a gateway tied to a 2A-approved merchant account through GOAT Payments, Payroc, or your existing processor. See [FFL payment processing](/ffl-payment-processing).","**Zero-downtime platform migration.** If you're leaving AmmoReady, Gearfire, or another host, we build the new site first, move your priority catalog, and set 301 redirects so your Google rankings hold.","**WP Engine hosting built for gun stores.** Every client store runs on WP Engine, backed by WP Engine's 99.95% uptime SLA. See [gun-friendly hosting](/gun-friendly-hosting).","**GunSearchEngine.com dealer listing.** Every store includes a free listing and site-search reporting on [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=ecommerce&utm_content=gse-free-plan)."];
 
 const caseStudies = ["[Naples Gun Shop](/case-studies/naples-gun-shop). A full-line gun shop, with the store connected to AIM POS.","[Allegheny Arms](/case-studies/allegheny-arms). An online store with a big catalog shoppers filter by category, brand, price and stock.","[Target Shotguns](/case-studies/target-shotguns). A shotgun specialist on MicroBiz POS, with drop ship items kept apart from in-store stock."];
 
 const newClients = ["[Tier 1 Kinetics](https://tier1kinetics.com/). A rifle maker, with house builds up front and a full retail catalog behind them.","[Jim's Armory](https://jimsarmory.com/). The store behind the [Jim's Armory YouTube channel](https://www.youtube.com/@JimsArmory), with a blog post for each video.","[Green Mountain Sporting Goods](https://gmsgvt.com/). A family outfitter in Vermont, with a page for each in-house service.","[Guardian Guns & Ammo](https://gstny.com/). A New York retailer and training center, with online class registration."];
 
-const switchSteps = ["Keep your domain. We build the new WooCommerce store on it before you give notice.","Move the catalog you care about (your stock, the distributor feeds, or both) and redirect the pages that already rank.","Turn on FFL Checkout, payments, and tax. Buy a mixed cart yourself and make sure it clears.","Connect the register only if you want the counter and the site to share inventory.","Point the domain. You leave with the site."];
+const switchSteps = ["Keep your domain right where it is while we build your new WooCommerce store on staging before you cancel your old vendor.","Migrate the products you actually sell (in-store inventory, wholesale distributor feeds, or both) and map 301 redirects for every page that already ranks.","Wire up FFL Checkout, firearm-approved payment processing, and tax rules, then run a live mixed-cart test order to confirm everything clears.","Connect your POS register if you want floor stock and online inventory synced on Warlord or FFL Accelerator.","Point DNS to WP Engine once you sign off, and cancel your old platform with zero downtime."];
 import TalkSection from "../components/TalkSection.astro";
 ---
 
@@ -50,11 +50,10 @@ import TalkSection from "../components/TalkSection.astro";
         >
           FFL Website Design and Ecommerce for Gun Stores
         </h1>
-        <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("FFL website design at Coriolis is a WooCommerce store on your own domain that we build, host, and support, and you own it. You can sell what's on the shelf, dropship from 21 distributor catalogs, or both, and keep the register you already run. Plans run from Minute Man at $169 a month to FFL Accelerator at $569, and setup is $500 or $2,500, with no contract.")} />
+        <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Coriolis builds, hosts, and supports custom WooCommerce stores for independent brick-and-mortar gun shops on domains you own outright. Sell what's on your wall, stream 21 wholesale distributor catalogs, or run both alongside the POS register already on your counter. Monthly plans run from $169 to $569 with $500 or $2,500 one-time setup and zero annual contracts.")} />
         <div class="mt-8">
           <CtaRow talk showGsa={false} showTeardown />
         </div>
-        <EcommerceCluster current="ecommerce" />
       </div>
       <a
         href="https://store.therangeinmckinney.com/"
@@ -76,7 +75,7 @@ import TalkSection from "../components/TalkSection.astro";
   <HostingPlansSection />
 
   <TalkSection
-    id="talk-plans"
+    id="talk"
     heading={"If you're not sure which plan fits, tell us how you sell today and we'll point you to the right one."}
     subline=""
   />
@@ -115,13 +114,12 @@ import TalkSection from "../components/TalkSection.astro";
     id="replace-template-website"
   >
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Replacing a template storefront with a WooCommerce site you own"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Replacing a rented template storefront with WooCommerce you own"}</h2>
       <div class="mt-4 max-w-3xl space-y-4 text-sm leading-relaxed text-zinc-400">
-        <p set:html={md("AmmoReady and Gearfire put your inventory on pages you don't own: the same templates, ads you can't strip, and titles and slugs you don't write. Coriolis replaces that with WooCommerce on your domain, where you can sell what's on the shelf, dropship from twenty-one distributors, or both. Warlord and FFL Accelerator connect any POS that works with WooCommerce, such as AIM, MicroBiz, Trident 1 or Rapid Gun Systems. Monthly plans start at Minute Man $169, FFL Accelerator is $569, and setup is $500 or $2,500, and every plan includes gun-friendly hosting and [GunSearchEngine.com](https://www.gunsearchengine.com/for-dealers?utm_source=coriolisagency&utm_medium=referral&utm_campaign=ecommerce&utm_content=dealer-program).")} />
-        <p set:html={md("On those template platforms, inventory changes while the page does not; you don't control the title, the slugs, or the copy, and you're in the same HTML as every other dealer on that platform. Coriolis is not affiliated with Gearfire or RetailBI.")} />
-        <p set:html={md("Keep the register you already run, and we replace the website. WooCommerce can sell guns when a licensed FFL owns the store and checkout is built for dealer transfer, and the full answer is on [Can you use WooCommerce to sell guns?](/can-you-use-woocommerce-to-sell-guns)")} />
+        <p set:html={md("Template platforms like AmmoReady and Gearfire lock your shop into the same shared HTML as hundreds of other dealers, with page titles, URL slugs, and layout limits you cannot fix. Coriolis puts your store on self-hosted WooCommerce under your own domain so you control your brand, sell shelf stock alongside 21 distributor catalogs, and connect AIM, MicroBiz, Trident 1, Rapid Gun Systems, or any WooCommerce-ready POS on Warlord and FFL Accelerator. Every plan includes WP Engine hosting and a free listing on [GunSearchEngine.com](https://www.gunsearchengine.com/for-dealers?utm_source=coriolisagency&utm_medium=referral&utm_campaign=ecommerce&utm_content=dealer-program).")} />
+        <p set:html={md("Coriolis is not affiliated with Gearfire or RetailBI. You keep the counter register your staff already knows, and we replace the website around it. For the full legal and technical breakdown, read [Can you use WooCommerce to sell guns?](/can-you-use-woocommerce-to-sell-guns).")} />
       </div>
-      <h2 class="mt-10 text-xl font-semibold text-white">{"How a switch off another platform is done, in this order"}</h2>
+      <h2 class="mt-10 text-xl font-semibold text-white">{"How we move your gun store without downtime"}</h2>
       <ol
         class="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-400"
       >
@@ -132,8 +130,8 @@ import TalkSection from "../components/TalkSection.astro";
 
   <section class="border-b border-zinc-800/80 py-12" id="pos">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Keep the register you already run, and connect it later if you want it synced"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Warlord ($469/mo) and FFL Accelerator ($569/mo) connect the register you already run.")} />
+      <h2 class="text-xl font-semibold text-white">{"Keep your current POS register and sync it when you're ready"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("You never have to rip out your counter software to upgrade your website. Warlord ($469/mo) and FFL Accelerator ($569/mo) wire WooCommerce straight into the POS register your shop already runs.")} />
       <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         <li>
           <a href={withBase("gun-store-pos")} class={linkClass}>Gun Store POS</a>
@@ -160,24 +158,29 @@ import TalkSection from "../components/TalkSection.astro";
     </div>
   </section>
 
-  <FaqBlock items={FAQ_ECOMMERCE} heading={"The questions gun dealers ask us before they start a site"} />
+  <section class="border-t border-zinc-800/80 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <EcommerceCluster current="ecommerce" />
+    </div>
+  </section>
+
+  <FaqBlock items={FAQ_ECOMMERCE} heading={"Questions gun dealers ask before starting a new site"} />
 
   <section class="border-b border-zinc-800/80 py-8">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-500" set:html={md("By subscribing to any plan or purchasing any setup package you are agreeing to the terms of our [Master Services Agreement](/msa).")} />
+      <p class="max-w-3xl text-sm leading-relaxed text-zinc-500" set:html={md("By subscribing to any plan or purchasing any setup package you agree to our [Master Services Agreement](/msa).")} />
     </div>
   </section>
 
   <section class="py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Use [FFL dropshipping](/firearms-dropshipping) to list distributor stock you don't keep on hand. Then bring buyers back with [FFL email marketing](/email-marketing-for-ffl-ecommerce) built for gun stores.")} />
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("[How the Coriolis stack fits: store, search, demand](/stack)")} />
-      <CtaRow showGsa={false} />
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400">{"Our Founder and CEO is the guy that built and ran AmmoReady.com for 9 years."}</p>
+      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Expand your online catalog with [FFL dropshipping](/firearms-dropshipping) and bring buyers back with [FFL email marketing](/email-marketing-for-ffl-ecommerce) built for firearms retailers. See [how the Coriolis stack fits together](/stack).")} />
+      <div>
+        <a href={withBase("contact")} class={btnPlan}>Talk to Coriolis</a>
+      </div>
+      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400">{"Coriolis was founded by Paul Angell, who built and ran AmmoReady.com for nine years before launching an open-source alternative gun stores actually own."}</p>
     </div>
   </section>
 
-  <TeardownOffer band />
-
-  <TalkSection heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} contact={"You can reach us at [(279) 258-6771](tel:+12792586771) or [support@coriolisagency.com](mailto:support@coriolisagency.com)."} />
+  <TalkSection id="talk-end" heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} contact={"You can reach us at [(279) 258-6771](tel:+12792586771) or [support@coriolisagency.com](mailto:support@coriolisagency.com)."} />
 </BaseLayout>

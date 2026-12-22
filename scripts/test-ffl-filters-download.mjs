@@ -200,6 +200,8 @@ const allowed = new Set([
   // CA-SEO-LATTICE-DOCS (Paul 2026-12-04 5:38 AM ET retired CA-NAV-FFLF): the lattice documents /ffl-filters; the links stay.
   "docs/seo-lattice.md",
 ]);
+// Wave A (Paul lock 2026-12-22 6:25 AM ET): /stack and /about body copy link /ffl-filters.
+const waveAFflFiltersPages = new Set(["src/lib/stack.ts", "src/pages/about.astro"]);
 const pageRef = /\/ffl-filters(?!\/connect|-connect)(?=["'`)\s/?#]|$)/m;
 // FFL Firewall zips also live under /downloads/ (Paul 10:28 AM ET, FFL Filters pattern), so only other /downloads/ paths count.
 const zipRef = /ffl-filters-\d+\.\d+\.\d+\.zip|\/downloads\/(?!ffl-firewall-)|ffl-filters-releases/;
@@ -229,7 +231,8 @@ const fffPopupFiles = new Set([
   "scripts/test-ffl-filters-popup.mjs",
 ]);
 for (const f of files) {
-  if (allowed.has(f) || fffPopupFiles.has(f) || f === "package-lock.json" || f === navRel) continue;
+  if (allowed.has(f) || fffPopupFiles.has(f) || waveAFflFiltersPages.has(f) || f === "package-lock.json" || f === navRel) continue;
+  if (!fs.existsSync(path.join(root, f))) continue;
   const src = read(f);
   assert.doesNotMatch(src, pageRef, `${f} links to /ffl-filters`);
   assert.doesNotMatch(src, zipRef, `${f} links to the 1.3.7 zip`);
@@ -468,7 +471,11 @@ if (fs.existsSync(dist)) {
     if (!String(f).endsWith(".html") || path.normalize(String(f)) === path.join("ffl-filters", "index.html")) continue;
     const other = fs.readFileSync(path.join(dist, String(f)), "utf8");
     if (!isRedirectStub(other)) {
-      const body = stripPromoBar(allowFffPopupCta(allowHomepagePartnerBarFflFiltersLink(assertHeaderNav(other, f), f), f));
+      let body = stripPromoBar(allowFffPopupCta(allowHomepagePartnerBarFflFiltersLink(assertHeaderNav(other, f), f), f));
+      const rel = path.normalize(String(f));
+      if (rel === path.join("stack", "index.html") || rel === path.join("about", "index.html")) {
+        body = body.replace(/<a\b[^>]*href="\/ffl-filters\/?"[^>]*>[\s\S]*?<\/a>/g, "<!--ca-wave-a-ffl-filters-->");
+      }
       assert.doesNotMatch(body, /href="(https:\/\/www\.coriolisagency\.com)?\/ffl-filters\/?"/, `${f} non-header link to /ffl-filters`);
     }
     assert.doesNotMatch(other, /ffl-filters-1\.3\.[0-9]+\.zip/, `${f} links to the zip`);

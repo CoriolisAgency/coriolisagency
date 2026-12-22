@@ -25,8 +25,9 @@ const PLAN_TAGLINE_EMOJI: Record<PlanId, string> = {
 
 <section class="border-b border-zinc-800/80 py-12" id="plans">
   <div class="mx-auto max-w-7xl px-4 sm:px-6">
-    <p class="mb-6 text-sm text-zinc-400" set:html={md("Coriolis has 100+ clients and a [5-star Google rating](https://www.trustindex.io/reviews/coriolisagency.com), and is a member of NSSF, FPC and GOA.")} />
-    <Heading class="mb-6 text-xl font-semibold text-white">{"The five monthly plans, from Minute Man through FFL Accelerator"}</Heading>
+    <p class="mb-4 text-sm text-zinc-400" set:html={md("Trusted by 100+ firearms businesses with a [5.0 Google rating](https://www.trustindex.io/reviews/coriolisagency.com) across 17 reviews. Proud member of NSSF, FPC, and GOA.")} />
+    <Heading class="text-xl font-semibold text-white">{"The five monthly plans, from Minute Man through FFL Accelerator"}</Heading>
+    <p class="mt-2 mb-6 max-w-3xl text-sm leading-relaxed text-zinc-400">{"Every tier runs on WP Engine under a domain you control, billed monthly with zero annual lock-in and full ownership of your site and customer list."}</p>
     <div class="grid grid-cols-1 gap-4 lg:grid-cols-5">
       {
         PLANS.map((plan) => (

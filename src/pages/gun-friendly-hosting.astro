@@ -48,17 +48,16 @@ const list = "mt-4 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-relaxed te
       <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-5xl leading-[1.12]">
         Gun-friendly hosting for FFL websites
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Gun-friendly hosting means a host whose terms allow a firearms business. WordPress.com's store guidelines prohibit selling firearms, parts, accessories and ammunition, so a gun store can't run there. Coriolis builds WooCommerce on your own domain and runs every dealer store on WP Engine. Hosting is in every plan, from $169 to $569 a month, it's month to month, and you own the site.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Mainstream hosts like WordPress.com ban firearms, parts, and ammunition in their store terms, which can get a gun shop shut down overnight. Coriolis runs every client WooCommerce store self-hosted on WP Engine under your own domain, backed by WP Engine's 99.95% uptime SLA. Managed hosting is built into every plan from $169 to $569 a month, billed month to month, with full site ownership.")} />
       <div class="mt-8">
-        <CtaRow talk />
+        <CtaRow primary="ecommerce" showGsa={false} talk showTeardown />
       </div>
-      <EcommerceCluster current="gun-friendly-hosting" dropshipLabel="listing distributor catalogs on a store you own" />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12" id="why">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class={h2}>{"Why the host matters for a gun store, including WordPress.com's rule and what you still need"}</h2>
+      <h2 class={h2}>{"Why gun stores need firearm-friendly WooCommerce hosting"}</h2>
       <p class={para} set:html={md("WooCommerce is open-source, and a licensed FFL can run a gun store on it when it's self-hosted. The companies around it are the limit: WordPress.com won't host a gun store, and many payment processors won't take firearm sales either. You need a host whose terms allow a firearms business, a merchant account approved for firearms, and a checkout that ships every gun to a receiving FFL.")} />
       <p class={para} set:html={md("WordPress.com doesn't stop firearms merchants from running the WooCommerce software on another host, and that's what we do: your store runs self-hosted on WP Engine, and you own the site and the data.")} />
       <p class={para} set:html={md("More on the payment side is at [FFL payment processing](/ffl-payment-processing). The full answer on the software is at [whether self-hosted WooCommerce can sell firearms](/can-you-use-woocommerce-to-sell-guns).")} />
@@ -67,7 +66,7 @@ const list = "mt-4 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-relaxed te
 
   <section class="border-b border-zinc-800/80 py-12" id="every-plan">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class={h2}>{"What hosting includes on every plan, starting with Minute Man at $169 a month"}</h2>
+      <h2 class={h2}>{"What managed hosting includes on every plan ($169/mo and up)"}</h2>
       <p class={para} set:html={md("Every plan is a hosting plan, and Minute Man, at $169 a month, includes:")} />
       <ul class={list}>
         {planList.map((s) => <li set:html={md(s)} />)}
@@ -78,7 +77,7 @@ const list = "mt-4 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-relaxed te
 
   <section class="border-b border-zinc-800/80 py-12" id="ffl-accelerator">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class={h2}>{"What FFL Accelerator adds on the hosting side, at $569 a month"}</h2>
+      <h2 class={h2}>{"Extra speed and bot protection on FFL Accelerator ($569/mo)"}</h2>
       <p class={para} set:html={md("FFL Accelerator ($569 a month) is the managed plan at the top of the ladder, and on the hosting side it adds:")} />
       <ul class={list}>
         {accelList.map((s) => <li set:html={md(s)} />)}
@@ -89,25 +88,31 @@ const list = "mt-4 max-w-3xl list-disc space-y-1 pl-5 text-sm leading-relaxed te
 
   <section class="border-b border-zinc-800/80 py-12" id="own">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class={h2}>{"You own the site, and you can leave with it, because hosting is month to month"}</h2>
+      <h2 class={h2}>{"Month-to-month hosting with full site ownership"}</h2>
       <p class={para} set:html={md("When setup is done, you own the WooCommerce site: the files and the database, exportable at any time. Hosting is month to month, there's no annual contract, and you can cancel any time, and if you walk, you take the website. Every plan runs under our [Master Services Agreement](/msa).")} />
     </div>
   </section>
 
   <section class="py-12" id="moving">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class={h2}>{"Moving from a template platform without going dark, including domain, catalog and checkout"}</h2>
-      <p class={para} set:html={md("Keep your domain, and we build the new WooCommerce store on it before you give notice, move the catalog you care about, and redirect the pages that already rank. Then we turn on FFL Checkout, payments and tax, buy a mixed cart to make sure it clears, and point the domain, and you shouldn't give notice until the new store is ready.")} />
-      <p class={para} set:html={md("If you're leaving a specific platform, see [Leave AmmoReady](/leave-ammoready) or [Leave Gearfire](/leave-gearfire). Setup is $500 (Basic Setup) or $2,500 (Retail Setup), and DNS configuration at launch is included in both. Setup and monthly side by side is at [the setup and monthly plan prices](/ffl-website-cost).")} />
-      <p class="mt-8 text-sm text-zinc-400" set:html={md("Coriolis has 100+ clients and a [5-star Google rating](https://www.trustindex.io/reviews/coriolisagency.com), and is a member of NSSF, FPC and GOA.")} />
+      <h2 class={h2}>{"How we migrate your gun store without going dark"}</h2>
+      <p class={para} set:html={md("Keep your domain where it is while we build your new WooCommerce store on staging, migrate the products you sell, and map 301 redirects for every page that already ranks. We wire up FFL Checkout, firearm-approved payment processing, and tax rules, test a live mixed cart, and point DNS only after you approve the site.")} />
+      <p class={para} set:html={md("Moving off a specific platform? Read our step-by-step guides to [leaving AmmoReady](/leave-ammoready) or [leaving Gearfire](/leave-gearfire). One-time setup is $500 (Basic Setup) or $2,500 (Retail Setup), including launch DNS configuration; see the full breakdown on [what an FFL website costs](/ffl-website-cost).")} />
+      <p class="mt-8 text-sm text-zinc-400" set:html={md("Trusted by 100+ firearms businesses with a [5.0 Google rating](https://www.trustindex.io/reviews/coriolisagency.com) across 17 reviews. Proud member of NSSF, FPC, and GOA.")} />
     </div>
   </section>
 
-  <FaqBlock items={FAQ_HOSTING} heading={"The questions dealers ask about hosting that allows a firearms business"} />
+  <section class="border-t border-zinc-800/80 py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <EcommerceCluster current="gun-friendly-hosting" dropshipLabel="listing distributor catalogs on a store you own" />
+    </div>
+  </section>
+
+  <FaqBlock items={FAQ_HOSTING} heading={"Common questions about gun-friendly FFL hosting"} />
 
   <TalkSection
     pillar="Ecommerce"
-    heading={"Tell us about the website you want and we'll make it happen."}
-    subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."}
+    heading={"Need reliable hosting for your gun store website?"}
+    subline={"Tell us where your site lives today and what you want to improve. Every Coriolis store runs on WP Engine on a domain you own, billed monthly so you can cancel whenever you choose."}
   />
 </BaseLayout>

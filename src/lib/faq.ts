@@ -27,11 +27,11 @@ export const FAQ_ECOMMERCE: FaqItem[] = [
 
 /** Agency home (SEO-U4). Facts and prices as FAQ_ECOMMERCE states them. */
 export const FAQ_HOME: FaqItem[] = [
-  faqMd("What does Coriolis do?", "We build and host WooCommerce websites for independent brick-and-mortar FFL dealers, including gun shops, ranges, and gunsmiths. The store lives on your domain, and you own it."),
-  faqMd("What does an FFL website cost?", "A clean launch is $500; the full custom site and email is $2,500. Monthly plans run from Minute Man at $169 to FFL Accelerator at $569, with no annual contract."),
-  faqMd("Can I leave AmmoReady or Gearfire without my site going dark?", "Yes. The switch guides for [AmmoReady](/leave-ammoready) and [Gearfire](/leave-gearfire) walk through it in order, and if you ever leave us, you take the website with you."),
-  faqMd("Does it work with my register?", "Yes. We connect the WooCommerce store to the register you already run, including AIM, MicroBiz, Rapid Gun Systems, Trident 1, or another POS that works with WooCommerce."),
-  faqMd("Do you file 4473s or run NICS?", "No. We don't file a 4473, run NICS, or keep your bound book; your register stays with your POS company, we connect the website to it, and serialized guns ship to a receiving FFL."),
+  faqMd("What does Coriolis actually own vs. what does my shop own?", "Your shop owns the domain, the WordPress and WooCommerce site files, the product database, and the entire customer list. Coriolis builds, hosts, and supports it month to month, and you can export the whole site whenever you want."),
+  faqMd("What does an FFL website cost?", "One-time setup is $500 for Basic Setup or $2,500 for Retail Setup with custom pages and automated email flows. Monthly hosting plans run from Minute Man at $169 to FFL Accelerator at $569, with no annual contract."),
+  faqMd("Can I leave AmmoReady or Gearfire without my site going dark?", "Yes. We build and test the new WooCommerce store on a staging environment before you give notice, carry over your URL redirects so rankings hold, and flip DNS once checkout clears. Read our step-by-step guides for [leaving AmmoReady](/leave-ammoready) and [leaving Gearfire](/leave-gearfire)."),
+  faqMd("Does it work with the POS register on my counter?", "Yes. Warlord ($469/mo) and FFL Accelerator ($569/mo) sync WooCommerce directly with leading gun-store registers (including AIM, MicroBiz, Trident 1, and Rapid Gun Systems) so your floor stock and website stay aligned."),
+  faqMd("Do you file 4473s or run NICS?", "No. Your Form 4473s, NICS checks, and A&D bound book stay inside the licensed counter software you already run, while online firearm orders route to a receiving FFL through FFL Checkout."),
 ];
 
 export const FAQ_DROPSHIP: FaqItem[] = [
@@ -241,11 +241,11 @@ export const FAQ_GROK_BOT: FaqItem[] = [
 
 /** SEO-U5 PR B (Brandy FINAL, 10/21): /ffl-analytics. */
 export const FAQ_FFL_ANALYTICS: FaqItem[] = [
-  faqMd("What is FFL Analytics?", "A free report of what shoppers typed into your website's search, including what they couldn't find, and which sites sent the visitors who searched. You get it in your GSE dealer dashboard and in a morning email."),
-  faqMd("Is FFL Analytics free?", "Yes. It's free with any GSE dealer account, including free GSE Basic, and GSE Basic is free forever. Pro is optional. The Coriolis quote and the Pro window are in the section above."),
-  faqMd("How is FFL Analytics different from Google Analytics?", "Google Analytics counts the visits. FFL Analytics names what those visitors typed into site search, including the queries that found nothing. It doesn't replace Google's traffic reports, so run them side by side. FFL Analytics isn't affiliated with Google."),
-  faqMd("What's in the FFL Analytics morning email?", "A summary of the last 24 hours of searches on your website, in your inbox around 6:30 AM Eastern: sessions, searches, and the top calibers, brands and types shoppers looked for. Turn it on in your dealer settings once the script is running."),
-  faqMd("What do I have to install?", "Just the GSE script on your website. You don't have to list any inventory on GunSearchEngine.com to use it. Once the script is running, you get the dashboard and the morning email."),
+  faqMd("What is FFL Analytics?", "FFL Analytics is a free site-search report showing what shoppers typed on your website, which queries returned zero results, and which sites sent those buyers. You can read it inside your GSE dealer dashboard or in a daily morning email."),
+  faqMd("Is FFL Analytics free?", "Yes. FFL Analytics is included at no cost with any GSE dealer account, including free GSE Basic, with no monthly fee. GSE Pro is completely optional."),
+  faqMd("How is FFL Analytics different from Google Analytics?", "Google Analytics counts page views and traffic sources, while FFL Analytics tells you the exact guns, calibers, and brands shoppers typed into your search bar, including models you missed. Run both side by side; FFL Analytics is not affiliated with Google."),
+  faqMd("What's in the FFL Analytics morning email?", "Every morning around 6:30 AM Eastern, you get a 24-hour rollup of sessions, total searches, and the top calibers, brands, and firearm types shoppers looked for on your store. Turn it on in your dealer settings once the script is active."),
+  faqMd("What do I have to install?", "Just the lightweight GSE script on your website. You do not need to list inventory on GunSearchEngine.com to use the dashboard or receive the morning digest."),
 ];
 
 /** SEO-U32 /ffl-seo FAQ (Brandy FINAL plus PAUL-0901: not a paid service). */

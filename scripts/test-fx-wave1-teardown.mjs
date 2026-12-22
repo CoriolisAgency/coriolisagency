@@ -80,7 +80,7 @@ if (fs.existsSync(dist)) {
   const cockpitHtml = fs.readFileSync(path.join(dist, "ffl-cockpit/index.html"), "utf8");
   assert.match(cockpitHtml, /<title>FFL Cockpit Hosting Partner for Gun Stores \| Coriolis<\/title>/);
   assert.match(cockpitHtml, /id="teardown"/);
-  assert.match(cockpitHtml, /A second set of eyes on your store/);
+  assert.match(cockpitHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
   assert.match(cockpitHtml, /Who is the FFL Cockpit hosting partner for brick-and-mortar gun stores\?/);
   assert.match(cockpitHtml, /"@type":"FAQPage"/);
   assert.match(cockpitHtml, /Can I get a free review of my current FFL Cockpit store\?/);

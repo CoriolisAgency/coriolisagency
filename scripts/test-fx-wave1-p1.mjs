@@ -9,7 +9,7 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const ok = (n) => console.log(`  ok  ${n}`);
 
 const teardown = read("src/lib/teardown.ts");
-assert.match(teardown, /Thinking about switching\? Send us your current store's web address before you move/);
+assert.match(teardown, /Thinking about moving your store\? Send us your current URL before you cancel anything/);
 assert.match(teardown, /We'll move your store\. Talk to Coriolis\./);
 assert.match(teardown, /Want us to run it for you\?/);
 assert.match(teardown, /https:\/\/fflaccelerator\.com\//);
@@ -95,7 +95,7 @@ ok("ecommerce hero teardown, CTA bands, dropshipping paragraph");
 const home = read("src/pages/index.astro");
 assert.match(home, /showTeardown/);
 assert.match(home, /<TeardownOffer band \/>/);
-assert.match(home, /If you'd rather have us run it for you, \[FFL Accelerator\]\(https:\/\/fflaccelerator\.com\/\) is our managed ecommerce plan\./);
+assert.match(home, /Monthly hosting runs from Minute Man at \$169 to \[FFL Accelerator\]\(https:\/\/fflaccelerator\.com\/\) at \$569/);
 assert.match(home, /independent brick-and-mortar gun shops/);
 ok("home hero teardown, FAQ band, FFLA bridge, brick-and-mortar copy");
 
@@ -122,7 +122,7 @@ if (fs.existsSync(dist)) {
     const html = fs.readFileSync(path.join(dist, slug, "index.html"), "utf8");
     assert.match(html, /"@type":"FAQPage"/, `${slug} FAQPage schema`);
     assert.match(html, new RegExp(q.replace(/[?]/g, "\\?")), `${slug} rendered FAQ`);
-    assert.match(html, /A second set of eyes on your store/);
+    assert.match(html, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
     assert.match(html, /We(?:'|&#39;)ll move your store\. Talk to Coriolis\./);
     const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
     assert.ok(ld, `${slug} json-ld`);
@@ -150,7 +150,7 @@ if (fs.existsSync(dist)) {
   const ecoHtml = fs.readFileSync(path.join(dist, "ecommerce/index.html"), "utf8");
   assert.match(ecoHtml, /href="\/contact\?offer=teardown"/);
   assert.match(ecoHtml, /Get my free teardown/);
-  assert.match(ecoHtml, /Want us to run it for you\? FFL Accelerator is our managed ecommerce plan/);
+  assert.match(ecoHtml, /Want our team to run the store for you\? FFL Accelerator is our fully managed ecommerce plan/);
   assert.match(ecoHtml, /Brick-and-mortar gun stores need a valid FFL/);
 
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -161,7 +161,7 @@ if (fs.existsSync(dist)) {
 
   const wpHtml = fs.readFileSync(path.join(dist, "website-plans/index.html"), "utf8");
   assert.match(wpHtml, /href="\/contact\?offer=teardown"/);
-  assert.match(wpHtml, /See how FFL Accelerator runs it for you/);
+  assert.match(wpHtml, /See how FFL Accelerator works/);
   assert.match(wpHtml, /href="https:\/\/fflaccelerator\.com\/"/);
 
   const sm = fs.readdirSync(dist).filter((f) => /^sitemap-\d+\.xml$/.test(f)).map((f) => fs.readFileSync(path.join(dist, f), "utf8")).join("");

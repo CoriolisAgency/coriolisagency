@@ -22,7 +22,7 @@ const splitCard = (s: string) => {
   if (!m) throw new Error("home card: " + s);
   return { title: m[1], body: m[2], link: m[3] };
 };
-const audiences = (["**Gun shops.** Your store goes online on your domain, connected to the register you already run. [See FFL website design](/ecommerce)","**Brick-and-mortar shops that dropship.** Your store can list 21 distributor catalogs and dropship to buyers, so the website sells past what's on the shelf. [See FFL dropshipping](/firearms-dropshipping)","**Ranges, gunsmiths and instructors.** Lane time, classes, and memberships sit on the same site as the store. [See range and instructor websites](/websites-for-ranges-gunsmiths-instructors)","**Firearms brands.** Your own builds go up front, with a full catalog behind them. [See what we built for Tier 1 Kinetics](/press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores)"] as const).map(splitCard);
+const audiences = (["**Gun shops.** Put your shop online on a domain you own, wired to the POS register your counter staff already uses. [See FFL website design](/ecommerce)","**Brick-and-mortar shops that dropship.** Stream 21 wholesale distributor catalogs onto your store so buyers can order guns and ammo you don't have to stock on the wall. [See FFL dropshipping](/firearms-dropshipping)","**Ranges, gunsmiths and instructors.** Book lane time, training classes, and memberships on the exact same WooCommerce site as your retail catalog. [See range and instructor websites](/websites-for-ranges-gunsmiths-instructors)","**Firearms brands.** Put your own rifle builds and custom parts front and center without fighting a generic store template. [See what we built for Tier 1 Kinetics](/press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores)"] as const).map(splitCard);
 
 type Pillar = {
   href: string;
@@ -39,7 +39,7 @@ type Pillar = {
 
 const PILLAR_KICKERS = ["For FFLs, ranges, and brands", "Website integration", "On FFL Accelerator", "GunSearchEngine.com"] as const;
 const MDLINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-const pillars: readonly Pillar[] = (["**Ecommerce.** We build a managed WooCommerce store you own, so you can sell your inventory, dropship, and connect the register you already run. [See Ecommerce](/ecommerce)","**Gun Store POS.** Website integration on Warlord and FFL Accelerator works with AIM, MicroBiz, Rapid Gun Systems, Trident 1, or any other POS that works with WooCommerce. [See Gun Store POS](/gun-store-pos)","**Email Marketing.** On FFL Accelerator we handle capture, list management, and the automated campaigns: welcome, abandoned cart, back in stock, and thank you. [See Email Marketing](/email-marketing-for-ffl-ecommerce)","**Consumer Search.** List inventory for shopper search on [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=home&utm_content=consumer-search). Free GSE Basic includes FFL Analytics, which shows what people typed on your site, including the searches that came back empty. [See the Dealer Program](https://www.gunsearchengine.com/for-dealers?utm_source=coriolisagency&utm_medium=referral&utm_campaign=home&utm_content=dealer-program)"] as const).map((item, i) => {
+const pillars: readonly Pillar[] = (["**Ecommerce.** A custom WooCommerce store on your own domain that you control completely, built for in-store stock, 21 distributor feeds, or both. [See Ecommerce](/ecommerce)","**Gun Store POS.** Keep the counter software your team already knows. Warlord and FFL Accelerator sync WooCommerce with AIM, MicroBiz, Rapid Gun Systems, Trident 1, and any WooCommerce-compatible POS. [See Gun Store POS](/gun-store-pos)","**Email Marketing.** Turn one-time range and counter buyers into repeat online orders. On FFL Accelerator, our team runs list capture plus welcome, abandoned cart, back-in-stock, and thank-you flows. [See Email Marketing](/email-marketing-for-ffl-ecommerce)","**Consumer Search.** Put your catalog in front of active gun buyers on [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=home&utm_content=consumer-search). Free GSE Basic also includes FFL Analytics so you see every model shoppers searched on your store, including empty results. [See the Dealer Program](https://www.gunsearchengine.com/for-dealers?utm_source=coriolisagency&utm_medium=referral&utm_campaign=home&utm_content=dealer-program)"] as const).map((item, i) => {
   const c = splitCard(item);
   const [, cta, href] = c.link.match(/^\[See ([^\]]+)\]\(([^)\s]+)\)$/)!;
   const links = [...c.body.matchAll(MDLINK)].map((m) => ({ text: m[1], href: m[2] }));
@@ -163,7 +163,7 @@ const heroSlides = [
         >
           Coriolis Builds and Manages Ecommerce Websites for FFLs, Retailers, and Brands
         </h1>
-        <p class="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg" set:html={md("Coriolis builds WooCommerce websites for independent brick-and-mortar gun shops, ranges, and gunsmiths, on a domain you own. You can sell what's on the shelf, dropship through [FFL Cockpit](/ffl-cockpit) and FFL Checkout, or do both, and we can connect the register you already run. If you're leaving a template platform, we build the new store on your domain first so the switch doesn't take you offline.")} />
+        <p class="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg" set:html={md("Stop renting a cookie-cutter gun store you don't own and waiting on a vendor every time you want a page changed. Coriolis builds self-hosted WooCommerce websites for independent brick-and-mortar gun shops, ranges, and gunsmiths on your own domain, wired to [FFL Cockpit](/ffl-cockpit) distributor feeds and the POS register already on your counter. If you're moving off a template platform, we build and test the new site first so you never go dark.")} />
         <div class="mt-5 w-full min-w-0">
           <CtaRow
             primary="ecommerce"
@@ -413,7 +413,7 @@ const heroSlides = [
 
   <PartnerLogos />
 
-  <GoogleReviews intro={"These are Google reviews from shops we built, in the owners' own words:"} />
+  <GoogleReviews intro={"Seventeen five-star Google reviews from gun-store owners who moved their websites to Coriolis."} />
 
   <section class="border-b border-zinc-800/80 bg-zinc-950/40">
     <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
@@ -465,7 +465,7 @@ const heroSlides = [
           ))
         }
       </div>
-      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Plans run from Minute Man at $169 a month to FFL Accelerator at $569, and setup is $500 or $2,500. If you'd rather have us run it for you, [FFL Accelerator](https://fflaccelerator.com/) is our managed ecommerce plan. See [FFL ecommerce plans](/ecommerce) for the full ladder. If you're comparing platforms, read [a side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website). If you need a merchant account that allows guns, see [FFL payment processing](/ffl-payment-processing). If you need a host that allows a gun store, see [gun-friendly hosting](/gun-friendly-hosting).")} />
+      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Monthly hosting runs from Minute Man at $169 to [FFL Accelerator](https://fflaccelerator.com/) at $569, with one-time setup at $500 or $2,500 and zero annual contracts. Compare every tier on [FFL ecommerce plans](/ecommerce), see our [side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website), or read our plain-English guides to [FFL payment processing](/ffl-payment-processing) and [gun-friendly hosting](/gun-friendly-hosting).")} />
     </div>
   </section>
 
@@ -476,8 +476,8 @@ const heroSlides = [
   <section id="talk" class="border-t border-zinc-800/80 py-12">
     <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2">
       <div>
-        <h2 class="text-2xl font-semibold tracking-tight text-white">{"Tell us about the website you want and we'll make it happen."}</h2>
-        <p class="mt-3 text-sm leading-relaxed text-zinc-400">{"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."}</p>
+        <h2 class="text-2xl font-semibold tracking-tight text-white">{"Ready for a gun store website you actually own?"}</h2>
+        <p class="mt-3 text-sm leading-relaxed text-zinc-400">{"Tell us what platform and POS you run today, and what you want the new store to do. We build, host, and support your WooCommerce site on a domain you keep, billed monthly with no annual commitment."}</p>
       </div>
       <LeadForm site="coriolisagency" defaultPillar="Ecommerce" />
     </div>
