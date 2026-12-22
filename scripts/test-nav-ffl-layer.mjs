@@ -139,7 +139,7 @@ assertLandingPage("src/pages/ffl-analytics.astro", {
   h1: "Understand your gun store's website",
   campaign: "ffl-analytics",
   notice:
-    "isn't affiliated with Google. Google Analytics is a trademark of Google LLC.",
+    "is not affiliated with Google, and Google Analytics is a trademark of Google LLC.",
 });
 
 // SEO-U32 (Brandy FINAL, Chief 10/21): rewritten from GSE's live copy; Pro block cut, one Pro line to GSE /pro.
@@ -261,7 +261,7 @@ assert.ok(fs.existsSync(path.join(root, "public/images/ffl-demand-intelligence-s
   const plate = src.slice(src.lastIndexOf("<div", start), src.indexOf("</div>\n\n", start));
   assert.match(plate, /bg-black/);
   assert.match(plate, /border-gold\/60/);
-  assert.ok(plate.includes("Pro adds monthly Demand Intelligence reports ([see sample](/images/ffl-demand-intelligence-sample-august-2026.png))"));
+  assert.ok(plate.includes("Pro adds monthly category search reports ([see a sample report](/images/ffl-demand-intelligence-sample-august-2026.png))"));
   assert.doesNotMatch(src, /Coming soon|All future Pro features|Sign up by|Otter Text|More Pro features are on the way/);
 }
 

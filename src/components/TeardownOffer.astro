@@ -12,6 +12,8 @@ import TeardownLeadScript from "./TeardownLeadScript.astro";
 import { btnPlan, linkClass } from "../lib/links";
 import { withBase } from "../lib/base";
 import {
+  TEARDOWN_CONFIRM_BODY,
+  TEARDOWN_CONFIRM_HEADING,
   TEARDOWN_CTA_BUTTON,
   TEARDOWN_CTA_HEADING,
   TEARDOWN_CTA_TEXT,
@@ -68,7 +70,7 @@ const buttonHref = band ? `${withBase("contact")}?offer=teardown` : "#teardown";
                 submit: TEARDOWN_FORM.submit,
                 footnote: TEARDOWN_FORM.footnote,
                 fallbackError: "That didn't go through. Try again, or call us at (279) 258-6771.",
-                success: "Thanks, we've got your store. We'll review your load times, your phone checkout and your bot traffic, then email you the 10-minute Loom recording along with the score sheet listing the three fixes we'd make first. If anything in the video raises a question, reply to that email and Paul or Joel will answer it.",
+                success: `${TEARDOWN_CONFIRM_HEADING} ${TEARDOWN_CONFIRM_BODY}`,
               }}
             />
           </div>

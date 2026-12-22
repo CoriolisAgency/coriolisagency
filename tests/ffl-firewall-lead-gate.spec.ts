@@ -23,7 +23,7 @@ test.describe("FFL Firewall CA bridge", () => {
     await expect(page.getByRole("link", { name: "Get FFL Firewall" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: "See FFL Firewall" }).first()).toHaveAttribute("href", HOME);
     await expect(page.getByRole("link", { name: "See pricing" }).first()).toHaveAttribute("href", PRICING);
-    await expect(page.getByRole("link", { name: "See the features on FFLFirewall.com" })).toHaveAttribute("href", FEATURES);
+    await expect(page.getByRole("link", { name: "See the full feature breakdown on FFLFirewall.com" })).toHaveAttribute("href", FEATURES);
     await expect(page.getByRole("link", { name: "FFL Threat Desk" })).toHaveAttribute("href", THREAT);
     await expect(page.getByRole("link", { name: "Read the setup guide" })).toHaveAttribute("href", SETUP);
     await expect(page.getByRole("link", { name: "Read the FFL Firewall terms" })).toHaveAttribute("href", TERMS);

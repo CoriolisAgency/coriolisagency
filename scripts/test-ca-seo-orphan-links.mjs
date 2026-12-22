@@ -22,19 +22,21 @@ assert.doesNotMatch(home, /\/demand-intelligence(?!-vs-retailbi)/, "home does no
 ok("home omits retired /ai-studio and /demand-intelligence links");
 
 const eco = read("src/pages/ecommerce.astro");
-assert.match(eco, /\[How the Coriolis stack fits: store, search, demand\]\(\/stack\)/, "ecommerce links /stack with the page title");
+assert.match(eco, /\[how the Coriolis stack fits together\]\(\/stack\)/, "ecommerce links /stack");
 ok("ecommerce links /stack");
 
 const cfg = read("astro.config.mjs");
 assert.match(cfg, /!page\.includes\("\/press\/eggnog-sales-151-million-pounds-nog-wars"\)/, "sitemap filter drops /press/eggnog");
 assert.match(cfg, /pathname !== "\/ai-studio"/, "sitemap filter drops /ai-studio");
 assert.match(cfg, /pathname !== "\/demand-intelligence"/, "sitemap filter drops /demand-intelligence");
+assert.match(cfg, /pathname !== "\/demand-intelligence-vs-retailbi"/, "sitemap filter drops /demand-intelligence-vs-retailbi");
 const lastmodSrc = read("scripts/gen-lastmod.mjs");
 assert.match(lastmodSrc, /"\/press\/eggnog-sales-151-million-pounds-nog-wars"/, "lastmod generator skips /press/eggnog");
 const lastmod = JSON.parse(read("lastmod.json"));
 assert.equal(lastmod["/press/eggnog-sales-151-million-pounds-nog-wars"], undefined, "eggnog is not in lastmod.json");
 assert.equal(lastmod["/ai-studio"], undefined, "retired /ai-studio is not in lastmod.json");
 assert.equal(lastmod["/demand-intelligence"], undefined, "retired /demand-intelligence is not in lastmod.json");
+assert.equal(lastmod["/demand-intelligence-vs-retailbi"], undefined, "retired /demand-intelligence-vs-retailbi is not in lastmod.json");
 const press = read("src/lib/press.ts");
 assert.match(press, /slug:\s*"eggnog-sales-151-million-pounds-nog-wars"[\s\S]*?standalone:\s*true/, "eggnog press entry stays standalone");
 assert.doesNotMatch(
@@ -51,7 +53,12 @@ if (fs.existsSync(dist)) {
   assert.doesNotMatch(sitemapXml, /\/press\/eggnog-sales-151-million-pounds-nog-wars/, "built sitemap omits /press/eggnog");
   assert.doesNotMatch(sitemapXml, /\/ai-studio/, "built sitemap omits /ai-studio");
   assert.doesNotMatch(sitemapXml, /<loc>[^<]*\/demand-intelligence<\/loc>/, "built sitemap omits /demand-intelligence");
-  assert.match(sitemapXml, /\/demand-intelligence-vs-retailbi/, "built sitemap keeps /demand-intelligence-vs-retailbi");
+  assert.doesNotMatch(sitemapXml, /\/demand-intelligence-vs-retailbi/, "built sitemap omits /demand-intelligence-vs-retailbi");
+  const retiredVs = path.join(dist, "demand-intelligence-vs-retailbi/index.html");
+  assert.ok(fs.existsSync(retiredVs), "Astro emits the 301 stub for /demand-intelligence-vs-retailbi");
+  const retiredVsHtml = fs.readFileSync(retiredVs, "utf8");
+  assert.match(retiredVsHtml, /Redirecting to: \/ffl-analytics/, "retired comparison URL redirects to /ffl-analytics");
+  assert.doesNotMatch(retiredVsHtml, /Demand Intelligence vs RetailBI/, "retired comparison page body is gone");
   const eggPage = path.join(dist, "press/eggnog-sales-151-million-pounds-nog-wars/index.html");
   assert.ok(fs.existsSync(eggPage), "built eggnog page is still present");
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");

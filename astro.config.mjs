@@ -64,6 +64,7 @@ export default defineConfig({
     "/ai-factory": "/ecommerce",
     "/ai-studio": "/ecommerce",
     "/demand-intelligence": "/ecommerce",
+    "/demand-intelligence-vs-retailbi": "/ffl-analytics",
   },
   integrations: [
     gseLinks(),
@@ -77,6 +78,7 @@ export default defineConfig({
         // Retired public plates (2026-12-19): /ai-studio and /demand-intelligence 301 to /ecommerce.
         pathname !== "/ai-studio" &&
         pathname !== "/demand-intelligence" &&
+        pathname !== "/demand-intelligence-vs-retailbi" &&
         !page.includes("/confirmed") &&
         !page.includes("/unsubscribe") &&
         // SEO-U8v2 draft case studies (Chief 9:06): committed routes, noindex,nofollow, off the sitemap.

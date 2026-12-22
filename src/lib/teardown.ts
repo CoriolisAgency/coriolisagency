@@ -12,18 +12,18 @@ export const TEARDOWN_OFFER_HEADING =
   "Free 10-Minute FFL Store Speed & Bot Teardown";
 
 export const TEARDOWN_SHORT =
-  "We'll record a 10-minute video on your store's speed, mobile checkout and bot traffic, and send it with a one-page score sheet of the top three fixes. Brick-and-mortar FFL stores pay nothing for it.";
+  "Send us your store URL and we'll record a 10-minute Loom walking through your load speed, phone checkout, and bot traffic, plus a one-page sheet showing the three fixes we'd make first. It's free for independent brick-and-mortar FFLs.";
 
-export const TEARDOWN_CTA_HEADING = "A second set of eyes on your store";
+export const TEARDOWN_CTA_HEADING = "See what's slowing down your gun store's website";
 
 export const TEARDOWN_CTA_TEXT =
-  "Send us your store's web address, and we'll record a free 10-minute video on how fast your site loads, how checkout works on a phone, and how much bot traffic is hitting it. You'll get the video and a one-page score sheet with the top three fixes, and there's no obligation to hire us.";
+  "Drop in your store URL and our team will record a free 10-minute video showing how fast your pages load, where mobile checkout stalls, and how much bot traffic is hammering your catalog. You get the recording and a one-page list of the top three fixes with zero obligation to hire us.";
 
 export const TEARDOWN_CTA_BUTTON = "Get my free teardown";
 
 /** FX-05 switcher variant, word for word (FX-08 / FX-09 / FX-11). */
 export const TEARDOWN_SWITCHER_CTA_TEXT =
-  "Thinking about switching? Send us your current store's web address before you move, and we'll record a free 10-minute video on how fast your site loads, how checkout works on a phone, and how much bot traffic is hitting it. You'll get the video and a one-page score sheet with the top three fixes, and there's no obligation to hire us.";
+  "Thinking about moving your store? Send us your current URL before you cancel anything, and we'll record a free 10-minute video checking your load speed, phone checkout, and bot traffic. You get the recording and a one-page list of the three fixes that matter most, with zero pressure to switch.";
 
 export const TEARDOWN_SWITCHER_SECONDARY = "We'll move your store. Talk to Coriolis.";
 
@@ -33,12 +33,12 @@ export const TEARDOWN_CONTACT_HREF = "/contact?offer=teardown";
 export const FFLA_RUN_IT_HEADING = "Want us to run it for you?";
 
 export const FFLA_RUN_IT_BODY =
-  "If you'd rather hand off the website and spend your time at the counter, FFL Accelerator is the managed ecommerce plan where Paul and Joel run the store for you. It includes premium hosting, updates and backups, managed email marketing, and the register you already run connected to the site.";
+  "If you'd rather stay at the counter and let our team run the website, FFL Accelerator is our fully managed ecommerce plan. We handle WP Engine hosting, updates, backups, managed email campaigns, and your POS sync while you keep full ownership of your store and domain.";
 
-export const FFLA_RUN_IT_LINK = "See how FFL Accelerator runs it for you";
+export const FFLA_RUN_IT_LINK = "See how FFL Accelerator works";
 
 export const FFLA_RUN_IT_CARD =
-  "Want us to run it for you? FFL Accelerator is our managed ecommerce plan, where Paul and Joel run the store for you.";
+  "Want our team to run the store for you? FFL Accelerator is our fully managed ecommerce plan.";
 
 export const FFLA_HREF = "https://fflaccelerator.com/";
 
@@ -56,7 +56,7 @@ export const TEARDOWN_FORM = {
 export const TEARDOWN_CONFIRM_HEADING = "Thanks, we've got your store.";
 
 export const TEARDOWN_CONFIRM_BODY =
-  "We'll review your load times, your phone checkout and your bot traffic, then email you the 10-minute Loom recording along with the score sheet listing the three fixes we'd make first. If anything in the video raises a question, reply to that email and Paul or Joel will answer it.";
+  "We'll review your load times, phone checkout, and bot traffic, then email your 10-minute Loom recording along with a one-page score sheet listing the three fixes we'd make first. If anything in the video raises a question, reply straight to that email and our team will answer it.";
 
 export const TEARDOWN_CONFIRM_LINK = "See our FFL website plans";
 
