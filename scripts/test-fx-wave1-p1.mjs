@@ -81,7 +81,7 @@ ok("best-ffl-ecommerce-website links Coreware alternative");
 
 const shop = read("src/pages/woocommerce-vs-shopify-for-gun-stores.astro");
 assert.match(shop, /Can you sell guns on Shopify\?/);
-assert.match(shop, /How a brick-and-mortar gun store moves off Shopify to WooCommerce, in this order/);
+assert.match(shop, /How to move your gun store off Shopify to WooCommerce without going dark/);
 assert.match(shop, /\/bigcommerce-alternative/);
 assert.match(shop, /<TeardownOffer variant="switcher" \/>/);
 ok("shopify page expansion");

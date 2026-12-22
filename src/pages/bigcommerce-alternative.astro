@@ -47,12 +47,11 @@ const switchSteps = [
       <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
         BigCommerce alternative for brick-and-mortar gun stores
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("BigCommerce is a general ecommerce platform, and it markets a firearms and tactical setup for regulated sellers, so a gun store can run on it. Many independent gun stores still move to WooCommerce because they want the store itself on their own domain, with FFL checkout, distributor catalogs and their register connected by people who work with FFLs every day. Coriolis is the BigCommerce alternative for brick-and-mortar gun stores: we migrate your store to WooCommerce that you own, connect 21 distributor catalogs through FFL Cockpit, and keep the register at your counter.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("BigCommerce can host a firearms store, but you still spend half your time bolting gun-store essentials onto a general retail cart and paying extra for third-party workarounds. Moving to self-hosted WooCommerce puts FFL Checkout, 21 wholesale distributor catalogs through FFL Cockpit, and two-way sync with your counter POS under one roof you actually own, built and supported by a team that works with independent FFLs every day.")} />
       <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Comparing Shopify instead? See [WooCommerce vs Shopify for gun stores](/woocommerce-vs-shopify-for-gun-stores). Leaving AmmoReady, Gearfire or Coreware? See the [AmmoReady alternative](/ammoready-alternative), the [Gearfire alternative](/gearfire-alternative) or the [Coreware alternative](/coreware-alternative).")} />
       <div class="mt-8">
         <CtaRow talk primary="ecommerce" showGsa={false} />
       </div>
-      <EcommerceCluster current="bigcommerce-alternative" />
     </div>
   </section>
 
@@ -75,8 +74,8 @@ const switchSteps = [
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"How to migrate from BigCommerce to WooCommerce, in this order"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Keep your BigCommerce store live until the new WooCommerce store is ready. Your counter keeps selling the whole time, because nothing changes on the floor until the domain points to the new site.")} />
+      <h2 class="text-xl font-semibold text-white">{"Six steps to migrate your gun store from BigCommerce to WooCommerce"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Leave your BigCommerce store open while we build and test your new WooCommerce site on your domain in staging. Your counter and online checkout keep selling without a pause until we cut DNS over.")} />
       <SwitchChecklist steps={switchSteps} />
     </div>
   </section>
@@ -94,6 +93,10 @@ const switchSteps = [
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If your gun store is on Shopify, the migration follows the same six steps, and the ownership question is covered in detail on [WooCommerce vs Shopify for gun stores](/woocommerce-vs-shopify-for-gun-stores). Shopify's Terms of Service say that on termination \"your Shopify Store will be taken offline\", while a WooCommerce store on your domain stays yours if you cancel with us.")} />
     </div>
   </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster current="bigcommerce-alternative" />
+  </div>
 
   <TeardownOffer variant="switcher" />
 
