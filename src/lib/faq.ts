@@ -177,7 +177,7 @@ export const FAQ_COST: FaqItem[] = [
   faqMd("Is there a contract?", "No. There's no annual contract, and you can cancel any time, and if you walk, you take the website."),
   faqMd("What does it cost to connect my register to the website?", "Connecting your register is the Warlord plan at $469 a month. It syncs the site both ways with any POS that works with WooCommerce, such as AIM, MicroBiz, Rapid Gun Systems or Trident 1. FFL Accelerator at $569 includes it too, and your register subscription stays with the company you buy it from."),
   faqMd("What isn't included in the monthly price?", "Three things aren't in the plan price: card processing, your register subscription, and the 4473, NICS, and bound-book tools you already use. We install the payment gateway at setup, or you bring your own, and the merchant account and its fees are yours. Support on Minute Man is $125 per incident, and Militia and up include email support."),
-  faqMd("Who is Coriolis?", "Coriolis builds and hosts WooCommerce websites for gun shops, online-only FFLs, ranges, gunsmiths and firearms instructors. We have 100+ clients and a 5-star Google rating, and we're members of NSSF, Firearms Policy Coalition and Gun Owners of America. Our founder ran AmmoReady for nine years. Call (279) 258-6771."),
+  faqMd("Who is Coriolis?", "Coriolis builds and hosts WooCommerce websites for independent brick-and-mortar gun shops, shooting ranges, gunsmiths, and firearms instructors. We serve 100+ clients with a 5-star Google rating, and we are members of NSSF, Firearms Policy Coalition, and Gun Owners of America. Our founder built and ran AmmoReady for nine years. Call (279) 258-6771."),
 ];
 
 /** SEO-U5 PR B (Brandy FINAL, 10/21): /leave-ammoready. */
@@ -264,7 +264,7 @@ export const FAQ_FFL_SEARCH_CONSOLE: FaqItem[] = [
   faqMd("Is FFL Search Console free?", "Yes. FFL Search Console is free with any GSE dealer account, including free GSE Basic. No Pro required."),
   faqMd("Do I have to connect Google?", "No. Two tabs work without it: what shoppers ask for, and how your GSE listing shows on Google. Connect Google Search Console to see the searches that find your own website."),
   faqMd("Can it change my site or my Google account?", "No. It's read-only. It reads and shows, and you decide what to fix."),
-  faqMd("Is FFL Search Console real-time?", "No. It pulls your Google data on a schedule: a starting baseline, then regular snapshots and updates. The weekly fix list is capped at one check per week."),
+  faqMd("Does FFL Search Console update live every minute?", "No. It pulls your Google data on a schedule: a starting baseline, then regular snapshots and updates. The weekly fix list is capped at one check per week."),
 ];
 
 /** SEO-U30 /ffl-payment-processing FAQ (Brandy FINAL plus PAUL-0901: slots filled from Paul's 10/21 answers). */

@@ -43,7 +43,7 @@ const para = "mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400";
       <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-5xl leading-[1.12]">
         FFL payment processing for your gun store website
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("FFL payment processing is how a licensed dealer takes cards for guns and ammo online: a merchant account that allows firearm sales, connected to the website through a payment gateway. Many mainstream processors don't allow firearm sales. Coriolis works with GOAT Payments and Payroc, and installs and tests the payment gateway as part of setup, on Basic Setup ($500) or Retail Setup ($2,500). The merchant account stays in your store's legal name, and its fees are yours.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Mainstream processors like Stripe, Square, and PayPal freeze gun store accounts without warning. To sell firearms and ammo online safely, you need a 2A-approved merchant account in your shop's own legal name, wired into WooCommerce through a dedicated payment gateway. Coriolis works with GOAT Payments and Payroc and installs and tests your gateway during Basic Setup ($500) or Retail Setup ($2,500), while the merchant account and its rates stay yours.")} />
       <div class="mt-8">
         <a href="#talk" class={btnPlan}>Tell us how you take payments today</a>
       </div>
@@ -61,7 +61,7 @@ const para = "mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400";
 
   <section class="border-b border-zinc-800/80 py-12" id="setup">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class={h2}>{"What Coriolis sets up at launch, including the two test charges"}</h2>
+      <h2 class={h2}>{"How Coriolis wires and tests your gateway before launch"}</h2>
       <p class={para} set:html={md("Coriolis works with GOAT Payments and Payroc, so we can provide the gateway, help you set it up, and set up other payment options during setup. Gateway installation is part of Basic Setup ($500) and Retail Setup ($2,500). If you already have a gateway approved for firearms, you can bring your own, and Coriolis puts it on checkout.")} />
       <p class={para} set:html={md("Once your merchant account is approved, Coriolis enables the gateway, runs a small live authorization and voids it. Then you place a test order for a non-firearm product with a real card, and the second test, with a firearm in the cart, comes only after ship-to-FFL is on.")} />
       <p class={para} set:html={md("Checkout runs one card plugin, because two gateways side by side drop orders.")} />
@@ -74,7 +74,7 @@ const para = "mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400";
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
       <h2 class={h2}>{"How the gateway and FFL Checkout split the work at checkout"}</h2>
       <p class={para} set:html={md("The gateway charges the card. It doesn't check a 4473, run a background check or pick the receiving dealer; those are checkout and transfer steps. FFL Checkout adds the dealer selector, and Coriolis includes it on Militia ($269 a month) and above. A gun bought online from out of state ships to a licensed dealer in the buyer's home state, and this is not legal advice.")} />
-      <p class={para} set:html={md("If you sell only online, you get the same payment setup. Coriolis builds WooCommerce on your domain and installs the payment gateway at setup. Militia ($269 a month) adds 21 distributor catalogs for dropshipping, and firearm orders ship to a receiving FFL.")} />
+      <p class={para} set:html={md("Whether a buyer orders from across town for counter pickup or ships to a receiving dealer in another state, the payment setup works the same way. Coriolis builds WooCommerce on your domain, wires the gateway at setup, and connects 21 distributor catalogs on Militia ($269 a month) and above.")} />
       <p class={para} set:html={md("See [the setup and monthly plan prices](/ffl-website-cost), the [FFL website plans](/ecommerce), or [whether self-hosted WooCommerce can sell firearms](/can-you-use-woocommerce-to-sell-guns).")} />
       <p class="mt-8 text-sm text-zinc-400" set:html={md("Coriolis has 100+ clients and a [5-star Google rating](https://www.trustindex.io/reviews/coriolisagency.com), and is a member of NSSF, FPC and GOA.")} />
     </div>
@@ -84,7 +84,7 @@ const para = "mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400";
 
   <TalkSection
     pillar="Ecommerce"
-    heading={"Tell us about the website you want and we'll make it happen."}
+    heading={"Need a 2A-friendly checkout wired into your gun store website?"}
     subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."}
   />
 </BaseLayout>

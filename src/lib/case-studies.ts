@@ -84,7 +84,7 @@ export const CASE_STUDIES_HUB = {
   h1: "Case studies: gun store websites we built",
   talkSubline: "We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time.",
   intro:
-    "Every gun shop sells a little differently, so every store we build is set up for the shop that owns it. Naples Gun Shop keeps AIM POS on the counter, Allegheny Arms sells through its own online store, Target Shotguns is a shotgun specialist on MicroBiz POS, Jim's Armory sells online alongside a YouTube channel, and Parapet Outfitters is a Virginia ammunition maker's online store, each running WooCommerce on the shop's own domain, hosted on WP Engine.",
+    "A high-volume retail counter, a specialty shotgun shop, and a Virginia ammunition maker should never be shoved into the same cookie-cutter template. Below are five real WooCommerce stores Coriolis built on each owner's own domain and hosted on WP Engine, wired to the POS registers, distributor catalogs, and content channels each business actually runs.",
 } as const;
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -110,7 +110,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "The shop",
         "paragraphs": [
           [
-            "Naples Gun Shop is a full-line gun shop in Southwest Florida. It sells handguns, rifles, shotguns and suppressors, NFA items, ammo, less-lethal gear and body armor, and it also teaches Basic Pistol and concealed carry classes and handles FFL transfers. That's a big catalog, and the counter already runs on AIM POS."
+            "Naples Gun Shop is a full-line retail counter in Southwest Florida selling handguns, rifles, shotguns, suppressors, NFA items, ammo, less-lethal gear, and body armor, alongside Basic Pistol and concealed carry classes and FFL transfers. Their counter already ran on AIM POS, and they needed an online store that could handle that full catalog without double data entry."
           ]
         ]
       },
@@ -118,12 +118,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "What we built",
         "paragraphs": [
           [
-            "The live store is ",
+            "We built ",
             {
               "text": "naplesgunshop.net",
               "href": "https://naplesgunshop.net/"
             },
-            ", a WooCommerce site on the shop's own domain, hosted on WP Engine, and connected to that AIM register so the website and the counter work from the same system. Online, shoppers narrow the catalog with filters for category, brand, price and stock, and the filters fold into a drawer on a phone. At checkout, a buyer picks the FFL dealer that will receive the firearm, or picks up at Naples Gun Shop. Distributor catalogs are connected too, so the site can sell more than what's on the shelf."
+            " on WooCommerce on the shop's own domain, hosted on WP Engine, and wired it directly into AIM POS so in-store inventory and online orders stay in sync. Connected distributor catalogs let the shop sell far beyond what sits on the wall, mobile buyers filter the catalog in seconds, and checkout lets customers pick in-store pickup in Southwest Florida or ship-to-FFL."
           ]
         ]
       },
@@ -131,7 +131,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "Where it stands",
         "paragraphs": [
           [
-            "Naples Gun Shop is on FFL Accelerator, the plan for shops that want us to tune and watch the site for them. The AIM POS on the counter stays the register, and Naples Gun Shop is one of the FFLs named in our ",
+            "Naples Gun Shop runs on FFL Accelerator so Coriolis handles ongoing tuning, email, and site care while AIM POS stays on the counter. Naples Gun Shop is also featured in our ",
             {
               "text": "AIM POS integration press release",
               "href": "/press/five-ffls-choose-coriolis-for-aim-pos-integration"
@@ -144,7 +144,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "If your shop runs like this",
         "paragraphs": [
           [
-            "If you run AIM POS, you keep it. Coriolis builds the WooCommerce store on your domain and connects it to the register you already use, so your staff keeps ringing sales the way they do today. You own the site, and it runs on WP Engine. A big catalog is where shop filters and distributor catalogs matter most, because shoppers can get to the right gun without scrolling page after page, and you can list more than you stock."
+            "If your shop runs AIM POS, you keep your register and your staff keeps ringing sales the exact way they do today. Coriolis builds the WooCommerce store on your domain, connects AIM POS and distributor catalogs, and hosts it on WP Engine so you own the entire storefront."
           ]
         ]
       }
@@ -162,7 +162,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       "."
     ],
-    talkHeading: "Tell us about the website you want and we'll make it happen.",
+    talkHeading: "Run AIM POS at your counter? Let's connect it to a store you own.",
     talkSubline: "We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time.",
     modified: "2026-11-10",
     pos: "AIM POS",
@@ -193,12 +193,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "The store",
         "paragraphs": [
           [
-            "Allegheny Arms sells firearms, ammo and accessories online at ",
+            "Allegheny Arms sells firearms, ammunition, accessories, used guns, and its own AGW products at ",
             {
               "text": "alleghenyarms.com",
               "href": "https://alleghenyarms.com/"
             },
-            ", along with its own AGW products and used guns. That's a lot of brands and a lot of products in one catalog. The website is the storefront, so it has to make that catalog easy to get through on a laptop or a phone, and it has to belong to Allegheny."
+            ". Mixing house-brand products, one-off used firearms, and a deep multi-brand catalog calls for fast browsing on a phone and full control over how products are merchandised."
           ]
         ]
       },
@@ -206,11 +206,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "What we built",
         "paragraphs": [
           [
+            "Coriolis built ",
             {
               "text": "alleghenyarms.com",
               "href": "https://alleghenyarms.com/"
             },
-            " is theirs: a WooCommerce store on their domain, hosted on WP Engine. Shoppers narrow the catalog with filters for category, brand, price and stock, and the filters fold into a drawer on a phone, so nobody has to scroll page after page to find one product. A product search box sits in the header next to the cart and the account link, and the menu breaks the catalog into clear sections, with a Shop All menu for browsing. Every product page, the cart and the checkout run on Allegheny's own domain, so a sale never leaves the site."
+            " on self-hosted WooCommerce backed by WP Engine, keeping full site ownership in Allegheny's hands. Buyers filter by category, brand, price, and stock without slogging through endless pages, and every product page, customer account, and checkout step stays on Allegheny's domain so a sale never bounces to a third-party vendor."
           ]
         ]
       },
@@ -218,7 +219,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "Where it stands",
         "paragraphs": [
           [
-            "The store is live at alleghenyarms.com."
+            "Allegheny Arms is live at alleghenyarms.com with full ownership of its domain, catalog, and customer records."
           ]
         ]
       },
@@ -226,7 +227,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         "heading": "If you want a store like this",
         "paragraphs": [
           [
-            "A WooCommerce store on your own domain is a straightforward way to sell online. You own the site, it runs on WP Engine, and the catalog, the checkout and the customer accounts all live on it. Good filters matter more as the catalog grows, because a shopper on a phone will not page through a long list to find one product."
+            "When your shop carries house-brand gear, used firearms, and deep distributor stock under one roof, a rented template gets in the way fast. A Coriolis WooCommerce store on WP Engine gives you fast mobile filtering and complete control over your catalog and checkout."
           ]
         ]
       }
@@ -244,7 +245,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
       "."
     ],
-    talkHeading: "Tell us about the website you want and we'll make it happen.",
+    talkHeading: "Ready for a fast WooCommerce gun store on your own domain?",
     talkSubline: "We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time.",
     modified: "2026-11-10",
     pos: null,
@@ -276,7 +277,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "The shop",
         paragraphs: [
           [
-            "Target Shotguns is a shotgun specialist. It sells in-store competition and field shotguns, used and new, plus shotgun parts, choke tubes, precision fit stocks and clay target gear like voice release systems and clay machines, and it also does custom stock fitting, so a shooter can get a gun that fits. Many of its in-store shotguns are used, so each one is its own listing. The register is MicroBiz POS.",
+            "Target Shotguns is a dedicated shotgun shop selling new and used competition and field shotguns, choke tubes, precision fit stocks, voice release systems, and clay machines, alongside custom stock fitting. Because many in-store shotguns are one-of-a-kind used guns, every firearm needs its own clean listing synced straight from MicroBiz POS.",
           ],
         ],
       },
@@ -284,8 +285,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "What we built",
         paragraphs: [
           [
+            "We built ",
             { text: "targetshotguns.com", href: "https://targetshotguns.com/" },
-            " is a WooCommerce store on the shop's own domain, hosted on WP Engine, and connected to that MicroBiz register so the counter and the website work from the same system. Distributor catalogs are connected too, so the site sells shells, optics, magazines and other gear beyond what's in the building. The menu keeps those drop ship items in their own clearly marked area, so nobody drives in expecting one on the shelf. At checkout, a buyer picks the FFL dealer that will receive the firearm.",
+            " on WooCommerce, hosted it on WP Engine, and wired it into MicroBiz POS so counter inventory and web listings run off one system. Distributor catalogs expand the store into shells, optics, and magazines, while keeping drop-ship items in a clearly marked menu section so local shooters never drive in expecting distributor stock on the rack. Firearm buyers choose their receiving FFL right at checkout.",
           ],
         ],
       },
@@ -293,7 +295,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "Where it stands",
         paragraphs: [
           [
-            "The store is live, with the in-store shotguns up front and the drop ship catalog marked apart. Shoppers can browse in-store guns, parts and accessories, or go straight to the drop ship menu.",
+            "Target Shotguns is live with in-store shotguns front and center and distributor stock cleanly separated for online buyers.",
           ],
         ],
       },
@@ -301,7 +303,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "If your shop runs like this",
         paragraphs: [
           [
-            "Specialty shops sell to buyers who know exactly what they're after. A clear menu, a marked area for drop ship items and an FFL checkout keep those buyers moving. If you run MicroBiz, you keep it. Coriolis builds the WooCommerce store on your domain and connects it to the register you already use. You own the site, and it runs on WP Engine.",
+            "Specialty dealers sell to knowledgeable shooters who spot sloppy catalogs immediately. If you run MicroBiz POS, Coriolis connects your existing register to a WooCommerce store you own on WP Engine, keeping one-off counter guns and drop-ship inventory organized the way your buyers shop.",
           ],
         ],
       },
@@ -343,9 +345,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "The store",
         paragraphs: [
           [
-            "Jim's Armory is Jim Grill's online gun store, and it runs alongside his ",
+            "Jim's Armory is Jim Grill's FFL store built to pair directly with the ",
             { text: "Jim's Armory YouTube channel", href: "https://www.youtube.com/@JimsArmory" },
-            ", where he covers gunsmithing, reloading, training and gear reviews. It's a licensed dealer with no public storefront, and it doesn't take FFL transfers, so the website is the whole store. It sells handguns, rifles, shotguns, ammo, optics, magazines, tools and blades, and the categories up front follow what Jim talks about on camera: 2011 pistols, red dots, reloading gear and the Jim's Armory Custom Shop.",
+            ", where he covers gunsmithing, reloading, training, and gear reviews. Operating without a public retail counter, the website carries the entire catalog of handguns, rifles, shotguns, ammo, optics, magazines, tools, and blades, organized around what viewers see on camera: 2011 pistols, red dots, reloading gear, and the Jim's Armory Custom Shop.",
           ],
         ],
       },
@@ -353,11 +355,12 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "What we built",
         paragraphs: [
           [
+            "Coriolis launched ",
             { text: "jimsarmory.com", href: "https://jimsarmory.com/" },
-            " is a WooCommerce store on Jim's own domain, hosted on WP Engine, and Coriolis built it to work with the channel. Each video gets a blog post on the site with the video right in it, so a viewer who finds an episode of Jim's Gun Garage, like the MAC 9 DS rebuild, can read the write-up and then shop the same categories from the menu. Distributor catalogs are connected, so the catalog runs deep in every category, and shoppers narrow it with filters for category, brand, price and stock that fold into a drawer on a phone. At checkout, a buyer picks the FFL dealer that will receive the firearm.",
+            " on WP Engine-hosted WooCommerce so Jim's video write-ups and product sales live under one roof on his own domain. Every episode, such as the MAC 9 DS rebuild on Jim's Gun Garage, gets its own on-site blog post with the embedded video right next to the matching product categories. Connected distributor catalogs keep inventory deep, mobile filters cut straight to the right caliber or brand, and buyers select their receiving FFL at checkout.",
           ],
           [
-            "When something is out of stock, a shopper can sign up to hear when it's back, and the store connects to Mailchimp, so people who come over from the channel can join Jim's email list right on the site.",
+            "Out-of-stock product pages capture back-in-stock alerts and connect directly to Mailchimp, turning YouTube viewers into an email list Jim owns outright.",
           ],
         ],
       },
@@ -365,7 +368,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "Where it stands",
         paragraphs: [
           [
-            "The store is live, with each episode's blog post and the full catalog on Jim's own domain, and the footer links back out to YouTube, Instagram, X and Facebook. Jim's Armory is also one of the four stores named in our ",
+            "The store is live at jimsarmory.com with episode write-ups, Mailchimp email flows, and full catalog search on Jim's domain, and it is featured in our ",
             { text: "press release on custom WooCommerce stores", href: "/press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores" },
             ".",
           ],
@@ -375,7 +378,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "If you run a channel like this",
         paragraphs: [
           [
-            "If you make gun videos, your viewers already want the gear you're showing them, and a store on your own domain gives them a place to buy it from you. Coriolis builds the WooCommerce store, connects the distributor catalogs and the FFL checkout, and hosts it on WP Engine. You own the site and the email list, and a blog post for each video gives search engines something to find long after the episode goes up.",
+            "Whether your gun shop builds an audience on YouTube or serves walk-in regulars at the counter, pairing real content with a WooCommerce store you own turns attention into orders and email subscribers that no social platform can throttle.",
           ],
         ],
       },
@@ -387,7 +390,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { text: "how email marketing works for a gun store", href: "/email-marketing-for-ffl-ecommerce" },
       ".",
     ],
-    talkHeading: "Tell us about the website you want and we'll make it happen.",
+    talkHeading: "Want your gun shop's content and email list driving orders on your own domain?",
     talkSubline: "We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time.",
     modified: "2026-11-10",
     pos: null,
@@ -419,7 +422,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "The store",
         paragraphs: [
           [
-            "Parapet Outfitters & Supply is the online store for Parapet Components, an ammunition maker in Ashland, Virginia. It sells its own Parapet ammunition and reloading components alongside firearms, magazines, optics, gun parts, hunting and outdoor gear, knives and crossbows. The homepage puts in-stock firearms up front, and a Parapet Brand section holds the company's own products. The website is the storefront, and it runs on the shop's own domain.",
+            "Parapet Outfitters & Supply is the retail storefront for Parapet Components, an ammunition manufacturer in Ashland, Virginia. They needed one owned website where their own Parapet ammunition and reloading components sit right beside in-stock firearms, magazines, optics, gun parts, hunting gear, knives, and crossbows.",
           ],
         ],
       },
@@ -427,8 +430,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "What we built",
         paragraphs: [
           [
+            "Coriolis launched ",
             { text: "parapetoutfitters.com", href: "https://parapetoutfitters.com/" },
-            " is a WooCommerce store on Parapet's own domain, hosted on WP Engine, and Coriolis built it so the company's own products and a full catalog sit on the same site. Distributor catalogs are connected, so the store can sell more than the in-stock firearms featured on the homepage. Shoppers narrow the catalog with filters for category, brand, price and stock that fold into a drawer on a phone. A product search box sits in the header next to the cart and the account link, and at checkout, a buyer picks the FFL dealer that will receive the firearm.",
+            " on WP Engine with WooCommerce under Parapet's own domain. The homepage puts in-stock firearms front and center right next to a dedicated Parapet Brand section. Connected distributor catalogs expand the store beyond factory stock, mobile filters narrow big categories fast, and firearm buyers select their receiving FFL at checkout without leaving the site.",
           ],
         ],
       },
@@ -436,7 +440,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "Where it stands",
         paragraphs: [
           [
-            "The store is live at parapetoutfitters.com, with The Parapet Brand, the firearms catalog and the FFL checkout on Parapet's own domain, and the footer links out to Instagram, X and LinkedIn.",
+            "Parapet Outfitters is live at parapetoutfitters.com with house-made ammunition, distributor firearms, and FFL checkout running under one roof.",
           ],
         ],
       },
@@ -444,7 +448,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "If you make your own ammo or gear",
         paragraphs: [
           [
-            "If you make your own ammunition, components or gear, a store on your own domain is a place to sell it next to firearms and gear from a broader catalog. Coriolis builds the WooCommerce store, connects the distributor catalogs and the FFL checkout, and hosts it on WP Engine. You own the site, and shoppers can move from your own products to the rest of the catalog without leaving your domain.",
+            "If your shop manufactures its own ammo, components, or custom gear, a WooCommerce store you own lets you merchandise your house brand alongside a full distributor catalog without handing control to a third-party marketplace.",
           ],
         ],
       },
@@ -456,7 +460,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { text: "listing distributor catalogs on a store you own", href: "/firearms-dropshipping" },
       ".",
     ],
-    talkHeading: "Tell us about the website you want and we'll make it happen.",
+    talkHeading: "Want to sell your own brand alongside a full firearms catalog on your own domain?",
     talkSubline: "We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time.",
     modified: "2026-11-16",
     pos: null,
