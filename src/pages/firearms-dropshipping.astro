@@ -21,7 +21,7 @@ const card = (s: string) => {
   if (!m) throw new Error("card: " + s);
   return { title: m[1].replace(/\.$/, ""), body: m[2] };
 };
-const intro = "FFL dropshipping lets a licensed dealer sell guns, parts, ammo and accessories without stocking every SKU. You list a wholesale distributor's catalog on your own website, the customer orders from you, and the distributor ships it. Serialized firearms go to the receiving FFL for transfer, and accessories and ammo can ship to the buyer where the destination allows it. That is how a brick-and-mortar shop sells past the glass case without adding shelf space. Coriolis builds the WooCommerce store on your domain, sets up FFL Cockpit and FFL Checkout, and hosts it.";
+const intro = "No independent gun store can afford to keep every caliber, optic, and SKU sitting in the glass case. FFL dropshipping lets your brick-and-mortar shop stream wholesale distributor catalogs straight onto your own WooCommerce website so customers order from you and the distributor ships the order. Serialized firearms route FFL to FFL for transfer, while accessories and eligible ammo ship direct where state rules permit, all wired and hosted by Coriolis with FFL Cockpit and FFL Checkout.";
 const steps = (["**You list the catalog.** [FFL Cockpit](/ffl-cockpit) streams distributor inventory and pricing onto your WooCommerce store. MAP holds. Inventory updates every 20 minutes on Militia and above.","**The customer checks out.** Serialized firearms go through FFL Checkout, and the buyer picks a receiving dealer. Accessories and ammo follow the rules for where they're going.","**The distributor ships.** Orders route to the lowest-cost or fastest vendor. You never stock that SKU. The gun goes FFL to FFL."] as string[]).map(card);
 const distTable = [["Distributor","Dealer account","Firearms ship to","Accessories and ammo ship to"],["Sports South","You open your own dealer account","The receiving FFL","The distributor's rule, confirmed at setup"],["RSR","You open your own dealer account","The receiving FFL","The distributor's rule, confirmed at setup"],["Zanders","You open your own dealer account","The receiving FFL","The distributor's rule, confirmed at setup"]];
 const costTable = [["Option","Listed price","What the price covers","Source"],["Gearfire eCommerce Pro","$249/mo","Gearfire's hosted ecommerce platform. Firearm dropshipping is on Pro, not Essentials.","[gogearfire.com/solutions/ecommerce](https://gogearfire.com/solutions/ecommerce/), Nov 10, 2026"],["FFL Cockpit Premium for WooCommerce","$84.99/mo","The plugin, with FFL Checkout included. Your own hosting and website build cost extra.","[fflcockpit.com/pricing](https://www.fflcockpit.com/pricing/), Nov 10, 2026"],["Coriolis Militia","$269/mo","FFL Cockpit and FFL Checkout licenses, 21 distributor catalogs, and hosting on WP Engine. Setup is $500 or $2,500.","[FFL ecommerce plans](/ecommerce), Nov 10, 2026"]];
@@ -60,7 +60,6 @@ const td = "py-3 pr-3 align-top";
         <div class="mt-8">
           <CtaRow talk showGsa={false} showAccelerator />
         </div>
-        <EcommerceCluster current="firearms-dropshipping" />
       </div>
       <img
         src={withBase(CANON_PATHS.rangeMckinney)}
@@ -74,7 +73,7 @@ const td = "py-3 pr-3 align-top";
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"How firearms wholesale dropship works for a gun store, in three steps"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"How wholesale firearms dropshipping works in three steps"}</h2>
       <p class={p} set:html={md("FFL dropshipping runs in three steps, and you can still sell what you keep on the shelf.")} />
       <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {
@@ -91,7 +90,7 @@ const td = "py-3 pr-3 align-top";
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Gun accessories dropship: optics, magazines, holsters and parts"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Dropshipping optics, magazines, holsters, and gun parts"}</h2>
       <p class={p} set:html={md("Not everything needs a transfer: optics, magazines, holsters, parts and most gun accessories can dropship from the wholesale distributor to the buyer's door, and ammo can too, where the destination allows it.")} />
       <p class={p} set:html={md("FFL Checkout takes a mixed cart in one order: the firearm routes to the dealer the buyer picks, and state shipping limits show at checkout with your own message, so a buyer sees them before they pay. Rules change by state and city, and the store follows them at checkout, and this is not legal advice.")} />
     </div>
@@ -99,7 +98,7 @@ const td = "py-3 pr-3 align-top";
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Gun accessories wholesale dropship: distributor catalogs on Militia and above"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Wholesale distributor catalogs included on Militia and above"}</h2>
       <p class={p} set:html={md("Militia and above include an FFL Cockpit license and 21 distributor catalogs, and we add them at setup; typical starting points are Sports South, RSR and Zanders.")} />
       <div class="mt-6 overflow-x-auto">
         <table class="w-full min-w-[40rem] text-left text-sm">
@@ -147,8 +146,8 @@ const td = "py-3 pr-3 align-top";
 
   <section class="border-b border-zinc-800/80 py-12" id="home-based-ffl">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Adding dropshipping to your brick-and-mortar gun store, in this order"}</h2>
-      <p class={p} set:html={md("If your store already holds an FFL, here's the order we work in to add dropshipping to your website.")} />
+      <h2 class="text-xl font-semibold text-white">{"How to add FFL dropshipping to your brick-and-mortar website"}</h2>
+      <p class={p} set:html={md("Once your shop holds a valid FFL, we follow this setup sequence to turn on wholesale dropshipping without disrupting counter sales.")} />
       <ol class="mt-4 max-w-3xl list-decimal space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
         {startSteps.map((s) => <li set:html={md(s)} />)}
       </ol>
@@ -159,6 +158,10 @@ const td = "py-3 pr-3 align-top";
       </div>
     </div>
   </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster current="firearms-dropshipping" />
+  </div>
 
   <FaqBlock items={FAQ_DROPSHIP} heading={"Questions gun stores ask about dropshipping guns and accessories"} />
 

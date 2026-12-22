@@ -39,13 +39,13 @@ assert.match(cockpit, /FFL Cockpit websites and WooCommerce hosting/);
 ok("ffl-cockpit title, meta, teardown CTA");
 
 const drop = read("src/pages/firearms-dropshipping.astro");
-assert.match(drop, /How firearms wholesale dropship works for a gun store, in three steps/);
-assert.match(drop, /Gun accessories dropship: optics, magazines, holsters and parts/);
-assert.match(drop, /Gun accessories wholesale dropship: distributor catalogs on Militia and above/);
+assert.match(drop, /How wholesale firearms dropshipping works in three steps/);
+assert.match(drop, /Dropshipping optics, magazines, holsters, and gun parts/);
+assert.match(drop, /Wholesale distributor catalogs included on Militia and above/);
 assert.match(drop, /What dropshipping guns costs on a store you own/);
-assert.match(drop, /Adding dropshipping to your brick-and-mortar gun store, in this order/);
+assert.match(drop, /How to add FFL dropshipping to your brick-and-mortar website/);
 assert.match(drop, /Questions gun stores ask about dropshipping guns and accessories/);
-assert.match(drop, /That is how a brick-and-mortar shop sells past the glass case without adding shelf space/);
+assert.match(drop, /No independent gun store can afford to keep every caliber, optic, and SKU sitting in the glass case/);
 assert.doesNotMatch(drop, /online-only FFL sells guns online without inventory/);
 assert.doesNotMatch(drop, /Starting an online-only or home-based FFL store/);
 assert.doesNotMatch(drop, /I'm a home-based FFL/);
@@ -86,7 +86,7 @@ if (fs.existsSync(dist)) {
   assert.match(cockpitHtml, /Can I get a free review of my current FFL Cockpit store\?/);
 
   const dropHtml = fs.readFileSync(path.join(dist, "firearms-dropshipping/index.html"), "utf8");
-  assert.match(dropHtml, /How firearms wholesale dropship works for a gun store, in three steps/);
+  assert.match(dropHtml, /How wholesale firearms dropshipping works in three steps/);
   assert.match(dropHtml, /Can a brick-and-mortar gun store dropship guns from a distributor\?/);
   assert.match(dropHtml, /"@type":"FAQPage"/);
   assert.match(dropHtml, /id="teardown"/);

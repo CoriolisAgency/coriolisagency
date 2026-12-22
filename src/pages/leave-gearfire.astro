@@ -11,6 +11,7 @@ import { CANON_PATHS } from "../lib/site";
 import { withBase } from "../lib/base";
 import TalkSection from "../components/TalkSection.astro";
 import FaqBlock from "../components/FaqBlock.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
 import { FAQ_LEAVE_GEARFIRE } from "../lib/faq";
 import { md } from "../lib/md";
 
@@ -37,18 +38,17 @@ const steps = ["Keep your domain. We stand up Woo on it before you give notice."
       >
         How to leave Gearfire without going dark
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("You can leave Gearfire without a day offline if you keep your domain, stand up WooCommerce before you give notice, redirect the pages that rank, test a mixed cart, then switch DNS. Setup is $500 or $2,500, plans run $169 to $569 a month, and there's no annual contract, and we're not affiliated with Gearfire.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Leaving Gearfire does not mean taking your gun store offline or sacrificing local search traffic. Keep your domain in your own registrar account, let Coriolis build and test your new WooCommerce site while Gearfire stays live, redirect every ranking URL, run a live mixed-cart test, and flip DNS only when the new store is ready. Setup is $500 or $2,500, flat monthly plans run $169 to $569 with no annual contract, and you own the finished site.")} />
       <p class="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("The side-by-side of a closed network against a site where you write the titles and the slugs is on [how Coriolis compares with Gearfire](/gearfire-alternative).")} />
       <div class="mt-8">
         <CtaRow talk primary="ecommerce" showGsa={false} showContact />
       </div>
-      <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"What to finish before you give Gearfire notice, including the domain and the pages that already rank"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Pre-launch checklist before you give Gearfire notice"}</h2>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Find out who holds the domain, and if the registrar account is not in your name, fix that first, because everything else depends on it.")} />
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("List the pages that bring you traffic: the product, category, and info pages that already rank are the ones to redirect, and Google Search Console shows them.")} />
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Decide what you sell: your own stock, distributor catalogs, or both. Own stock is Minute Man, and distributor catalogs through FFL Cockpit start at Militia.")} />
@@ -66,12 +66,18 @@ const steps = ["Keep your domain. We stand up Woo on it before you give notice."
 
   <section class="py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-      <h2 class="text-xl font-semibold text-white">{"What the switch costs, without republishing Gearfire's fee card"}</h2>
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Setup is $500 or $2,500, and plans run from Minute Man at $169 a month to FFL Accelerator at $569, with no annual contract. We do not republish Gearfire's fee card, because it is theirs and it changes, so put your current invoice next to the [plan ladder](/ecommerce). What each setup and plan includes is on [the setup and monthly plan prices](/ffl-website-cost).")} />
+      <h2 class="text-xl font-semibold text-white">{"What it costs to switch from Gearfire to Coriolis"}</h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Pull your latest Gearfire statement and compare the real monthly total against our flat plans ($169 to $569 a month, plus $500 Basic Setup or $2,500 Retail Setup) with no annual contract. Review every tier on our [plan ladder](/ecommerce) or see full deliverables on [the setup and monthly plan prices](/ffl-website-cost). (Coriolis is independent and not affiliated with Gearfire or RetailBI.)")} />
       <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If you're still comparing, read [how Coriolis compares with Gearfire](/gearfire-alternative), and if you're leaving AmmoReady instead, that's [a different guide](/leave-ammoready).")} />
       <CtaRow primary="ecommerce" showGsa={false} showContact />
     </div>
   </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
+  </div>
+
+  <TeardownOffer variant="switcher" />
 
   <FaqBlock items={FAQ_LEAVE_GEARFIRE} heading={"The questions dealers ask about leaving Gearfire without going offline"} />
 

@@ -13,7 +13,7 @@ import TalkSection from "../components/TalkSection.astro";
 import { md } from "../lib/md";
 
 // FX-09 (Paul 2026-12-21 9:07 AM ET): Brandy Wave 1 copy pack, verbatim.
-const table = [["","AmmoReady","Gearfire","Coriolis Woo"],["What you own","A login on their platform","A login on their network","The WooCommerce site, on your domain"],["Published price on this site","Usage-priced (we do not republish their card)","Network-priced (we do not republish their 2026 card)","Minute Man $169 → Accelerator $569. Setup $500 or $2,500."],["Dropshipping","Streamed distributor catalogs (Starter capped at 5; per ammoready.com/pricing-2, Nov 10, 2026)","Their set","FFL Cockpit: 21 distributors, automated routing (Militia+)"],["POS","Partner POS integrations (per their POS page, Nov 10, 2026)","The register they already run","AIM, MicroBiz, Rapid Gun Systems or Trident 1 (Warlord+)"],["SEO","Their URLs, their templates","Their URLs, their templates","Your slugs, your content, your schema"],["Exit","Ask them what you can export","Ask them what you can export","Take the site. It is WooCommerce."],["AmmoSeek / GunBroker","Ask them","Ask them","Included on Militia+"]];
+const table = [["","AmmoReady","Gearfire","Coriolis Woo"],["What you own","A login on their platform","A login on their network","The WooCommerce site, on your domain"],["Pricing model","Order-volume tiers (check your current invoice)","Network plan tiers (check your current invoice)","Flat monthly plans: Minute Man $169 to FFL Accelerator $569; setup $500 or $2,500"],["Dropshipping","Streamed distributor catalogs (Starter capped at 5; per ammoready.com/pricing-2, Nov 10, 2026)","Their set","FFL Cockpit: 21 distributors, automated routing (Militia+)"],["POS","Partner POS integrations (per ammoready.com, Nov 10, 2026)","Gearfire POS or partner register","AIM, MicroBiz, Rapid Gun Systems, or Trident 1 (Warlord+)"],["SEO","Their URLs, their templates","Their URLs, their templates","Your slugs, your content, your schema"],["Exit","Ask them what you can export","Ask them what you can export","Take the site. It is WooCommerce."],["AmmoSeek / GunBroker","Ask them","Ask them","Included on Militia+"]];
 const checklist = ["**Ownership.** Do you get a login, or a site on your domain that leaves with you?","**SEO control.** Who writes titles, slugs, schema, about, and transfer pages?","**Total cost.** Monthly plan, setup, payments fees, add-ons, support. Compare invoices, not brochure claims.","**Catalogs.** Own stock, distributor feeds, or both. How many distributors, and who routes orders?","**POS.** Keep the register you run, or buy deeper into one vendor's stack?","**Exit.** Export rules, redirects, and whether the storefront comes with you.","**Support.** Who answers when checkout breaks on a Friday?"];
 const switchSteps = ["Keep your domain. We build the new WooCommerce store on it before you give notice to Gearfire.","Map the catalog, whether that's your shelf stock, FFL Cockpit distributor feeds or both, and redirect the URLs that already rank to their new pages.","Wire FFL Checkout, payments and taxes, then test a mixed cart with a firearm and an accessory together.","Connect the register only if you want the counter and the site to share inventory, which happens on Warlord and FFL Accelerator.","Cut DNS once the new store checks out cleanly, and the WooCommerce site stays yours."];
 ---
@@ -35,20 +35,19 @@ const switchSteps = ["Keep your domain. We build the new WooCommerce store on it
       <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-5xl">
         Gearfire alternative for brick-and-mortar gun stores
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Gearfire puts your store on a shared network storefront, where shops share the same navigation, the same footer and a \"member of GEARFIRE\" line, and the titles and slugs are set by the platform. If you run a storefront with a counter, a transfer desk and local customers, you'll get more from pages on your own domain that you can write yourself. Coriolis is the Gearfire alternative for independent brick-and-mortar gun stores: WooCommerce on your domain, 21 distributor catalogs through FFL Cockpit, and the register you already run. We are not affiliated with Gearfire or RetailBI.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("When your shop has a counter, a transfer desk, and local regulars, sharing identical navigation, template footers, and a \"member of GEARFIRE\" badge with every other dealer on a network holds your brand back. Coriolis moves independent brick-and-mortar gun stores onto self-hosted WooCommerce under their own domain, with 21 wholesale distributor catalogs via FFL Cockpit and two-way sync with the register already on your counter.")} />
       <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If you're leaving AmmoReady, see [how Coriolis compares with AmmoReady](/ammoready-alternative). If you're choosing across platforms, start with [a side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website). If you're on Coreware, see the [Coreware alternative](/coreware-alternative). If your store is on BigCommerce or Shopify, see [moving off BigCommerce or Shopify](/bigcommerce-alternative).")} />
       <div class="mt-8">
         <CtaRow talk primary="ecommerce" showGsa={false} showAccelerator showContact />
       </div>
-      <EcommerceCluster current="gearfire-alternative" dropshipLabel="listing distributor catalogs on a store you own" />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Which brick-and-mortar gun stores the Gearfire alternative fits"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("This fits a storefront gun store on Gearfire that wants to write its own titles, slugs and page copy, including local pages for transfers, classes or gunsmithing. It also fits stores that want to keep AIM, MicroBiz, Rapid Gun Systems, Trident 1 or another register that works with WooCommerce, and stores that sell shelf stock, dropship, or both.")} />
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("It's a weaker fit if you only want the cheapest turnkey login and won't touch local pages, or if you want one vendor to supply the register, the bound book, the 4473 and the website together. Coriolis builds and runs the website, and your register and bound book stay with the systems you use for them today. This is not legal advice.")} />
+      <h2 class="text-xl font-semibold text-white">{"Which brick-and-mortar shops outgrow Gearfire"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Moving off Gearfire makes sense when you want your store to look and rank like a real local authority instead of another clone on a shared network. If you want dedicated pages for local transfers, gunsmithing, or range classes, plus your shelf stock running alongside 21 distributor feeds on your own domain, owned WooCommerce gives you that control.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If you only want the lowest-effort turnkey login and never plan to invest in local SEO, or if you want a single vendor running your counter hardware, bound book, and 4473s alongside your site, a bundled network may still suit you better. Coriolis builds and supports your website while your counter software stays put.")} />
     </div>
   </section>
 
@@ -65,7 +64,7 @@ const switchSteps = ["Keep your domain. We build the new WooCommerce store on it
   <section class="border-b border-zinc-800/80 py-12" id="vs-woocommerce">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
       <h2 class="text-xl font-semibold text-white">{"Gearfire vs AmmoReady vs Coriolis WooCommerce, compared"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Gearfire cells restate facts already published on this site, and the AmmoReady catalog and POS cells cite AmmoReady's own pages as we read them on November 10, 2026.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Compare Gearfire, AmmoReady, and Coriolis WooCommerce below across site ownership, wholesale dropship catalogs, counter POS sync, and local SEO control.")} />
       <PlatformTable head={table[0]} rows={table.slice(1)} note={"Gearfire cells restate facts already published on this site, and the AmmoReady catalog and POS cells cite AmmoReady's own pages as we read them on November 10, 2026. Coriolis is not affiliated with Gearfire or RetailBI."} />
     </div>
   </section>
@@ -87,24 +86,24 @@ const switchSteps = ["Keep your domain. We build the new WooCommerce store on it
 
   <section class="border-b border-zinc-800/80 py-12" id="pricing-2026">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Gearfire pricing in 2026, compared only against the published Coriolis ladder"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("We do not republish Gearfire's fee card, because it is theirs and it changes. This site already calls that model \"network-priced.\" Bring their invoice if you want it mapped to the published Coriolis ladder: Minute Man $169, Militia $269, Gun Runner $369, Warlord $469, FFL Accelerator $569. Setup is $500 or $2,500, and there's no annual contract, and if you walk, you take the website.")} />
+      <h2 class="text-xl font-semibold text-white">{"How Coriolis pricing stacks up against your Gearfire bill"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Grab your latest Gearfire statement, including any add-ons or payment fees, and compare the monthly total to our published plans: Minute Man at $169, Militia at $269, Gun Runner at $369, Warlord at $469, and FFL Accelerator at $569. Setup is a one-time $500 or $2,500 with zero annual contract, and every dollar builds equity in a WooCommerce store you keep if you ever leave.")} />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Keep the register at your counter, and replace only the website"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("You do not have to buy Gearfire's POS path to get a real site, and you do not have to rip out AIM or MicroBiz. Warlord and FFL Accelerator connect any POS that works with WooCommerce, such as AIM, MicroBiz, Rapid, or Trident 1. The 4473, NICS, and the bound book stay with the systems licensed for them, as in the section above, and this is not legal advice.")} />
+      <h2 class="text-xl font-semibold text-white">{"Keep your counter register and replace only the storefront"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("You never have to swap out AIM, MicroBiz, Rapid Gun Systems, or Trident 1 to get a modern gun store website. Warlord and FFL Accelerator connect WooCommerce-ready registers straight to your storefront so counter sales and web stock stay aligned, while your 4473s, NICS checks, and bound book stay in your existing counter software.")} />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12" id="no-downtime">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"How to leave Gearfire without your store going dark, in this order"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Keep the live Gearfire shop running until the new store is ready, and don't give notice first. Your counter keeps selling the whole time, because nothing changes on the floor until the domain points to the new site.")} />
+      <h2 class="text-xl font-semibold text-white">{"Five steps to leave Gearfire without going dark"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Leave your Gearfire storefront live while we build and test your new WooCommerce site on your domain in staging. Your counter and online orders keep running without interruption until the day we flip DNS.")} />
       <SwitchChecklist steps={switchSteps} />
-      <p class="mt-4 max-w-3xl text-sm text-zinc-400" set:html={md("The full list is [the switch-order checklist for leaving Gearfire](/leave-gearfire). Plans and setup are on [FFL Ecommerce](/ecommerce).")} />
+      <p class="mt-4 max-w-3xl text-sm text-zinc-400" set:html={md("See the full pre-launch rundown on [the switch-order checklist for leaving Gearfire](/leave-gearfire), or compare monthly tiers on [FFL Ecommerce](/ecommerce).")} />
     </div>
   </section>
 
@@ -114,6 +113,10 @@ const switchSteps = ["Keep your domain. We build the new WooCommerce store on it
       <CtaRow primary="ecommerce" showGsa={false} showAccelerator />
     </div>
   </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster current="gearfire-alternative" dropshipLabel="listing distributor catalogs on a store you own" />
+  </div>
 
   <TeardownOffer variant="switcher" />
 

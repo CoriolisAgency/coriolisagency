@@ -45,7 +45,7 @@ const sources = ["[WooPayments prohibited and restricted products](https://wooco
       </h1>
       <p class="mt-2 text-xs text-zinc-500">{"Updated October 2, 2026"}</p>
       <div class="mt-5 max-w-3xl space-y-4 text-base leading-relaxed text-zinc-300">
-          <p set:html={md("Yes, WooCommerce is free, open-source store software, and nothing in it stops a licensed dealer from selling firearms. The limits come from the companies around it: WooPayments, Square, and PayPal do not allow firearm sales, and WordPress.com will not host a gun store. So you run WooCommerce on your own hosting, take cards through a merchant account approved for firearms, and ship every gun to a receiving FFL, and Coriolis builds and runs that store for dealers.")} />
+          <p set:html={md("Yes, a licensed FFL can sell firearms on self-hosted WooCommerce. Nothing in the open-source WooCommerce software blocks gun sales; the roadblocks live in the default services wrapped around it, because WordPress.com refuses gun stores and WooPayments, Square, and PayPal bar firearm transactions. Host WooCommerce on a 2A-friendly server, process cards through a firearms-approved merchant account, and route every serialized firearm to a receiving FFL at checkout. Coriolis builds, hosts, and supports that exact stack for brick-and-mortar gun stores.")} />
           <p set:html={md("This is not legal advice, so talk to your attorney about federal, state, and local rules before you sell.")} />
       </div>
       <picture>
@@ -62,7 +62,6 @@ const sources = ["[WooPayments prohibited and restricted products](https://wooco
       <div class="mt-8">
         <CtaRow talk primary="ecommerce" showGsa={false} showContact />
       </div>
-      <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
     </div>
   </section>
 
@@ -93,7 +92,7 @@ const sources = ["[WooPayments prohibited and restricted products](https://wooco
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Where a WooCommerce gun store can be hosted, and why WordPress.com is not that place"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Hosting a WooCommerce gun store (and why WordPress.com says no)"}</h2>
       <div class="mt-4 max-w-3xl space-y-4 text-sm leading-relaxed text-zinc-400">
           <p set:html={md("WordPress.com's store guidelines prohibit selling \"firearms or other weaponry, including parts, accessories, and ammunition,\" so a gun store cannot run there.")} />
           <p set:html={md("Self-hosted WooCommerce is the answer: you install it on a host whose terms allow a firearms business, and you own the site and the data. Coriolis runs its dealer stores on WP Engine and manages them for you, and there is more on [gun-friendly website hosting](/gun-friendly-hosting).")} />
@@ -103,7 +102,7 @@ const sources = ["[WooPayments prohibited and restricted products](https://wooco
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Compliance: what your store has to get right"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Transfer, age, and shipping rules your gun store checkout has to handle"}</h2>
       <h3 class="mt-8 text-lg font-semibold text-white">{"Ship firearms to an FFL, and the plugins that add a dealer selector"}</h3>
       <div class="mt-4 max-w-3xl space-y-4 text-sm leading-relaxed text-zinc-400">
           <p set:html={md("Federal law keeps a dealer from selling a gun straight to an unlicensed buyer in another state. When someone buys a gun online from out of state, it ships to a licensed dealer in the buyer's home state, and that dealer runs the transfer. Your checkout should make \"ship to an FFL\" the only option when a firearm is in the cart.")} />
@@ -140,7 +139,7 @@ const sources = ["[WooPayments prohibited and restricted products](https://wooco
 
   <section class="py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Where Coriolis fits, including the plans that already include FFL Checkout"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Managed WooCommerce plans with FFL Checkout built in"}</h2>
       <div class="mt-4 max-w-3xl space-y-4 text-sm leading-relaxed text-zinc-400">
           <p set:html={md("Coriolis builds WooCommerce stores for FFLs on your domain, and every plan is managed by Coriolis on WP Engine, backed by WP Engine's 99.95% uptime SLA. You own the site, and if you leave, it goes with you.")} />
           <ul class="list-disc space-y-2 pl-5">
@@ -155,11 +154,15 @@ const sources = ["[WooPayments prohibited and restricted products](https://wooco
     </div>
   </section>
 
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
+  </div>
+
   <FaqBlock items={FAQ_WOO_SELL_GUNS} heading={"Questions we get"} />
 
   <section class="border-t border-zinc-800/80 py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-sm font-semibold text-zinc-400">{"Sources for the processor, hosting, age, and shipping rules on this page"}</h2>
+      <h2 class="text-sm font-semibold text-zinc-400">{"Referenced policies, statutes, and carrier rules"}</h2>
       <ul class="mt-4 max-w-3xl list-disc space-y-1.5 pl-5 text-xs text-zinc-500">
         {sources.map((s) => <li set:html={md(s)} />)}
       </ul>

@@ -36,7 +36,7 @@ export const FAQ_HOME: FaqItem[] = [
 
 export const FAQ_DROPSHIP: FaqItem[] = [
   faqMd("What is firearms dropshipping for an FFL?", "It lets a licensed FFL list a wholesale distributor's catalog, take the order on their own site, and have the distributor ship it. Serialized firearms go to a receiving FFL for transfer, and accessories or ammo go to the customer where the destination allows it."),
-  faqMd("Is firearms dropshipping legal?", "It can be, when you hold a valid FFL and follow federal, state and local rules, and serialized firearms ship FFL to FFL. The legal sentence on 4473, NICS and the bound book is in the section above."),
+  faqMd("Is firearms dropshipping legal?", "Yes, when a licensed FFL runs the store, follows federal, state, and local rules, and ships every serialized firearm to a receiving FFL for transfer. Your 4473s, NICS checks, and bound book stay in the counter software you already use; this is general information, not legal advice."),
   faqMd("Do I need an FFL to dropship firearms?", "Yes. Only a licensed dealer can sell firearms this way, and serialized firearms ship to another FFL for transfer, not to the buyer's door."),
   faqMd("Can I dropship ammunition and accessories to the customer?", "Yes, where the destination allows it. Non-serialized goods often ship to the customer. What ships where is the distributor's rule, and state and local rules still apply at checkout."),
   faqMd("What does FFL dropshipping cost on a store I own?", "Coriolis Militia is $269 a month. It includes the FFL Cockpit and FFL Checkout licenses, 21 distributor catalogs and hosting, and setup is $500 or $2,500. There is no contract and you can cancel at any time."),
@@ -66,7 +66,7 @@ export const FAQ_AMMOREADY: FaqItem[] = [
   faqMd("Is Coriolis a hosted AmmoReady clone?", "No. Coriolis builds WooCommerce you own on your domain, with FFL Cockpit for distributor catalogs, and the store leaves with you if you cancel."),
   faqMd("How do I switch from AmmoReady to WooCommerce without going dark?", "Keep your domain and let us build the WooCommerce store on it before you give notice. We map the catalog, redirect the URLs that already rank, wire FFL Checkout, payments and taxes, test a mixed cart, and connect the register only if you want the counter and the site in sync. Then we cut DNS, and you leave with the site. The full checklist is on [how to leave AmmoReady](/leave-ammoready)."),
   faqMd("What stays mine when I leave AmmoReady?", "Your domain stays in your name, and the WooCommerce store belongs to you. Your customer list, orders and product data come with you as far as your current export allows, and your register, 4473s and bound book stay where they are."),
-  faqMd("Can I keep my register if I leave AmmoReady?", "Yes. Keep the register you already run. Warlord and FFL Accelerator connect any POS that works with WooCommerce, such as AIM, MicroBiz, Rapid Gun Systems or Trident 1."),
+  faqMd("Can I keep my register if I leave AmmoReady?", "Yes. Your counter hardware stays right where it is, and Warlord or FFL Accelerator wires AIM, MicroBiz, Rapid Gun Systems, Trident 1, or another WooCommerce-ready POS straight into your new store."),
   faqMd("What does setup cost?", "Setup is $500 or $2,500. Monthly hosting starts after we talk, and FFL Accelerator is $569 a month."),
   faqMd("Do I own it?", "Yes. It is WordPress, and if you cancel, the site goes with you."),
   faqMd("Do you run my 4473?", "No. That work stays with the register and the systems licensed for it."),
@@ -79,10 +79,10 @@ export const FAQ_GEARFIRE: FaqItem[] = [
   faqMd("How do I switch from Gearfire to WooCommerce?", "The move runs in five steps: keep your domain, map the catalog and redirect the pages that rank, wire FFL Checkout, payments and taxes, connect the register only if you want it synced, then cut DNS. The ordered list is above, and the full checklist is on [the switch-order checklist for leaving Gearfire](/leave-gearfire)."),
   faqMd("What stays mine when I leave Gearfire?", "Your domain stays in your name, and the WooCommerce store belongs to you. Your customer list, orders and product data come with you as far as your current export allows, and your register, 4473s and bound book stay where they are."),
   faqMd("Can I keep my register if I leave Gearfire?", "Yes. Keep the register you already run at the counter, whether that's AIM, MicroBiz, Rapid Gun Systems, Trident 1 or another POS that works with WooCommerce. Warlord and FFL Accelerator connect it to the site."),
-  faqMd("What is Gearfire's 2026 price?", "We do not republish Gearfire's fee card, because it is theirs and it changes. Compare their invoice to the published Coriolis ladder: Minute Man $169, Militia $269, Gun Runner $369, Warlord $469, FFL Accelerator $569. Setup $500 or $2,500."),
+  faqMd("How does Coriolis pricing compare with Gearfire?", "Put your current Gearfire monthly statement next to our flat plans: Minute Man at $169, Militia at $269, Gun Runner at $369, Warlord at $469, and FFL Accelerator at $569, plus $500 or $2,500 one-time setup with no annual contract."),
   faqMd("Is Coriolis another closed FFL network?", "No. It is open WooCommerce on your domain, and if you cancel, the site goes with you."),
   faqMd("Is Coriolis affiliated with Gearfire or RetailBI?", "No. Marks belong to their owners, and we do not sell Gearfire's sales data."),
-  faqMd("Do you run my 4473?", "No. The 4473 sentence is in the section above, and this is not legal advice."),
+  faqMd("Do you run my 4473?", "No. Coriolis builds and supports your WooCommerce website, while your 4473s, NICS checks, and bound book stay in your counter POS or dedicated ATF record software."),
   faqMd("What about AmmoReady?", "The same owned WooCommerce model. See [how Coriolis compares with AmmoReady](/ammoready-alternative)."),
 ];
 
@@ -102,15 +102,15 @@ export const FAQ_WOO_SELL_GUNS: FaqItem[] = [
   faqMd("Do guns sold online have to ship to an FFL?", "When an unlicensed buyer orders from out of state, the gun ships to a licensed dealer in the buyer's home state, who handles the transfer. Your checkout should only offer FFL shipping for firearms. This is not legal advice."),
   faqMd("What plugin adds an FFL dealer selector to WooCommerce?", "FFL Checkout from FFL Cockpit, Automatic FFL, and FFL Bridge all add a dealer search to checkout, and Coriolis includes FFL Checkout on Militia and above."),
   faqMd("Can WooCommerce block shipments to restricted states?", "Yes, with shipping rules and an FFL plugin that has state restriction settings. California, for example, requires ammunition bought online to go to a licensed ammunition vendor, and someone has to keep those rules current."),
-  faqMd("Does Coriolis handle background checks or the bound book?", "No. Coriolis builds and runs the WooCommerce store. The 4473, NICS, and the bound book stay with the systems licensed for them, as in the section above."),
+  faqMd("Does Coriolis handle background checks or the bound book?", "No. Coriolis builds, hosts, and supports your WooCommerce storefront, while 4473s, NICS checks, and bound books stay in the counter POS or ATF record software you already run."),
   faqMd("What happens if the cart has a gun and a range bag?", "The firearm should go through ship-to-FFL checkout, and the range bag should follow the normal shipping path, unless ammo or state rules apply to other items in the same cart. Test that split before you launch. The setup steps are in the [ship-to-FFL shipping guide](https://docs.coriolisagency.com/woocommerce/shipping-and-ship-to-ffl)."),
 ];
 
 export const FAQ_SHOPIFY: FaqItem[] = [
   faqMd("Does Coriolis build Shopify gun stores?", "No. Coriolis builds WooCommerce you own. FFL Cockpit and FFL Checkout are WooCommerce plugins."),
-  faqMd("Why WooCommerce instead of Shopify for an FFL?", "You leave with the site. Shopify hosts stores under its own Terms of Service, Acceptable Use Policy and payment rules, which we do not write and do not republish as a fee card. The published Coriolis offer is owned WooCommerce, FFL Cockpit, and the register you already run."),
+  faqMd("Why WooCommerce instead of Shopify for an FFL?", "On WooCommerce you own the storefront, run a firearms-approved merchant account, and connect FFL Cockpit and your counter POS without worrying about a platform policy change pulling your store offline."),
   faqMd("Can WooCommerce sell guns?", "Yes, when a licensed FFL owns the store and checkout is built for dealer transfer. Serialized firearms ship FFL-to-FFL. This is not legal advice."),
-  faqMd("Can you sell guns on Shopify?", "Shopify sets its own rules for what stores can list and how they get paid, and Shopify Payments eligibility lists \"firearms, holsters, ammunition, or weapons\" among prohibited products and services. Read Shopify's current pages for what you sell, and this is not legal advice."),
+  faqMd("Can you sell guns on Shopify?", "Shopify Payments bars firearms, holsters, ammunition, and weapons, and the Shop channel carries similar bans. Merchants who try to work around those limits with third-party gateways still operate under Shopify's Terms of Service, so check their current policy pages before building there."),
   faqMd("How do I move my gun store from Shopify to WooCommerce?", "Keep your domain, and we build the WooCommerce store on it while your Shopify store stays live. We bring over your export, redirect the pages that rank, test a mixed cart, and switch the domain over only when the new store is ready."),
   faqMd("What about BigCommerce?", "A BigCommerce migration follows the same steps. See the [BigCommerce alternative](/bigcommerce-alternative) for the checklist and what stays yours."),
 ];
@@ -121,7 +121,7 @@ export const FAQ_COREWARE: FaqItem[] = [
   faqMd("How does a Coreware migration work without my store going dark?", "Keep your domain, and we build the WooCommerce store on it while your current storefront stays live. We export what Coreware allows, redirect the pages that rank, test a mixed cart, and cut DNS only when the new store is ready."),
   faqMd("Can I keep my register and bound book if I move off Coreware?", "Yes, if they're systems you want to keep. Coriolis replaces the website and can connect a register that works with WooCommerce, while your 4473s and bound book stay with the systems licensed for them."),
   faqMd("What stays mine when I leave Coreware?", "Your domain stays in your name, and the WooCommerce store belongs to you. Your customers, orders and products come with you as far as your current export allows, and we'll tell you up front what can be exported."),
-  faqMd("How much does Coreware cost compared with Coriolis?", "We don't republish Coreware's fee card, because it's theirs and it changes. Put your current invoice next to our published plans on [FFL Ecommerce](/ecommerce), and we'll walk you through the comparison."),
+  faqMd("How much does Coreware cost compared with Coriolis?", "Pull your current Coreware monthly statement (including per-location fees and feed add-ons) and compare it to our flat plans ($169 to $569 a month, plus $500 or $2,500 setup) on [FFL Ecommerce](/ecommerce). We will walk through the side-by-side numbers with you on a quick call."),
   faqMd("Do I own the website?", "Yes. It's WooCommerce on your domain, and if you cancel, the site goes with you."),
   faqMd("Do you run my 4473?", "No. That work stays with the register and the systems licensed for it."),
 ];
@@ -199,7 +199,7 @@ export const FAQ_LEAVE_GEARFIRE: FaqItem[] = [
   faqMd("When should I tell Gearfire I'm leaving?", "Not until the new store is ready. We build it on your domain first, then you give notice."),
   faqMd("What happens to the pages that rank on Google now?", "You redirect each one to its new page, so the links Google already has still land somewhere. Google Search Console shows which product, category and info pages bring you traffic, and nobody can promise rankings after a move."),
   faqMd("Can I connect my register to the new site?", "Yes, if you want the floor and the site in sync. That's the Warlord plan at $469 a month or FFL Accelerator at $569."),
-  faqMd("How does the cost compare with Gearfire?", "Put your current Gearfire invoice next to our numbers: setup of $500 or $2,500, then $169 to $569 a month. We don't republish Gearfire's fee card, because it's theirs and it changes."),
+  faqMd("How does the cost compare with Gearfire?", "Line up your current Gearfire monthly statement against our published plans: $500 or $2,500 one-time setup and $169 to $569 a month flat, with no annual contract and full ownership of your WooCommerce site."),
 ];
 
 /** SEO-U5 PR B (Brandy FINAL, 10/21): /ai-studio. */
@@ -282,33 +282,33 @@ export const FAQ_PAYMENTS: FaqItem[] = [
 export const FAQ_RANGES: FaqItem[] = [
   {
     q: "Do you build websites for shooting ranges?",
-    a: "Yes. Coriolis builds and hosts WooCommerce websites for ranges, on your own domain, and you own the site.",
+    a: "Yes. Coriolis designs and hosts managed WordPress and WooCommerce sites for indoor and outdoor ranges, including retail counters and training facilities.",
   },
   {
     q: "Who owns my range website?",
-    a: "You do. We build the WooCommerce store on your own domain, and you own it. There\u2019s no annual contract, and if you walk, you take the website.",
+    a: "Your business owns the domain, content, and WordPress installation outright; if you ever move hosting, the finished site leaves with you.",
   },
 ];
 
 export const FAQ_GUNSMITHS: FaqItem[] = [
   {
     q: "Do you build websites for gunsmiths?",
-    a: "Yes. Coriolis builds and hosts WooCommerce websites for gunsmiths, on your own domain, and you own the site.",
+    a: "Yes. We build fast sites for custom gunsmiths and machine shops so local shooters can view services, submit inquiries, and order parts online.",
   },
   {
     q: "What does a gunsmith website cost?",
-    a: "Setup is Basic Setup ($500) or Retail Setup ($2,500), and monthly plans run from $169 to $569. There\u2019s no annual contract, and if you walk, you take the website.",
+    a: "One-time setup is $500 for Basic Setup or $2,500 for Retail Setup, followed by month-to-month managed plans from $169 to $569.",
   },
 ];
 
 export const FAQ_INSTRUCTORS: FaqItem[] = [
   {
     q: "Do you build websites for firearms and CCW instructors?",
-    a: "Yes. Coriolis builds and hosts WooCommerce websites for firearms instructors, on your own domain, and you own the site. You don\u2019t need an FFL.",
+    a: "Yes, and an FFL is not required. Training academies and independent CCW instructors can run a full Coriolis site for class pages and student sign-ups.",
   },
   {
     q: "What does an instructor website cost?",
-    a: "Setup is a one-time $500 (Basic Setup) or $2,500 (Retail Setup), and monthly plans run from $169 to $569. There\u2019s no annual contract.",
+    a: "Plans start at $169 a month after a one-time $500 Basic Setup or $2,500 Retail Setup, billed month to month with zero long-term lock-in.",
   },
 ];
 

@@ -36,18 +36,17 @@ const steps = ["Keep your domain. We stand up Woo on it before you give notice."
       >
         How to leave AmmoReady without going dark
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("You can leave AmmoReady without your store going dark if you do it in order: keep your domain, build the new store before you give notice, redirect the pages that already rank, then switch DNS. Your counter keeps selling while the new site is built, because the AmmoReady shop stays live until the new store is ready. Setup is $500 or $2,500, plans run $169 to $569 a month, and there's no annual contract. Coriolis was founded by the guy who ran AmmoReady for nine years.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Switching off AmmoReady does not require taking your store offline or losing the search rankings you worked to build. Keep your domain in your name, let Coriolis build and test your new WooCommerce store while AmmoReady stays live, map 301 redirects for every ranking URL, and flip DNS only when everything checks out. Paul Angell founded Coriolis after nine years running AmmoReady.com, so we know every piece of the export; setup is $500 or $2,500, monthly plans run $169 to $569, and there is no annual contract.")} />
       <p class="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("The side-by-side of what you own, how you grow, and what happens to your SEO is on [how Coriolis compares with AmmoReady](/ammoready-alternative).")} />
       <div class="mt-8">
         <CtaRow talk primary="ecommerce" showGsa={false} showContact />
       </div>
-      <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"What to finish before you give AmmoReady notice, including the domain and the pages that already rank"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Pre-launch checklist before you give AmmoReady notice"}</h2>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Find out who holds the domain, and if the registrar account is not in your name, fix that first, because everything else depends on it.")} />
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("List the pages that bring you traffic: the product, category, and info pages that already rank are the ones to redirect, and Google Search Console shows them.")} />
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Decide what you sell: your own stock, distributor catalogs, or both. Own stock is Minute Man, and distributor catalogs through FFL Cockpit start at Militia.")} />
@@ -61,18 +60,22 @@ const steps = ["Keep your domain. We stand up Woo on it before you give notice."
       <h2 class="text-xl font-semibold text-white">{"How to leave AmmoReady in five steps, onto a store you own"}</h2>
       <SwitchChecklist steps={steps} />
       <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("While we build, your counter, your transfers and your register carry on as usual, and you can keep taking orders on the AmmoReady shop until the day the domain points to the new store.")} />
-      <p class="mt-4 text-sm leading-relaxed text-zinc-400" set:html={md("Coriolis was founded by the person who ran AmmoReady for nine years.")} />
+      <p class="mt-4 text-sm leading-relaxed text-zinc-400" set:html={md("Because our team knows how AmmoReady stores are structured under the hood, we flag export limits and URL redirect quirks up front instead of on launch day.")} />
     </div>
   </section>
 
   <section class="py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-      <h2 class="text-xl font-semibold text-white">{"What the switch costs, and why we do not publish AmmoReady's prices"}</h2>
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Setup is $500 or $2,500, and plans run from Minute Man at $169 a month to FFL Accelerator at $569, with no annual contract. We do not publish AmmoReady's prices, so put your current invoice next to the [plan ladder](/ecommerce). What each setup and plan includes is on [the setup and monthly plan prices](/ffl-website-cost).")} />
+      <h2 class="text-xl font-semibold text-white">{"What it costs to switch from AmmoReady to Coriolis"}</h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("One-time setup is $500 (Basic Setup) or $2,500 (Retail Setup), and flat monthly plans run from Minute Man at $169 to FFL Accelerator at $569 with no annual contract. Pull your latest AmmoReady statement and compare the real monthly total against our [plan ladder](/ecommerce), or review every deliverable on [the setup and monthly plan prices](/ffl-website-cost).")} />
       <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("If you're still comparing, read [how Coriolis compares with AmmoReady](/ammoready-alternative), and if you're leaving Gearfire instead, that's [a different guide](/leave-gearfire).")} />
       <CtaRow primary="ecommerce" showGsa={false} showContact />
     </div>
   </section>
+
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
+  </div>
 
   <TeardownOffer variant="switcher" />
 
