@@ -64,17 +64,16 @@ const planTable = [["Plan","Per month","What it adds"],["Minute Man","$169","The
       >
         How much does an FFL website cost?
       </h1>
-      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("An FFL website at Coriolis is two numbers: a one-time setup of $500 or $2,500, then a [monthly plan from $169 to $569](/ecommerce). There's no annual contract, and if you leave, you take the website. Which plan you need comes down to three things: dropshipping, VIP support, and whether you want the register you already run connected to the site.")} />
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Coriolis pricing comes down to two numbers: a one-time setup of $500 or $2,500, followed by a [monthly plan from $169 to $569](/ecommerce). There is no annual contract, and if you ever leave, you take the entire WooCommerce website with you. Picking the right tier depends on whether you want distributor dropshipping, faster support response, or a live sync with the POS register already on your counter.")} />
       <div class="mt-8">
         <CtaRow talk primary="ecommerce" showGsa={false} showContact />
       </div>
-      <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
     </div>
   </section>
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"One-time setup, at $500 or $2,500, and what each setup includes"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"One-time setup: $500 Basic or $2,500 Retail"}</h2>
       <div class="mt-6 overflow-x-auto">
         <table class="w-full min-w-[36rem] text-left text-sm">
           <thead>
@@ -96,7 +95,7 @@ const planTable = [["Plan","Per month","What it adds"],["Minute Man","$169","The
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"Monthly plans from $169 to $569, and what each step up adds"}</h2>
+      <h2 class="text-xl font-semibold text-white">{"Monthly plans: $169 to $569 with no annual contract"}</h2>
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Each plan includes everything in the one before it, and there's no annual contract.")} />
       <div class="mt-6 overflow-x-auto">
         <table class="w-full min-w-[36rem] text-left text-sm">
@@ -119,23 +118,26 @@ const planTable = [["Plan","Per month","What it adds"],["Minute Man","$169","The
 
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">{"What is not in the plan price, including cards, the register, and support on Minute Man"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Card processing sits outside the plan price; see [payment processing for FFLs](/ffl-payment-processing). We install the payment gateway at setup, or you bring your own, and the merchant account is yours, and so are its fees.")} />
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Your POS subscription is also outside the plan, and Warlord and FFL Accelerator connect the register you already run, while the register stays with your POS company.")} />
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Support on Minute Man is on demand at $125 per incident, and Militia and up include email support.")} />
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Coriolis does not run 4473, NICS, or the bound book, and those stay with the tools you use today.")} />
+      <h2 class="text-xl font-semibold text-white">{"What sits outside the monthly plan price"}</h2>
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Card processing is billed directly by your merchant provider; see [payment processing for FFLs](/ffl-payment-processing) for how we wire GOAT Payments, Payroc, or your own approved gateway at setup. Your merchant account stays in your store's legal name, and you pay its processing rates directly.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Your POS subscription also stays with your current vendor. Warlord ($469/mo) and FFL Accelerator ($569/mo) connect the register already on your counter to WooCommerce without forcing you to replace hardware or retrain your staff.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Support on Minute Man ($169/mo) is billed on demand at $125 per incident, while Militia ($269/mo) and above include ongoing email support. Coriolis does not run your 4473, NICS checks, or bound book; those stay inside the tools your shop already uses.")} />
     </div>
   </section>
 
   <section class="py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 space-y-6">
-      <h2 class="text-xl font-semibold text-white">{"Comparing these numbers against another platform, without republishing someone else's fee card"}</h2>
-      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("We publish our numbers, and we do not republish other platforms' fee cards, because they are theirs and they change. Put your current invoice next to the ladder above, and if you're leaving a template platform, the switch guides are [how to leave AmmoReady](/leave-ammoready) and [how to leave Gearfire](/leave-gearfire).")} />
+      <h2 class="text-xl font-semibold text-white">{"How to compare Coriolis pricing against your current vendor invoice"}</h2>
+      <p class="max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Pull last month's statement from your current platform and add up the base fee, hosting add-ons, distributor feed charges, and any per-order transaction fees. Put that real monthly total next to our flat ladder above, and check whether your current contract lets you take the site with you if you cancel. If you are ready to move off a rented template, read [how to leave AmmoReady](/leave-ammoready) or [how to leave Gearfire](/leave-gearfire).")} />
       <CtaRow primary="ecommerce" showGsa={false} showContact />
     </div>
   </section>
 
-  <FaqBlock items={FAQ_COST} heading={"The questions dealers ask about what an FFL website costs, and what the price does not cover"} />
+  <div class="mx-auto w-full max-w-7xl px-4 sm:px-6">
+    <EcommerceCluster dropshipLabel="listing distributor catalogs on a store you own" />
+  </div>
 
-  <TalkSection heading={"Tell us about the website you want and we'll make it happen."} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} />
+  <FaqBlock items={FAQ_COST} heading={"Common questions about FFL website pricing"} />
+
+  <TalkSection heading={"Want an exact quote for your gun store website?"} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} />
 </BaseLayout>

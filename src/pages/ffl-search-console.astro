@@ -6,6 +6,7 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqBlock from "../components/FaqBlock.astro";
+import TeardownOffer from "../components/TeardownOffer.astro";
 import { btnPlan, linkClass } from "../lib/links";
 import { withBase } from "../lib/base";
 import { FAQ_FFL_SEARCH_CONSOLE } from "../lib/faq";
@@ -34,7 +35,7 @@ const [signup, open] = ("[Create your free dealer account](https://www.gunsearch
       >
         FFL Search Console: see how Google finds your gun store
       </h1>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300" set:html={md("FFL Search Console is in your [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=ffl-search-console&utm_content=consumer-search) (GSE) dealer dashboard. It works with Google Search Console, it's read-only, and it's free with any GSE dealer account, with no Pro required. Google Search Console shows how people find you on Google. FFL Search Console adds what shoppers searched for on your store and a short list of what to fix this week.")} />
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-zinc-300" set:html={md("FFL Search Console lives inside your free [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=ffl-search-console&utm_content=consumer-search) (GSE) dealer dashboard, with no paid Pro plan required. It connects read-only to Google Search Console so you can see which Google searches bring buyers to your gun shop, what shoppers typed into your own site search, and a short weekly list of issues worth fixing.")} />
     </div>
   </section>
 
@@ -60,7 +61,9 @@ const [signup, open] = ("[Create your free dealer account](https://www.gunsearch
 
   <FaqBlock items={FAQ_FFL_SEARCH_CONSOLE} heading={"Questions we get"} />
 
-  <section class="pb-12">
+  <TeardownOffer band />
+
+  <section class="py-12">
     <div class="mx-auto max-w-3xl px-4 sm:px-6">
       <p class="text-xs leading-relaxed text-zinc-500">
         {"Not affiliated with Google. Google Search Console is a trademark of Google LLC."}
