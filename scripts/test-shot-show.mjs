@@ -111,7 +111,7 @@ assert.match(html, /Warlord \(\$469\/mo\)/, "built Warlord price");
 assert.match(html, /Free Retail Setup \(\$2,500\)/, "built Retail Setup tier");
 assert.match(html, /FFL Accelerator \(\$569\/mo\)/, "built Accelerator price");
 assert.match(html, /Jan 1 to 31, 2027 · Cancel any time\./, "built promo window and cancel line");
-assert.match(html, /<h1[^>]*>You run the store\. We'll handle the website\.<\/h1>/, "You run the store. We'll handle the website. is the page H1");
+assert.match(html, /<h1[^>]*>Ecommerce for FFLs<\/h1>/, "Ecommerce for FFLs is the page H1");
 assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
 assert.doesNotMatch(builtBanner, /<h1[ >]/, "pre-show banner does not use an H1");
 const visibleCopy = html
@@ -130,10 +130,10 @@ for (const [label, text] of [
 assert.doesNotMatch(html, /Managed Ecommerce as a Service/, "redundant body sub-header is gone");
 assert.match(html, /Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific\./, "built appointment line");
 assert.match(html, /Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations\./, "built FFL X intro");
-assert.match(html, /Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run\./, "built POS sync note");
+assert.doesNotMatch(html, /Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run\./, "removed POS sync note stays off the built page");
 assert.match(html, /Free POS Integration<span[^>]*> \(Warlord\+\)<\/span>: managed by Coriolis at no added cost/, "built POS promo bullet");
 const body = html.slice(html.indexOf("shot-show-page"));
-assert.ok(body.indexOf("You run the store. We'll handle the website.") < body.indexOf("Trusted By Industry Partners"), "partners follow the page H1");
+assert.ok(body.indexOf("Ecommerce for FFLs") < body.indexOf("Trusted By Industry Partners"), "partners follow the page H1");
 assert.ok(body.indexOf("Trusted By Industry Partners") < body.indexOf('id="shot-show-contact-heading"'), "partners sit with FFL X before the contact form in DOM order");
 assert.ok(body.indexOf('id="shot-show-contact-heading"') < body.indexOf("SHOT Show Promo"), "promo follows the two-column block");
 assert.match(
@@ -141,7 +141,7 @@ assert.match(
   /If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation\./,
   "built cancellation terms",
 );
-assert.match(html, /free POS integration managed by Coriolis at no added cost/, "built POS definition");
+assert.doesNotMatch(html, /shot-show-pos-note/, "removed POS sync note class stays off the built page");
 assert.match(html, /form[^>]*data-lf-form/, "built shared lead form");
 assert.match(html, /data-lf-action="\/api\/lead"|action="\/api\/lead"/, "form posts to /api/lead");
 assert.match(html, /shot-show-2027/, "built lead tag shot-show-2027");
