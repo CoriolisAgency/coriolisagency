@@ -18,8 +18,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-// CA-TOPBAR-FFL-FILTERS: the sitewide promo bar carries the one allowed /ffl-filters link (and the word "free"); scripts/test-ca-topbar.mjs guards its exact text and link.
-const stripPromoBar = (s) => s.replace(/<aside[^>]*data-promo-bar[\s\S]*?<\/aside>/, "<!--ca-promo-bar-ffl-filters-->");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
@@ -426,7 +424,7 @@ if (fs.existsSync(dist)) {
     const pageBody = assertHeaderNav(html, "ffl-filters/index.html");
     const canonicalRe = /<link\b[^>]*\brel="canonical"[^>]*\bhref="https:\/\/www\.coriolisagency\.com\/ffl-filters\/?"[^>]*>|<link\b[^>]*\bhref="https:\/\/www\.coriolisagency\.com\/ffl-filters\/?"[^>]*\brel="canonical"[^>]*>/;
     assert.match(pageBody, canonicalRe, "ffl-filters/index.html missing canonical");
-    assert.doesNotMatch(stripPromoBar(pageBody).replace(canonicalRe, ""), /href="(https:\/\/www\.coriolisagency\.com)?\/ffl-filters\/?"/, "ffl-filters/index.html non-header link to /ffl-filters");
+    assert.doesNotMatch(pageBody.replace(canonicalRe, ""), /href="(https:\/\/www\.coriolisagency\.com)?\/ffl-filters\/?"/, "ffl-filters/index.html non-header link to /ffl-filters");
   }
   // CA-PARTNERS-FFLF-FFLFW (Paul 2026-11-16 8:54 PM ET): allow exactly one
   // homepage partner-bar FFL Filters logo link, duplicated on the seamless
@@ -471,7 +469,7 @@ if (fs.existsSync(dist)) {
     if (!String(f).endsWith(".html") || path.normalize(String(f)) === path.join("ffl-filters", "index.html")) continue;
     const other = fs.readFileSync(path.join(dist, String(f)), "utf8");
     if (!isRedirectStub(other)) {
-      let body = stripPromoBar(allowFffPopupCta(allowHomepagePartnerBarFflFiltersLink(assertHeaderNav(other, f), f), f));
+      let body = allowFffPopupCta(allowHomepagePartnerBarFflFiltersLink(assertHeaderNav(other, f), f), f);
       const rel = path.normalize(String(f));
       if (rel === path.join("stack", "index.html") || rel === path.join("about", "index.html")) {
         body = body.replace(/<a\b[^>]*href="\/ffl-filters\/?"[^>]*>[\s\S]*?<\/a>/g, "<!--ca-wave-a-ffl-filters-->");
