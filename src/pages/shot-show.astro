@@ -10,7 +10,6 @@ import { CANON_PATHS } from "../lib/site";
 import { withBase } from "../lib/base";
 import {
   GOOGLE_REVIEW_RATING,
-  GOOGLE_REVIEWS_HREF,
   TRUSTINDEX_REVIEWS_HREF,
 } from "../lib/google-reviews";
 import {
@@ -67,6 +66,7 @@ const partners = [
   { name: "UNUM", src: "partners/unum.png", width: 97, height: 96, tall: true },
   { name: "FastBound", src: "partners/fastbound.svg", width: 169, height: 40 },
   { name: "FFL Cockpit", src: "partners/ffl-cockpit.svg", width: 130, height: 40 },
+  { name: "AmmoSeek", src: "brand/shot-show/ammoseek-knockout.png", width: 364, height: 138 },
 ] as const;
 
 const promoFeatures = [
@@ -212,12 +212,6 @@ const promoFeatures = [
           />
         </a>
       </div>
-      <p class="shot-show-trust__google-link">
-        <a href={GOOGLE_REVIEWS_HREF} target="_blank" rel="noopener noreferrer">
-          5.0 out of 5 stars on Google
-        </a>
-      </p>
-
       <header class="shot-show-brand">
         <div class="shot-show-brand__row">
           <img
@@ -265,11 +259,11 @@ const promoFeatures = [
       <section class="shot-show-promo" aria-labelledby="shot-show-promo-heading">
         <h2 id="shot-show-promo-heading">SHOT Show Promo</h2>
         <p class="shot-show-promo__tier">
-          <strong>Free Basic Setup ($500)</strong> with a 12-month subscription to
+          <strong>Free Basic Setup ($500)</strong> with a 12-month subscription to{" "}
           <strong>Gun Runner ($369/mo)</strong> or <strong>Warlord ($469/mo)</strong>
         </p>
         <p class="shot-show-promo__tier">
-          <strong>Free Retail Setup ($2,500)</strong> with a 12-month subscription to
+          <strong>Free Retail Setup ($2,500)</strong> with a 12-month subscription to{" "}
           <strong>FFL Accelerator ($569/mo)</strong>
         </p>
         <ul class="shot-show-promo__features">
@@ -296,7 +290,7 @@ const promoFeatures = [
               <li>
                 <img
                   src={withBase(partner.src)}
-                  alt={`${partner.name} logo`}
+                  alt={partner.name === "AmmoSeek" ? "AmmoSeek" : `${partner.name} logo`}
                   width={partner.width}
                   height={partner.height}
                   class={partner.tall ? "is-tall" : undefined}
@@ -551,12 +545,6 @@ const promoFeatures = [
     height: 1.7rem;
   }
 
-  .shot-show-trust__google-link {
-    margin: 0.4rem 0 0;
-    color: #a9b6c9;
-    font-size: 0.78rem;
-  }
-
   .shot-show-brand {
     margin-top: 1.6rem;
     text-align: center;
@@ -630,10 +618,18 @@ const promoFeatures = [
     list-style: none;
   }
 
+  .shot-show-lockups li {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
   .shot-show-lockups img {
     display: block;
-    width: 100%;
-    height: auto;
+    width: auto;
+    max-width: 100%;
+    height: clamp(2.4rem, 3.6vw, 3.25rem);
     object-fit: contain;
   }
 
@@ -786,7 +782,7 @@ const promoFeatures = [
 
   @media (min-width: 960px) {
     .shot-show-core {
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
       align-items: start;
     }
   }

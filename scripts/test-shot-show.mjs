@@ -22,6 +22,8 @@ const chrome = read("src/components/SiteChrome.astro");
 assert.match(src, /path="\/shot-show"/, "page path is /shot-show");
 assert.doesNotMatch(src, /noindex/, "source does not set noindex");
 assert.match(src, /shotshow-logo-main-white-1\.png/, "source uses the white-on-navy SHOT Show logo");
+assert.match(src, /ammoseek-knockout\.png/, "source uses the staged AmmoSeek knockout");
+assert.doesNotMatch(read("src/components/PartnerLogos.astro"), /ammoseek-knockout/, "homepage PartnerLogos stays unchanged");
 assert.doesNotMatch(src, /shot-show-2027-official-exhibitor\.png/, "source does not use the exhibitor sticker logo");
 assert.match(src, /data-shot-show-banner/, "source has the auto-hiding top plate");
 const bannerChunk = src.slice(src.indexOf("data-shot-show-banner"), src.indexOf("shot-show-page"));
@@ -84,6 +86,17 @@ assert.match(html, /ffl-accelerator-lockup-dark\.png/, "built Accelerator lockup
 assert.match(html, /ffl-point-of-sale-lockup-dark\.png/, "built Point of Sale lockup");
 assert.match(html, /ffl-firewall-lockup-dark\.png/, "built Firewall lockup");
 assert.match(html, /ffl-messenger-lockup-dark\.png/, "built Messenger lockup");
+assert.match(html, /ammoseek-knockout\.png/, "built AmmoSeek partner logo");
+assert.match(html, /alt="AmmoSeek"/, "AmmoSeek alt text");
+for (const partner of ["Orchid", "AIM", "MicroBiz", "OtterText", "UNUM", "FastBound", "FFL Cockpit", "AmmoSeek"]) {
+  assert.match(src, new RegExp(`name: "${partner}"`), `source lists partner ${partner}`);
+}
+assert.doesNotMatch(html, /toGun Runner/, "promo tier keeps a space before Gun Runner");
+assert.doesNotMatch(html, /toFFL Accelerator/, "promo tier keeps a space before FFL Accelerator");
+assert.match(html, /subscription to(?:\s|<!-- -->)*\s*<strong[^>]*>Gun Runner \(\$369\/mo\)/, "built Basic tier reads to Gun Runner");
+assert.match(html, /subscription to(?:\s|<!-- -->)*\s*<strong[^>]*>FFL Accelerator \(\$569\/mo\)/, "built Retail tier reads to FFL Accelerator");
+assert.doesNotMatch(html, /5\.0 out of 5 stars on Google/, "duplicate Google rating line is gone");
+assert.doesNotMatch(src, /shot-show-trust__google-link/, "source drops the duplicate Google rating line");
 assert.match(html, /Free Basic Setup \(\$500\)/, "built Basic Setup tier");
 assert.match(html, /Gun Runner \(\$369\/mo\)/, "built Gun Runner price");
 assert.match(html, /Warlord \(\$469\/mo\)/, "built Warlord price");
