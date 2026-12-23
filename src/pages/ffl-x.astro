@@ -1,7 +1,7 @@
 ---
 /**
  * Evergreen /ffl-x explainer. Indexable. Video embed is driven by
- * FFL_X_VIDEO_ID at build time; unset or invalid IDs show the coming-soon card.
+ * FFL_X_VIDEO_ID at build time; unset or invalid IDs show the overview card.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { withBase } from "../lib/base";
@@ -13,53 +13,53 @@ const ecommerce = withBase("ecommerce");
 const firewall = withBase("ffl-firewall");
 const contact = withBase("contact");
 
-const title = "FFL X: Four essential jobs. One platform. | Coriolis";
+const title = "FFL X: Managed Ecommerce as a Service for Gun Stores | Coriolis";
 const description =
-  "Every licensed FFL juggles the same jobs, from the website and the email list to the counter up front and the crew behind it. Coriolis built FFL X to pull those four together.";
+  "FFL X is Managed Ecommerce as a Service from Coriolis, with experienced people running a stack built around your store: ecommerce, your counter synced online, site security, and team operations.";
 
 const components = [
   {
-    name: "FFL Accelerator",
     src: "brand/ffl-x/ffl-accelerator-lockup-dark.png",
-    alt: "FFL Accelerator",
+    alt: "Ecommerce (FFL Accelerator)",
     width: 2496,
     height: 512,
-    copy: "Managed ecommerce and email marketing, so Coriolis runs the website and email campaigns for you.",
+    heading: "Ecommerce (FFL Accelerator)",
+    copy: "FFL Accelerator is managed ecommerce and email marketing for your online store. Coriolis builds, hosts, and runs your WooCommerce site, and handles the email campaigns that bring buyers back.",
     href: ecommerce,
-    label: "Learn about managed ecommerce →",
+    label: "Learn about managed ecommerce",
     external: false,
   },
   {
-    name: "FFL Firewall",
-    src: "brand/ffl-x/ffl-firewall-lockup-dark.png",
-    alt: "FFL Firewall",
-    width: 2008,
-    height: 512,
-    copy: "Ecommerce security, keeping watch over your storefront while buyers shop.",
-    href: firewall,
-    label: "Learn about FFL Firewall →",
-    external: false,
-  },
-  {
-    name: "FFL Point of Sale",
     src: "brand/ffl-x/ffl-point-of-sale-lockup-dark.png",
-    alt: "FFL Point of Sale",
+    alt: "Your store counter, synced online (FFL Point of Sale)",
     width: 2546,
     height: 512,
-    copy: "Free POS integration between WooCommerce and any supported POS system, managed by Coriolis at no added cost.",
+    heading: "Your store counter, synced online (FFL Point of Sale)",
+    copy: "FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system. You keep the register and counter hardware you already use, and your online inventory stays synced with the floor.",
     href: "",
     label: "",
     external: false,
   },
   {
-    name: "FFL Messenger",
+    src: "brand/ffl-x/ffl-firewall-lockup-dark.png",
+    alt: "Digital security (FFL Firewall)",
+    width: 2008,
+    height: 512,
+    heading: "Digital security (FFL Firewall)",
+    copy: "FFL Firewall protects your online store against hacking attempts, bots, and automated attacks. Coriolis hardens the site and keeps watch on it while your customers shop.",
+    href: firewall,
+    label: "Learn about FFL Firewall",
+    external: false,
+  },
+  {
     src: "brand/ffl-x/ffl-messenger-lockup-dark.png",
-    alt: "FFL Messenger",
+    alt: "Overall operations (FFL Messenger)",
     width: 2402,
     height: 512,
-    copy: "Encrypted team communications and free FFL transfer coordination between dealers. Messages, documents, and tickets are end-to-end encrypted.",
+    heading: "Overall operations (FFL Messenger)",
+    copy: "FFL Messenger gives your staff encrypted team communications and handles free, organized FFL transfers with other dealers. Messages, documents, and tickets are end-to-end encrypted, and your transfer paperwork stays in order.",
     href: "https://www.fflmessenger.com",
-    label: "Visit FFL Messenger →",
+    label: "Visit FFL Messenger",
     external: true,
   },
 ] as const;
@@ -71,17 +71,20 @@ const components = [
       <div class="ffl-x__inner">
         <p class="ffl-x__eyebrow">CORIOLIS · FFL X</p>
         <h1>FFL X</h1>
-        <p class="ffl-x__subtitle">Four essential jobs. One platform.</p>
+        <p class="ffl-x__subtitle">Managed Ecommerce as a Service</p>
         <div class="ffl-x__rule" aria-hidden="true"></div>
         <p class="ffl-x__lede">
-          Every licensed FFL juggles the same jobs, from the website and the email list to the counter up front and the crew behind it. Coriolis built FFL X to pull those four together, and SHOT Show 2027 on January 19 is where you'll get your first look.
+          FFL X is how Coriolis delivers Managed Ecommerce as a Service to independent gun stores. Experienced people run a stack built around your store, with WooCommerce, the point of sale you already use, 21 distributor catalogs, and a dedicated team handling the daily work. Together they cover the four jobs you juggle as an owner: selling online, keeping your counter synced with the website, protecting the site, and running your team and transfers.
         </p>
       </div>
     </section>
 
     <section class="ffl-x__video" aria-labelledby="ffl-x-video-heading">
       <div class="ffl-x__inner">
-        <h2 id="ffl-x-video-heading">FFL X explainer</h2>
+        <h2 id="ffl-x-video-heading">Watch the FFL X overview</h2>
+        <p class="ffl-x__video-intro">
+          This short video walks through how Coriolis runs your online store and the three jobs connected to it.
+        </p>
         <div class="ffl-x__frame">
           {
             embedSrc ? (
@@ -93,7 +96,7 @@ const components = [
                 referrerpolicy="strict-origin-when-cross-origin"
               />
             ) : (
-              <div class="ffl-x__soon" role="img" aria-label="FFL X explainer video coming soon">
+              <div class="ffl-x__fallback" role="img" aria-label="FFL X overview video">
                 <svg
                   class="ffl-x__play"
                   viewBox="0 0 88 88"
@@ -113,9 +116,9 @@ const components = [
                   />
                   <polygon points="36,28 36,60 62,44" fill="#F2C14E" />
                 </svg>
-                <p class="ffl-x__soon-title">FFL X explainer video coming soon</p>
-                <p class="ffl-x__soon-sub">
-                  A full walkthrough of all four FFL X components is dropping ahead of SHOT Show 2027.
+                <p class="ffl-x__fallback-title">FFL X overview video</p>
+                <p class="ffl-x__fallback-sub">
+                  The four parts of FFL X are described below, and you can talk with our team about any of them.
                 </p>
               </div>
             )
@@ -126,7 +129,7 @@ const components = [
 
     <section class="ffl-x__jobs" aria-labelledby="ffl-x-jobs-heading">
       <div class="ffl-x__inner">
-        <h2 id="ffl-x-jobs-heading">The four FFL X jobs</h2>
+        <h2 id="ffl-x-jobs-heading">Four jobs, handled by experienced people</h2>
         <ul class="ffl-x__grid">
           {
             components.map((item) => (
@@ -137,7 +140,7 @@ const components = [
                   width={item.width}
                   height={item.height}
                 />
-                <h3>{item.name}</h3>
+                <h3>{item.heading}</h3>
                 <p>{item.copy}</p>
                 {item.href ? (
                   item.external ? (
@@ -155,15 +158,25 @@ const components = [
       </div>
     </section>
 
+    <section class="ffl-x__stack" aria-labelledby="ffl-x-stack-heading">
+      <div class="ffl-x__inner">
+        <h2 id="ffl-x-stack-heading">Experienced people running a stack built around your store</h2>
+        <p>
+          Your online store runs on WooCommerce under a domain you own, and it connects to the point of sale already on your counter. FFL Cockpit streams 21 distributor catalogs into the store, so you can sell distributor inventory alongside what sits on your shelves. A dedicated Coriolis team manages that stack day to day, keeps an eye on results and margins, and handles the technical work so you can spend your time with customers.
+        </p>
+      </div>
+    </section>
+
     <section class="ffl-x__close">
       <div class="ffl-x__inner">
         <p class="ffl-x__recap">
-          Ecommerce, security, the counter, and the team, all under one name: FFL X.
+          With FFL X, experienced people manage your online store and the counter, security, and operations work around it, so your ecommerce keeps running while you run the shop.
         </p>
         <div class="ffl-x__cta">
           <a href={ecommerce}>Explore managed ecommerce</a>
           <a href={contact}>Talk to Coriolis</a>
         </div>
+        {/* Meeting us at SHOT Show? Visit the booth page. Turns on after PR #345 merges to main. */}
       </div>
     </section>
   </div>
@@ -220,7 +233,7 @@ const components = [
   }
 
   .ffl-x__lede {
-    max-width: 42rem;
+    max-width: 46rem;
     margin: 1.15rem auto 0;
     color: #cbd5e1;
     font-size: 1.05rem;
@@ -229,6 +242,7 @@ const components = [
 
   .ffl-x__video,
   .ffl-x__jobs,
+  .ffl-x__stack,
   .ffl-x__close {
     padding: 0.5rem 0 2.5rem;
   }
@@ -238,6 +252,15 @@ const components = [
     color: #ffffff;
     font-size: 1.15rem;
     font-weight: 700;
+    text-align: center;
+  }
+
+  .ffl-x__video-intro {
+    max-width: 38rem;
+    margin: 0 auto 1.1rem;
+    color: #cbd5e1;
+    font-size: 1rem;
+    line-height: 1.6;
     text-align: center;
   }
 
@@ -261,7 +284,7 @@ const components = [
     border: 0;
   }
 
-  .ffl-x__soon {
+  .ffl-x__fallback {
     position: absolute;
     inset: 0;
     display: flex;
@@ -277,14 +300,14 @@ const components = [
     display: block;
   }
 
-  .ffl-x__soon-title {
+  .ffl-x__fallback-title {
     margin: 0;
     color: #ffffff;
     font-size: clamp(1.05rem, 2.4vw, 1.35rem);
     font-weight: 700;
   }
 
-  .ffl-x__soon-sub {
+  .ffl-x__fallback-sub {
     max-width: 32rem;
     margin: 0;
     color: #cbd5e1;
@@ -345,13 +368,29 @@ const components = [
     color: #ffffff;
   }
 
+  .ffl-x__stack {
+    padding-top: 0.75rem;
+  }
+
+  .ffl-x__stack p {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1.2rem 1.25rem 1.3rem;
+    border: 1px solid rgba(242, 193, 78, 0.28);
+    border-radius: 0.85rem;
+    background: #13264a;
+    color: #cbd5e1;
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
   .ffl-x__close {
     padding-bottom: 3.25rem;
     text-align: center;
   }
 
   .ffl-x__recap {
-    max-width: 38rem;
+    max-width: 40rem;
     margin: 0 auto;
     color: #ffffff;
     font-size: 1.15rem;
