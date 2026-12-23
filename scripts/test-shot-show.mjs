@@ -113,6 +113,20 @@ assert.match(html, /FFL Accelerator \(\$569\/mo\)/, "built Accelerator price");
 assert.match(html, /Jan 1 to 31, 2027 · Cancel any time\./, "built promo window and cancel line");
 assert.match(html, /<h1[^>]*>FFL X Platform<\/h1>/, "FFL X Platform is the page H1");
 assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
+assert.doesNotMatch(builtBanner, /<h1[ >]/, "pre-show banner does not use an H1");
+const visibleCopy = html
+  .replace(/<script[\s\S]*?<\/script>/gi, " ")
+  .replace(/<style[\s\S]*?<\/style>/gi, " ")
+  .replace(/<[^>]+>/g, " ");
+const altText = [...html.matchAll(/\salt="([^"]*)"/g)].map((m) => m[1]).join("\n");
+for (const [label, text] of [
+  ["visible copy", visibleCopy],
+  ["alt text", altText],
+]) {
+  assert.doesNotMatch(text, /—/, `${label} has no em dash`);
+  assert.doesNotMatch(text, /–/, `${label} has no en dash`);
+  assert.doesNotMatch(text, /--/, `${label} has no double hyphen`);
+}
 assert.doesNotMatch(html, /Managed Ecommerce as a Service/, "redundant body sub-header is gone");
 assert.match(html, /Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific\./, "built appointment line");
 assert.match(html, /Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations\./, "built FFL X intro");
