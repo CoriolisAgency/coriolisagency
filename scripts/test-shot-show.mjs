@@ -111,7 +111,7 @@ assert.match(html, /Warlord \(\$469\/mo\)/, "built Warlord price");
 assert.match(html, /Free Retail Setup \(\$2,500\)/, "built Retail Setup tier");
 assert.match(html, /FFL Accelerator \(\$569\/mo\)/, "built Accelerator price");
 assert.match(html, /Jan 1 to 31, 2027 · Cancel any time\./, "built promo window and cancel line");
-assert.match(html, /<h1[^>]*>FFL X Platform<\/h1>/, "FFL X Platform is the page H1");
+assert.match(html, /<h1[^>]*>You run the store\. We'll handle the website\.<\/h1>/, "You run the store. We'll handle the website. is the page H1");
 assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
 assert.doesNotMatch(builtBanner, /<h1[ >]/, "pre-show banner does not use an H1");
 const visibleCopy = html
@@ -133,7 +133,7 @@ assert.match(html, /Coriolis puts experienced people in charge of a stack built 
 assert.match(html, /Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run\./, "built POS sync note");
 assert.match(html, /Free POS Integration<span[^>]*> \(Warlord\+\)<\/span>: managed by Coriolis at no added cost/, "built POS promo bullet");
 const body = html.slice(html.indexOf("shot-show-page"));
-assert.ok(body.indexOf("FFL X Platform") < body.indexOf("Trusted By Industry Partners"), "partners follow FFL X Platform");
+assert.ok(body.indexOf("You run the store. We'll handle the website.") < body.indexOf("Trusted By Industry Partners"), "partners follow the page H1");
 assert.ok(body.indexOf("Trusted By Industry Partners") < body.indexOf('id="shot-show-contact-heading"'), "partners sit with FFL X before the contact form in DOM order");
 assert.ok(body.indexOf('id="shot-show-contact-heading"') < body.indexOf("SHOT Show Promo"), "promo follows the two-column block");
 assert.match(
