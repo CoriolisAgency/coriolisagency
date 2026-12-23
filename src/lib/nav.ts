@@ -15,21 +15,16 @@ export type NavItem = {
 
 export const MAIN_NAV: readonly NavItem[] = [
   // CA-FFL-SOVEREIGNTY (Paul 2026-11-16 8:30 PM ET via Chief): FFL Ecommerce is a
-  // dropdown. CA-NAV-FFLFW-LINKS (Paul 2026-12-04 5:20 AM ET via Chief): children
-  // are alphabetical. Existing pages keep their hrefs. Bot Defense, Fraud
-  // Detection, and State Compliance go to https://fflfirewall.com in a new tab.
+  // dropdown. Paul 2026-12-23 12:57 PM ET: children are Case Studies, Hosting
+  // Plans, and Managed Ecommerce, alphabetical. Managed Ecommerce keeps the
+  // /ecommerce href. The top-level label stays FFL Ecommerce.
   {
     href: "ecommerce",
     label: "FFL Ecommerce",
     children: [
-      { href: "https://fflfirewall.com", label: "Bot Defense", external: true },
       { href: "case-studies", label: "Case Studies" },
-      { href: "https://fflaccelerator.com", label: "FFL Accelerator", external: true },
-      { href: "ecommerce", label: "FFL Ecommerce" },
-      { href: "ffl-sovereignty", label: "FFL Sovereignty" },
-      { href: "https://fflfirewall.com", label: "Fraud Detection", external: true },
       { href: "ecommerce#plans", label: "Hosting Plans" },
-      { href: "https://fflfirewall.com", label: "State Compliance", external: true },
+      { href: "ecommerce", label: "Managed Ecommerce" },
     ],
   },
   // CA-NAV-DROPSHIP-DROPDOWN (Paul 2026-11-17 12:52 PM ET via Chief): FFL

@@ -12,14 +12,9 @@ const hrefs = [...navSrc.matchAll(/href:\s*"([^"]+)"/g)].map((m) => m[1]);
 
 assert.deepEqual(labels, [
   "FFL Ecommerce",
-  "Bot Defense",
   "Case Studies",
-  "FFL Accelerator",
-  "FFL Ecommerce",
-  "FFL Sovereignty",
-  "Fraud Detection",
   "Hosting Plans",
-  "State Compliance",
+  "Managed Ecommerce",
   "FFL Dropshipping",
   "FFL Dropshipping",
   "FFL Cockpit",
@@ -32,14 +27,9 @@ assert.deepEqual(labels, [
 ]);
 assert.deepEqual(hrefs, [
   "ecommerce",
-  "https://fflfirewall.com",
   "case-studies",
-  "https://fflaccelerator.com",
-  "ecommerce",
-  "ffl-sovereignty",
-  "https://fflfirewall.com",
   "ecommerce#plans",
-  "https://fflfirewall.com",
+  "ecommerce",
   "firearms-dropshipping",
   "firearms-dropshipping",
   "ffl-cockpit",
@@ -50,6 +40,17 @@ assert.deepEqual(hrefs, [
   "trident-1-pos",
   "website-plans",
 ]);
+// Paul 2026-12-23 12:57 PM ET: FFL Ecommerce dropdown keeps three alphabetical children.
+assert.match(
+  navSrc,
+  /label:\s*"FFL Ecommerce",\s*children:\s*\[[\s\S]*?href:\s*"case-studies",\s*label:\s*"Case Studies"[\s\S]*?href:\s*"ecommerce#plans",\s*label:\s*"Hosting Plans"[\s\S]*?href:\s*"ecommerce",\s*label:\s*"Managed Ecommerce"/,
+  "FFL Ecommerce dropdown is Case Studies, Hosting Plans, Managed Ecommerce",
+);
+assert.doesNotMatch(
+  navSrc,
+  /Bot Defense|FFL Sovereignty|Fraud Detection|State Compliance/,
+  "removed FFL Ecommerce dropdown labels stay out of MAIN_NAV",
+);
 // CA-HEADER-NAV-CTA (Paul 5:50 PM ET): FFL Plugins (the top-level dropdown and the FFL Ecommerce child) and News left the header.
 assert.doesNotMatch(navSrc, /FFL Plugins|FFL Filters|ffl-filters/, "no FFL Plugins or FFL Filters item in the header nav");
 assert.doesNotMatch(navSrc, /label:\s*"News"|href:\s*"press"/, "no News item in the header nav");
