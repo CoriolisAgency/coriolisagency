@@ -1,0 +1,756 @@
+---
+/**
+ * Evergreen /shot-show landing. Pre-show plate auto-hides at 12:00 AM PT on
+ * Jan 19, 2027 unless ?shot_banner=show|hide or SHOT_SHOW_BANNER_OVERRIDE
+ * says otherwise. SHOT Show logo stays inside the auto-hiding plate only.
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LeadForm from "@coriolis/lead-form/LeadForm.astro";
+import { withBase } from "../lib/base";
+import {
+  GOOGLE_REVIEW_RATING,
+  TRUSTINDEX_REVIEWS_HREF,
+} from "../lib/google-reviews";
+import {
+  calendlyShotUrl,
+  shotShowBannerHidden,
+  shotShowCountdownParts,
+  SHOT_SHOW_LEAD_TAG,
+} from "../lib/shot-show.mjs";
+
+const calendlyUrl = calendlyShotUrl(
+  import.meta.env.CALENDLY_SHOT_URL || process.env.CALENDLY_SHOT_URL,
+);
+const bannerOverride = String(
+  import.meta.env.SHOT_SHOW_BANNER_OVERRIDE || process.env.SHOT_SHOW_BANNER_OVERRIDE || "",
+)
+  .trim()
+  .toLowerCase();
+const bannerHidden = shotShowBannerHidden(bannerOverride);
+const countdown = shotShowCountdownParts();
+const starIndexes = [0, 1, 2, 3, 4] as const;
+
+const lockups = [
+  {
+    src: "brand/shot-show/ffl-accelerator-lockup-dark.png",
+    alt: "FFL Accelerator, Ecommerce as a Service",
+    width: 2496,
+    height: 512,
+  },
+  {
+    src: "brand/shot-show/ffl-point-of-sale-lockup-dark.png",
+    alt: "FFL Point of Sale, Gun Store POS",
+    width: 2546,
+    height: 512,
+  },
+  {
+    src: "brand/shot-show/ffl-firewall-lockup-dark.png",
+    alt: "FFL Firewall, Ecommerce Security",
+    width: 2008,
+    height: 512,
+  },
+  {
+    src: "brand/shot-show/ffl-messenger-lockup-dark.png",
+    alt: "FFL Messenger, Encrypted Operations",
+    width: 2402,
+    height: 512,
+  },
+] as const;
+
+const partners = [
+  { name: "Orchid", src: "partners/orchid-advisors-logo-color.png", width: 171, height: 38 },
+  { name: "AIM", src: "partners/aim-pos.svg", width: 99, height: 40 },
+  { name: "MicroBiz", src: "partners/microbiz-pos.png", width: 142, height: 40 },
+  { name: "OtterText", src: "partners/ottertext.svg", width: 210, height: 40 },
+  { name: "UNUM", src: "partners/unum.png", width: 97, height: 96, tall: true },
+  { name: "FastBound", src: "partners/fastbound.svg", width: 169, height: 40 },
+  { name: "FFL Cockpit", src: "partners/ffl-cockpit.svg", width: 130, height: 40 },
+  { name: "AmmoSeek", src: "brand/shot-show/ammoseek-knockout.png", width: 364, height: 138 },
+] as const;
+
+const promoFeatures = [
+  { text: "Custom WooCommerce Website" },
+  { text: "Free POS Integration", note: "Warlord+" },
+  { text: "21 Wholesale Catalogs" },
+  { text: "Automated Dropshipping" },
+  { text: "12+ Marketplace Integrations" },
+  { text: "Email Marketing Automation", note: "Retail Setup" },
+] as const;
+---
+
+<BaseLayout
+  title="SHOT Show® 2027 · Booth 75223 | Coriolis"
+  description="Meet Coriolis at SHOT Show® 2027, Booth 75223, January 19 to 22 in Las Vegas. Managed FFL ecommerce, the SHOT Show Promo, and a booth contact form."
+  path="/shot-show"
+  emailCapture={false}
+>
+  <script is:inline define:vars={{ bannerOverride }}>
+    (function () {
+      var hideAt = Date.parse("2027-01-19T00:00:00-08:00");
+      var query = "";
+      try {
+        query = new URLSearchParams(location.search).get("shot_banner") || "";
+      } catch (err) {}
+      var hide;
+      if (query === "show") hide = false;
+      else if (query === "hide") hide = true;
+      else if (bannerOverride === "show") hide = false;
+      else if (bannerOverride === "hide") hide = true;
+      else hide = Date.now() >= hideAt;
+      document.documentElement.setAttribute("data-shot-banner", hide ? "hide" : "show");
+    })();
+  </script>
+
+  <section
+    class="shot-show-banner"
+    data-shot-show-banner
+    data-banner-override={bannerOverride || undefined}
+    hidden={bannerHidden}
+    aria-label="SHOT Show 2027 booth information"
+  >
+    <div class="shot-show-banner__inner">
+      <img
+        src={withBase("brand/shot-show/shotshow-logo-main-white-1.png")}
+        alt="SHOT Show® 2027"
+        width="400"
+        height="319"
+        class="shot-show-banner__logo"
+      />
+      <div class="shot-show-banner__copy">
+        <p class="shot-show-banner__kicker">SHOT Show® 2027</p>
+        <p class="shot-show-banner__meta">
+          Tuesday through Friday, January 19 to 22, 2027 · Las Vegas (Venetian Expo + Caesars Forum)
+        </p>
+        <p class="shot-show-banner__booth">Booth 75223</p>
+        <div
+          class="shot-show-countdown"
+          data-shot-show-countdown
+          data-countdown-target="2027-01-19T10:00:00-08:00"
+        >
+          <div class="shot-show-countdown__unit">
+            <span class="shot-show-countdown__value tabular-nums" data-countdown-days>{countdown.days}</span>
+            <span class="shot-show-countdown__label">Days</span>
+          </div>
+          <div class="shot-show-countdown__unit">
+            <span class="shot-show-countdown__value tabular-nums" data-countdown-hours>{countdown.hours}</span>
+            <span class="shot-show-countdown__label">Hours</span>
+          </div>
+          <div class="shot-show-countdown__unit">
+            <span class="shot-show-countdown__value tabular-nums" data-countdown-minutes>{countdown.minutes}</span>
+            <span class="shot-show-countdown__label">Minutes</span>
+          </div>
+          <div class="shot-show-countdown__unit">
+            <span class="shot-show-countdown__value tabular-nums" data-countdown-seconds>{countdown.seconds}</span>
+            <span class="shot-show-countdown__label">Seconds</span>
+          </div>
+          <p class="shot-show-countdown__open" data-countdown-open hidden={!countdown.open}>Show Floor Open</p>
+        </div>
+        {
+          calendlyUrl ? (
+            <p class="shot-show-banner__cta-wrap">
+              <a
+                class="shot-show-banner__cta"
+                href={calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-shot-show-calendly
+              >
+                Book a 15-Minute Booth Appointment
+              </a>
+            </p>
+          ) : null
+        }
+        <p class="shot-show-banner__appt">
+          Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="shot-show-page">
+    <div class="shot-show-page__inner">
+      <div class="shot-show-trust">
+        <a
+          class="shot-show-trust__google"
+          href={TRUSTINDEX_REVIEWS_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="shot-show-trust__g" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="shot-show-trust__g-icon">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"></path>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"></path>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"></path>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"></path>
+            </svg>
+          </span>
+          <span class="shot-show-trust__stars" aria-hidden="true">
+            {
+              starIndexes.map(() => (
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+              ))
+            }
+          </span>
+          <span>
+            {GOOGLE_REVIEW_RATING.toFixed(1)} · 5-star Google rating
+          </span>
+        </a>
+        <a
+          class="shot-show-trust__law"
+          href="https://ffllaw.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src={withBase("partners/ffl-law.png")}
+            alt="FFL Law"
+            width="168"
+            height="34"
+          />
+        </a>
+      </div>
+      <div class="shot-show-core">
+        <div class="shot-show-left">
+          <section class="shot-show-platform" aria-labelledby="ffl-x-platform-heading">
+            <h1 id="ffl-x-platform-heading">FFL X Platform</h1>
+            <p class="shot-show-platform__intro">
+              Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations.
+            </p>
+            <ul class="shot-show-lockups">
+              {
+                lockups.map((logo) => (
+                  <li>
+                    <img
+                      src={withBase(logo.src)}
+                      alt={logo.alt}
+                      width={logo.width}
+                      height={logo.height}
+                    />
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="shot-show-pos-note">
+              Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run.
+            </p>
+          </section>
+
+          <section class="shot-show-partners" aria-labelledby="shot-show-partners-heading">
+            <h2 id="shot-show-partners-heading">Trusted By Industry Partners</h2>
+            <ul class="shot-show-partners__grid">
+              {
+                partners.map((partner) => (
+                  <li>
+                    <img
+                      src={withBase(partner.src)}
+                      alt={partner.name === "AmmoSeek" ? "AmmoSeek" : `${partner.name} logo`}
+                      width={partner.width}
+                      height={partner.height}
+                      class={partner.tall ? "is-tall" : undefined}
+                    />
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
+
+        <section class="shot-show-form" aria-labelledby="shot-show-contact-heading" data-shot-show-lead>
+          <h2 id="shot-show-contact-heading">Talk to Coriolis</h2>
+          <LeadForm site="coriolisagency" defaultPillar="Ecommerce" pillars={["Ecommerce"]} />
+        </section>
+      </div>
+
+      <section class="shot-show-promo" aria-labelledby="shot-show-promo-heading">
+        <h2 id="shot-show-promo-heading">SHOT Show Promo</h2>
+        <p class="shot-show-promo__tier">
+          <strong>Free Basic Setup ($500)</strong> with a 12-month subscription to{" "}
+          <strong>Gun Runner ($369/mo)</strong> or <strong>Warlord ($469/mo)</strong>
+        </p>
+        <p class="shot-show-promo__tier">
+          <strong>Free Retail Setup ($2,500)</strong> with a 12-month subscription to{" "}
+          <strong>FFL Accelerator ($569/mo)</strong>
+        </p>
+        <ul class="shot-show-promo__features">
+          {
+            promoFeatures.map((item) => (
+              <li>
+                {item.text}
+                {"note" in item && item.note ? <span> ({item.note})</span> : null}
+                {item.text === "Free POS Integration" ? ": managed by Coriolis at no added cost" : null}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="shot-show-promo__terms">
+          Jan 1 to 31, 2027 · Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.
+        </p>
+      </section>
+    </div>
+  </div>
+
+<script is:inline define:vars={{ leadTag: SHOT_SHOW_LEAD_TAG }}>
+  (function () {
+    var banner = document.querySelector("[data-shot-show-banner]");
+    if (banner) {
+      var hide = document.documentElement.getAttribute("data-shot-banner") === "hide";
+      banner.hidden = hide;
+    }
+
+    var root = document.querySelector("[data-shot-show-countdown]");
+    if (root) {
+      var target = Date.parse(root.getAttribute("data-countdown-target") || "");
+      var daysEl = root.querySelector("[data-countdown-days]");
+      var hoursEl = root.querySelector("[data-countdown-hours]");
+      var minutesEl = root.querySelector("[data-countdown-minutes]");
+      var secondsEl = root.querySelector("[data-countdown-seconds]");
+      var openEl = root.querySelector("[data-countdown-open]");
+      var pad = function (n) {
+        return String(n).padStart(2, "0");
+      };
+      var tick = function () {
+        var remaining = Math.max(0, target - Date.now());
+        var total = Math.floor(remaining / 1000);
+        var days = Math.floor(total / 86400);
+        var hours = Math.floor((total % 86400) / 3600);
+        var minutes = Math.floor((total % 3600) / 60);
+        var seconds = total % 60;
+        if (daysEl) daysEl.textContent = pad(days);
+        if (hoursEl) hoursEl.textContent = pad(hours);
+        if (minutesEl) minutesEl.textContent = pad(minutes);
+        if (secondsEl) secondsEl.textContent = pad(seconds);
+        if (openEl) openEl.hidden = remaining > 0;
+      };
+      tick();
+      window.setInterval(tick, 1000);
+    }
+
+    var leadRoot = document.querySelector("[data-shot-show-lead]");
+    if (!leadRoot) return;
+    leadRoot.addEventListener(
+      "submit",
+      function (event) {
+        var form = event.target;
+        if (!form || !form.matches || !form.matches("[data-lf-form]")) return;
+        var box = form.querySelector('textarea[name="message"]');
+        if (!box) return;
+        if (box.value.indexOf("shot-show-2027") !== -1) return;
+        box.value = box.value.replace(/\s+$/, "") + "\n\n" + leadTag;
+      },
+      true,
+    );
+  })();
+</script>
+</BaseLayout>
+
+<style>
+  html[data-shot-banner="hide"] [data-shot-show-banner] {
+    display: none !important;
+  }
+
+  .shot-show-banner {
+    width: 100%;
+    background:
+      radial-gradient(1200px 280px at 12% 0%, rgba(242, 193, 78, 0.12), transparent 55%),
+      linear-gradient(180deg, #12203a 0%, #0e1b33 100%);
+    border-bottom: 1px solid #f2c14e;
+    color: #ffffff;
+  }
+
+  .shot-show-banner[hidden] {
+    display: none !important;
+  }
+
+  .shot-show-banner__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 1.7rem 0 1.85rem;
+  }
+
+  .shot-show-banner__logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 140px;
+    max-height: 112px;
+    object-fit: contain;
+  }
+
+  .shot-show-banner__copy {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+
+  .shot-show-banner__kicker {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .shot-show-banner__meta,
+  .shot-show-banner__appt {
+    margin: 0.35rem 0 0;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .shot-show-banner__booth {
+    display: inline-flex;
+    margin: 0.7rem 0 0;
+    padding: 0.28rem 0.7rem;
+    border-radius: 999px;
+    background: #f2c14e;
+    color: #0e1b33;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .shot-show-countdown {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0.55rem;
+    margin-top: 0.85rem;
+  }
+
+  .shot-show-countdown__unit {
+    min-width: 4.4rem;
+    padding: 0.4rem 0.5rem 0.35rem;
+    border: 1px solid rgba(242, 193, 78, 0.45);
+    border-radius: 0.55rem;
+    background: rgba(14, 27, 51, 0.55);
+    text-align: center;
+  }
+
+  .shot-show-countdown__value {
+    display: block;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .shot-show-countdown__label {
+    display: block;
+    margin-top: 0.15rem;
+    color: #a9b6c9;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .shot-show-countdown__open {
+    align-self: center;
+    margin: 0;
+    color: #f2c14e;
+    font-weight: 700;
+  }
+
+  .shot-show-banner__cta-wrap {
+    margin: 0.9rem 0 0;
+  }
+
+  .shot-show-banner__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    border: 1px solid #f2c14e;
+    border-radius: 0.4rem;
+    background: #f2c14e;
+    color: #0e1b33;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
+  .shot-show-page {
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(36, 58, 99, 0.55), transparent 60%),
+      #0e1b33;
+    color: #ffffff;
+  }
+
+  .shot-show-page__inner {
+    width: min(1120px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 2.4rem 0 4.2rem;
+  }
+
+  .shot-show-trust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .shot-show-trust__google {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    color: #ffffff;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .shot-show-trust__g {
+    display: inline-flex;
+    width: 1.7rem;
+    height: 1.7rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #ffffff;
+  }
+
+  .shot-show-trust__g-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .shot-show-trust__stars {
+    display: inline-flex;
+    color: #fbbc04;
+  }
+
+  .shot-show-trust__stars svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .shot-show-trust__law img {
+    display: block;
+    width: auto;
+    height: 1.7rem;
+  }
+
+  .shot-show-core {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    margin-top: 2.4rem;
+  }
+
+  .shot-show-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    min-width: 0;
+  }
+
+  .shot-show-platform h1,
+  .shot-show-form h2,
+  .shot-show-promo h2,
+  .shot-show-partners h2 {
+    margin: 0;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .shot-show-platform h1 {
+    font-size: clamp(1.7rem, 3.4vw, 2.15rem);
+    letter-spacing: 0.01em;
+  }
+
+  .shot-show-form h2,
+  .shot-show-promo h2 {
+    font-size: 1.25rem;
+  }
+
+  .shot-show-platform__intro {
+    margin: 1rem auto 0;
+    max-width: 38rem;
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .shot-show-lockups {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem 1.5rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shot-show-lockups li {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .shot-show-lockups img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: clamp(2.4rem, 3.6vw, 3.25rem);
+    object-fit: contain;
+  }
+
+  .shot-show-pos-note {
+    margin: 1.5rem 0 0;
+    color: #a9b6c9;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .shot-show-form h2 {
+    margin-bottom: 1.1rem;
+  }
+
+  .shot-show-form :global(.lf-form) {
+    --lf-fg: #ffffff;
+    --lf-muted: #a9b6c9;
+    --lf-border: rgba(169, 182, 201, 0.38);
+    --lf-card-border: rgba(242, 193, 78, 0.28);
+    --lf-surface: #162544;
+    --lf-field: #0e1b33;
+    --lf-input: #ffffff;
+    --lf-accent: #f2c14e;
+    --lf-accent-ink: #0e1b33;
+    border-top: 3px solid #f2c14e;
+    background: #1a2b4c;
+  }
+
+  .shot-show-promo {
+    margin-top: 2.6rem;
+    padding: 1.7rem 1.4rem 1.6rem;
+    border: 1px solid rgba(242, 193, 78, 0.35);
+    border-radius: 1rem;
+    background: #162544;
+  }
+
+  .shot-show-promo h2 {
+    color: #f2c14e;
+  }
+
+  .shot-show-promo__tier {
+    margin: 1.05rem 0 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .shot-show-promo__features {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shot-show-promo__features li {
+    position: relative;
+    margin: 0.55rem 0 0;
+    padding-left: 1.15rem;
+    color: #ffffff;
+    font-size: 0.92rem;
+  }
+
+  .shot-show-promo__features li::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 0;
+    width: 0.48rem;
+    height: 0.48rem;
+    background: #f2c14e;
+  }
+
+  .shot-show-promo__features span {
+    color: #a9b6c9;
+  }
+
+  .shot-show-promo__terms {
+    margin: 1.25rem 0 0;
+    color: #cbd5e1;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  .shot-show-partners h2 {
+    color: #a9b6c9;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .shot-show-partners__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.4rem 1rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .shot-show-partners__grid li {
+    display: flex;
+    min-height: 3.6rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shot-show-partners__grid img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 2.15rem;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.88;
+  }
+
+  .shot-show-partners__grid img.is-tall {
+    height: 3.7rem;
+  }
+
+  @media (min-width: 640px) {
+    .shot-show-banner__logo {
+      max-width: 140px;
+      max-height: 112px;
+    }
+
+    .shot-show-lockups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .shot-show-partners__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .shot-show-banner__logo {
+      max-width: 120px;
+      max-height: 96px;
+    }
+  }
+
+  @media (min-width: 960px) {
+    .shot-show-core {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: start;
+      gap: 2.6rem;
+    }
+
+    .shot-show-partners__grid img {
+      height: 2.05rem;
+    }
+
+    .shot-show-partners__grid img.is-tall {
+      height: 3.55rem;
+    }
+  }
+</style>
