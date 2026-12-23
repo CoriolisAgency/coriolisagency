@@ -6,7 +6,6 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
-import { CANON_PATHS } from "../lib/site";
 import { withBase } from "../lib/base";
 import {
   GOOGLE_REVIEW_RATING,
@@ -34,25 +33,25 @@ const starIndexes = [0, 1, 2, 3, 4] as const;
 const lockups = [
   {
     src: "brand/shot-show/ffl-accelerator-lockup-dark.png",
-    alt: "FFL Accelerator — Ecommerce as a Service",
+    alt: "FFL Accelerator, Ecommerce as a Service",
     width: 2496,
     height: 512,
   },
   {
     src: "brand/shot-show/ffl-point-of-sale-lockup-dark.png",
-    alt: "FFL Point of Sale — Gun Store POS",
+    alt: "FFL Point of Sale, Gun Store POS",
     width: 2546,
     height: 512,
   },
   {
     src: "brand/shot-show/ffl-firewall-lockup-dark.png",
-    alt: "FFL Firewall — Ecommerce Security",
+    alt: "FFL Firewall, Ecommerce Security",
     width: 2008,
     height: 512,
   },
   {
     src: "brand/shot-show/ffl-messenger-lockup-dark.png",
-    alt: "FFL Messenger — Encrypted Operations",
+    alt: "FFL Messenger, Encrypted Operations",
     width: 2402,
     height: 512,
   },
@@ -81,7 +80,7 @@ const promoFeatures = [
 
 <BaseLayout
   title="SHOT Show® 2027 · Booth 75223 | Coriolis"
-  description="Meet Coriolis at SHOT Show® 2027, Booth 75223, January 19–22 in Las Vegas. Managed FFL ecommerce, the SHOT Show Promo, and a booth contact form."
+  description="Meet Coriolis at SHOT Show® 2027, Booth 75223, January 19 to 22 in Las Vegas. Managed FFL ecommerce, the SHOT Show Promo, and a booth contact form."
   path="/shot-show"
   emailCapture={false}
 >
@@ -120,7 +119,7 @@ const promoFeatures = [
       <div class="shot-show-banner__copy">
         <p class="shot-show-banner__kicker">SHOT Show® 2027</p>
         <p class="shot-show-banner__meta">
-          Tue–Fri, Jan 19–22, 2027 · Las Vegas (Venetian Expo + Caesars Forum)
+          Tuesday through Friday, January 19 to 22, 2027 · Las Vegas (Venetian Expo + Caesars Forum)
         </p>
         <p class="shot-show-banner__booth">Booth 75223</p>
         <div
@@ -162,7 +161,7 @@ const promoFeatures = [
           ) : null
         }
         <p class="shot-show-banner__appt">
-          15-minute booth appointments · Tue–Fri, Jan 19–22, 2027 · 10:00 AM–4:00 PM PT, back to back (no gaps).
+          Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific.
         </p>
       </div>
     </div>
@@ -212,43 +211,51 @@ const promoFeatures = [
           />
         </a>
       </div>
-      <header class="shot-show-brand">
-        <div class="shot-show-brand__row">
-          <img
-            src={withBase(CANON_PATHS.logo)}
-            alt="Coriolis"
-            width="215"
-            height="28"
-            class="shot-show-brand__wordmark"
-          />
-          <span class="shot-show-brand__rule" aria-hidden="true"></span>
-          <p class="shot-show-brand__experts">FFL Ecommerce Experts</p>
-        </div>
-        <h1 class="shot-show-brand__sub">Managed Ecommerce as a Service</h1>
-        <div class="shot-show-brand__gold" aria-hidden="true"></div>
-      </header>
-
       <div class="shot-show-core">
-        <section class="shot-show-platform" aria-labelledby="ffl-x-platform-heading">
-          <h2 id="ffl-x-platform-heading">FFL X Platform</h2>
-          <ul class="shot-show-lockups">
-            {
-              lockups.map((logo) => (
-                <li>
-                  <img
-                    src={withBase(logo.src)}
-                    alt={logo.alt}
-                    width={logo.width}
-                    height={logo.height}
-                  />
-                </li>
-              ))
-            }
-          </ul>
-          <p class="shot-show-pos-note">
-            FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system.
-          </p>
-        </section>
+        <div class="shot-show-left">
+          <section class="shot-show-platform" aria-labelledby="ffl-x-platform-heading">
+            <h1 id="ffl-x-platform-heading">FFL X Platform</h1>
+            <p class="shot-show-platform__intro">
+              Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations.
+            </p>
+            <ul class="shot-show-lockups">
+              {
+                lockups.map((logo) => (
+                  <li>
+                    <img
+                      src={withBase(logo.src)}
+                      alt={logo.alt}
+                      width={logo.width}
+                      height={logo.height}
+                    />
+                  </li>
+                ))
+              }
+            </ul>
+            <p class="shot-show-pos-note">
+              Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run.
+            </p>
+          </section>
+
+          <section class="shot-show-partners" aria-labelledby="shot-show-partners-heading">
+            <h2 id="shot-show-partners-heading">Trusted By Industry Partners</h2>
+            <ul class="shot-show-partners__grid">
+              {
+                partners.map((partner) => (
+                  <li>
+                    <img
+                      src={withBase(partner.src)}
+                      alt={partner.name === "AmmoSeek" ? "AmmoSeek" : `${partner.name} logo`}
+                      width={partner.width}
+                      height={partner.height}
+                      class={partner.tall ? "is-tall" : undefined}
+                    />
+                  </li>
+                ))
+              }
+            </ul>
+          </section>
+        </div>
 
         <section class="shot-show-form" aria-labelledby="shot-show-contact-heading" data-shot-show-lead>
           <h2 id="shot-show-contact-heading">Talk to Coriolis</h2>
@@ -272,33 +279,14 @@ const promoFeatures = [
               <li>
                 {item.text}
                 {"note" in item && item.note ? <span> ({item.note})</span> : null}
-                {item.text === "Free POS Integration" ? " — managed by Coriolis at no added cost" : null}
+                {item.text === "Free POS Integration" ? ": managed by Coriolis at no added cost" : null}
               </li>
             ))
           }
         </ul>
         <p class="shot-show-promo__terms">
-          Jan 1–31, 2027 · Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.
+          Jan 1 to 31, 2027 · Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.
         </p>
-      </section>
-
-      <section class="shot-show-partners" aria-labelledby="shot-show-partners-heading">
-        <h2 id="shot-show-partners-heading">Trusted By Industry Partners</h2>
-        <ul class="shot-show-partners__grid">
-          {
-            partners.map((partner) => (
-              <li>
-                <img
-                  src={withBase(partner.src)}
-                  alt={partner.name === "AmmoSeek" ? "AmmoSeek" : `${partner.name} logo`}
-                  width={partner.width}
-                  height={partner.height}
-                  class={partner.tall ? "is-tall" : undefined}
-                />
-              </li>
-            ))
-          }
-        </ul>
       </section>
     </div>
   </div>
@@ -379,10 +367,10 @@ const promoFeatures = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem 1.75rem;
+    gap: 1.5rem 2rem;
     width: min(1120px, calc(100% - 2rem));
     margin: 0 auto;
-    padding: 1.15rem 0 1.25rem;
+    padding: 1.7rem 0 1.85rem;
   }
 
   .shot-show-banner__logo {
@@ -494,7 +482,7 @@ const promoFeatures = [
   .shot-show-page__inner {
     width: min(1120px, calc(100% - 2rem));
     margin: 0 auto;
-    padding: 1.5rem 0 3rem;
+    padding: 2.4rem 0 4.2rem;
   }
 
   .shot-show-trust {
@@ -545,75 +533,53 @@ const promoFeatures = [
     height: 1.7rem;
   }
 
-  .shot-show-brand {
-    margin-top: 1.6rem;
-    text-align: center;
-  }
-
-  .shot-show-brand__row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem 1rem;
-  }
-
-  .shot-show-brand__wordmark {
-    display: block;
-    width: min(220px, 70vw);
-    height: auto;
-  }
-
-  .shot-show-brand__rule {
-    display: none;
-    width: 1px;
-    height: 1.6rem;
-    background: rgba(242, 193, 78, 0.7);
-  }
-
-  .shot-show-brand__experts {
-    margin: 0;
-    color: #f2c14e;
-    font-size: 1.05rem;
-    font-weight: 600;
-  }
-
-  .shot-show-brand__sub {
-    margin: 0.7rem 0 0;
-    color: #cbd5e1;
-    font-size: clamp(1.35rem, 3vw, 1.9rem);
-    font-weight: 700;
-  }
-
-  .shot-show-brand__gold {
-    width: 4.5rem;
-    height: 2px;
-    margin: 0.85rem auto 0;
-    background: #f2c14e;
-  }
-
   .shot-show-core {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    margin-top: 1.8rem;
+    gap: 2.2rem;
+    margin-top: 2.4rem;
   }
 
-  .shot-show-platform h2,
+  .shot-show-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2.2rem;
+    min-width: 0;
+  }
+
+  .shot-show-platform h1,
   .shot-show-form h2,
   .shot-show-promo h2,
   .shot-show-partners h2 {
     margin: 0;
     text-align: center;
-    font-size: 1.15rem;
     font-weight: 700;
+  }
+
+  .shot-show-platform h1 {
+    font-size: clamp(1.7rem, 3.4vw, 2.15rem);
+    letter-spacing: 0.01em;
+  }
+
+  .shot-show-form h2,
+  .shot-show-promo h2 {
+    font-size: 1.25rem;
+  }
+
+  .shot-show-platform__intro {
+    margin: 1rem auto 0;
+    max-width: 38rem;
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    text-align: center;
   }
 
   .shot-show-lockups {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 1rem 1.25rem;
-    margin: 1.1rem 0 0;
+    gap: 1.35rem 1.5rem;
+    margin: 1.6rem 0 0;
     padding: 0;
     list-style: none;
   }
@@ -634,15 +600,15 @@ const promoFeatures = [
   }
 
   .shot-show-pos-note {
-    margin: 1rem 0 0;
+    margin: 1.5rem 0 0;
     color: #a9b6c9;
-    font-size: 0.9rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.6;
     text-align: center;
   }
 
   .shot-show-form h2 {
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
   }
 
   .shot-show-form :global(.lf-form) {
@@ -660,8 +626,8 @@ const promoFeatures = [
   }
 
   .shot-show-promo {
-    margin-top: 1.8rem;
-    padding: 1.2rem 1.15rem 1.15rem;
+    margin-top: 2.6rem;
+    padding: 1.7rem 1.4rem 1.6rem;
     border: 1px solid rgba(242, 193, 78, 0.35);
     border-radius: 1rem;
     background: #162544;
@@ -672,21 +638,21 @@ const promoFeatures = [
   }
 
   .shot-show-promo__tier {
-    margin: 0.85rem 0 0;
+    margin: 1.05rem 0 0;
     color: #ffffff;
     font-size: 0.95rem;
     line-height: 1.5;
   }
 
   .shot-show-promo__features {
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .shot-show-promo__features li {
     position: relative;
-    margin: 0.4rem 0 0;
+    margin: 0.55rem 0 0;
     padding-left: 1.15rem;
     color: #ffffff;
     font-size: 0.92rem;
@@ -707,14 +673,10 @@ const promoFeatures = [
   }
 
   .shot-show-promo__terms {
-    margin: 1rem 0 0;
+    margin: 1.25rem 0 0;
     color: #cbd5e1;
     font-size: 0.86rem;
     line-height: 1.5;
-  }
-
-  .shot-show-partners {
-    margin-top: 2rem;
   }
 
   .shot-show-partners h2 {
@@ -727,15 +689,15 @@ const promoFeatures = [
   .shot-show-partners__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 1rem;
-    margin: 1.2rem 0 0;
+    gap: 1.4rem 1rem;
+    margin: 1.4rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .shot-show-partners__grid li {
     display: flex;
-    min-height: 4.2rem;
+    min-height: 3.6rem;
     align-items: center;
     justify-content: center;
   }
@@ -744,24 +706,20 @@ const promoFeatures = [
     display: block;
     width: auto;
     max-width: 100%;
-    height: 2.4rem;
+    height: 2.15rem;
     object-fit: contain;
     filter: brightness(0) invert(1);
     opacity: 0.88;
   }
 
   .shot-show-partners__grid img.is-tall {
-    height: 3.6rem;
+    height: 3.7rem;
   }
 
   @media (min-width: 640px) {
     .shot-show-banner__logo {
       max-width: 140px;
       max-height: 112px;
-    }
-
-    .shot-show-brand__rule {
-      display: block;
     }
 
     .shot-show-lockups {
@@ -782,8 +740,17 @@ const promoFeatures = [
 
   @media (min-width: 960px) {
     .shot-show-core {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: start;
+      gap: 2.6rem;
+    }
+
+    .shot-show-partners__grid img {
+      height: 2.05rem;
+    }
+
+    .shot-show-partners__grid img.is-tall {
+      height: 3.55rem;
     }
   }
 </style>
