@@ -104,16 +104,24 @@ assert.doesNotMatch(html, /toFFL Accelerator/, "promo tier keeps a space before 
 assert.match(html, /subscription to(?:\s|<!-- -->)*\s*<strong[^>]*>Gun Runner \(\$369\/mo\)/, "built Basic tier reads to Gun Runner");
 assert.match(html, /subscription to(?:\s|<!-- -->)*\s*<strong[^>]*>FFL Accelerator \(\$569\/mo\)/, "built Retail tier reads to FFL Accelerator");
 assert.doesNotMatch(html, /5\.0 out of 5 stars on Google/, "duplicate Google rating line is gone");
-assert.doesNotMatch(src, /shot-show-trust__google-link/, "source drops the duplicate Google rating line");
+assert.doesNotMatch(src, /shot-show-trust/, "source drops the Google rating and FFL Law row");
+assert.doesNotMatch(html, /shot-show-trust/, "built page drops the Google rating and FFL Law row");
+assert.doesNotMatch(html, /5-star Google rating/, "built page omits the Google rating badge");
+assert.doesNotMatch(html, /alt="FFL Law"/, "built page omits the FFL Law badge");
+assert.doesNotMatch(src, /GOOGLE_REVIEW_RATING|TRUSTINDEX_REVIEWS_HREF/, "source drops unused Google review imports");
 assert.match(html, /Free Basic Setup \(\$500\)/, "built Basic Setup tier");
 assert.match(html, /Gun Runner \(\$369\/mo\)/, "built Gun Runner price");
 assert.match(html, /Warlord \(\$469\/mo\)/, "built Warlord price");
 assert.match(html, /Free Retail Setup \(\$2,500\)/, "built Retail Setup tier");
 assert.match(html, /FFL Accelerator \(\$569\/mo\)/, "built Accelerator price");
 assert.match(html, /Jan 1 to 31, 2027 · Cancel any time\./, "built promo window and cancel line");
-assert.match(html, /<h1[^>]*>FFL X Platform<\/h1>/, "FFL X Platform is the page H1");
-assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
+assert.doesNotMatch(html, /FFL X Platform/, "FFL X Platform heading is gone");
+assert.doesNotMatch(src, /FFL X Platform/, "source drops the FFL X Platform heading");
+assert.equal((html.match(/<h1[ >]/g) ?? []).length, 0, "no H1 remains after removing FFL X Platform");
 assert.doesNotMatch(builtBanner, /<h1[ >]/, "pre-show banner does not use an H1");
+assert.match(html, /<h2[^>]*id="shot-show-contact-heading"[^>]*>Talk to Coriolis<\/h2>/, "Talk to Coriolis stays an H2");
+assert.match(html, /<h2[^>]*id="shot-show-partners-heading"[^>]*>Trusted By Industry Partners<\/h2>/, "partners heading stays an H2");
+assert.match(html, /<h2[^>]*id="shot-show-promo-heading"[^>]*>SHOT Show Promo<\/h2>/, "promo heading stays an H2");
 const visibleCopy = html
   .replace(/<script[\s\S]*?<\/script>/gi, " ")
   .replace(/<style[\s\S]*?<\/style>/gi, " ")
@@ -129,12 +137,17 @@ for (const [label, text] of [
 }
 assert.doesNotMatch(html, /Managed Ecommerce as a Service/, "redundant body sub-header is gone");
 assert.match(html, /Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific\./, "built appointment line");
-assert.match(html, /Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations\./, "built FFL X intro");
+assert.doesNotMatch(html, /Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations\./, "built FFL X intro is gone");
+assert.doesNotMatch(src, /Coriolis puts experienced people in charge of a stack built around your store/, "source drops the FFL X intro");
 assert.match(html, /Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run\./, "built POS sync note");
 assert.match(html, /Free POS Integration<span[^>]*> \(Warlord\+\)<\/span>: managed by Coriolis at no added cost/, "built POS promo bullet");
 const body = html.slice(html.indexOf("shot-show-page"));
-assert.ok(body.indexOf("FFL X Platform") < body.indexOf("Trusted By Industry Partners"), "partners follow FFL X Platform");
-assert.ok(body.indexOf("Trusted By Industry Partners") < body.indexOf('id="shot-show-contact-heading"'), "partners sit with FFL X before the contact form in DOM order");
+assert.ok(body.indexOf("ffl-accelerator-lockup-dark.png") < body.indexOf("Trusted By Industry Partners"), "partners follow the FFL X lockup grid");
+assert.ok(body.indexOf("Trusted By Industry Partners") < body.indexOf('id="shot-show-contact-heading"'), "partners sit with the lockups before the contact form in DOM order");
+assert.match(html, /ffl-accelerator-lockup-dark\.png/, "built Accelerator lockup remains");
+assert.match(html, /ffl-point-of-sale-lockup-dark\.png/, "built Point of Sale lockup remains");
+assert.match(html, /ffl-firewall-lockup-dark\.png/, "built Firewall lockup remains");
+assert.match(html, /ffl-messenger-lockup-dark\.png/, "built Messenger lockup remains");
 assert.ok(body.indexOf('id="shot-show-contact-heading"') < body.indexOf("SHOT Show Promo"), "promo follows the two-column block");
 assert.match(
   html,
