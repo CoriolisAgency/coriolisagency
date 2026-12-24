@@ -52,7 +52,7 @@ ok("ffl-seo P2 links, teardown, title/H1/GSE UTMs kept");
 
 const home = read("src/pages/index.astro");
 assert.match(home, /FFL Ecommerce Websites for Gun Stores \| Coriolis, LLC/);
-assert.match(home, /Coriolis Builds and Manages Ecommerce Websites for FFLs, Retailers, and Brands/);
+assert.match(home, /Coriolis Builds and Manages Ecommerce Websites for FFLs, Gun Stores, and Shooting Ranges/);
 assert.match(home, /Coriolis builds self-hosted WooCommerce websites for independent brick-and-mortar gun shops, ranges, and gunsmiths on your own domain/);
 assert.match(home, /The brick-and-mortar gun shops, ranges, and brands we build for/);
 assert.match(home, /\*\*Brick-and-mortar shops that dropship\.\*\* Stream 21 wholesale distributor catalogs onto your store so buyers can order guns and ammo you don't have to stock on the wall\. \[See FFL dropshipping\]\(\/firearms-dropshipping\)/);
@@ -103,7 +103,7 @@ if (fs.existsSync(dist)) {
 
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(homeHtml, /<title>FFL Ecommerce Websites for Gun Stores \| Coriolis, LLC<\/title>/);
-  assert.match(homeHtml, /Coriolis Builds and Manages Ecommerce Websites for FFLs, Retailers, and Brands/);
+  assert.match(homeHtml, /Coriolis Builds and Manages Ecommerce Websites for FFLs, Gun Stores, and Shooting Ranges/);
   assert.match(homeHtml, /The brick-and-mortar gun shops, ranges, and brands we build for/);
   assert.match(homeHtml, /Brick-and-mortar shops that dropship/);
   assert.match(homeHtml, /href="\/firearms-dropshipping"/);
