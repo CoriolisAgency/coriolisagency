@@ -19,7 +19,7 @@ ok("switcher teardown and FFLA bridge strings");
 const faq = read("src/lib/faq.ts");
 assert.match(faq, /What is a good AmmoReady alternative for a brick-and-mortar gun store\?/);
 assert.match(faq, /Can my gun store keep selling while I leave AmmoReady\?/);
-assert.match(faq, /Should I get a teardown of my AmmoReady store before I switch\?/);
+assert.match(faq, /Should I get an ecommerce audit of my AmmoReady store before I switch\?/);
 assert.match(faq, /What is a good Gearfire alternative for a brick-and-mortar gun store\?/);
 assert.doesNotMatch(faq, /Does switching off Gearfire kill RetailBI\?/);
 assert.match(faq, /export const FAQ_COREWARE/);
@@ -149,7 +149,7 @@ if (fs.existsSync(dist)) {
 
   const ecoHtml = fs.readFileSync(path.join(dist, "ecommerce/index.html"), "utf8");
   assert.match(ecoHtml, /href="\/contact\?offer=teardown"/);
-  assert.match(ecoHtml, /Get my free teardown/);
+  assert.match(ecoHtml, /Get my free ecommerce audit/);
   assert.match(ecoHtml, /Want our team to run the store for you\? FFL Accelerator is our fully managed ecommerce plan/);
   assert.match(ecoHtml, /Brick-and-mortar gun stores need a valid FFL/);
 

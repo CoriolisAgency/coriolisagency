@@ -6,10 +6,10 @@
 export const TEARDOWN_OFFER = "teardown";
 export const TEARDOWN_TAG = "offer=teardown";
 export const TEARDOWN_MESSAGE =
-  "Free 10-Minute FFL Store Speed & Bot Teardown request.";
+  "Free 10-Minute FFL Store Speed & Bot Ecommerce Audit request.";
 
 export const TEARDOWN_OFFER_HEADING =
-  "Free 10-Minute FFL Store Speed & Bot Teardown";
+  "Free 10-Minute FFL Store Speed & Bot Ecommerce Audit";
 
 export const TEARDOWN_SHORT =
   "Send us your store URL and we'll record a 10-minute Loom walking through your load speed, phone checkout, and bot traffic, plus a one-page sheet showing the three fixes we'd make first. It's free for independent brick-and-mortar FFLs.";
@@ -19,7 +19,7 @@ export const TEARDOWN_CTA_HEADING = "See what's slowing down your gun store's we
 export const TEARDOWN_CTA_TEXT =
   "Drop in your store URL and our team will record a free 10-minute video showing how fast your pages load, where mobile checkout stalls, and how much bot traffic is hammering your catalog. You get the recording and a one-page list of the top three fixes with zero obligation to hire us.";
 
-export const TEARDOWN_CTA_BUTTON = "Get my free teardown";
+export const TEARDOWN_CTA_BUTTON = "Get my free ecommerce audit";
 
 /** FX-05 switcher variant, word for word (FX-08 / FX-09 / FX-11). */
 export const TEARDOWN_SWITCHER_CTA_TEXT =
@@ -48,7 +48,7 @@ export const TEARDOWN_FORM = {
   email: "Email (required)",
   phone: "Phone (optional)",
   company: "Store name (optional)",
-  submit: "Send my teardown request",
+  submit: "Send my ecommerce audit request",
   footnote: "Goes to Coriolis. We'll email your Loom video and score sheet.",
   placeholder: "https://",
 } as const;

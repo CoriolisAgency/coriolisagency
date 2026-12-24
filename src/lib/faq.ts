@@ -189,7 +189,7 @@ export const FAQ_LEAVE_AMMOREADY: FaqItem[] = [
   faqMd("Can I keep selling distributor products after I leave AmmoReady?", "Yes. Distributor catalogs run through FFL Cockpit, starting with the Militia plan at $269 a month, which includes 21 distributor catalogs. If you only sell your own stock, Minute Man at $169 covers it."),
   faqMd("What does it cost to switch from AmmoReady?", "Setup is $500 or $2,500, then $169 to $569 a month, with no annual contract. We don't publish AmmoReady's prices, so put your current invoice next to our plan ladder."),
   faqMd("Can my gun store keep selling while I leave AmmoReady?", "Yes. The AmmoReady shop stays live while we build the new WooCommerce store on your domain, so your counter and your online orders carry on until the day the domain points to the new site."),
-  faqMd("Should I get a teardown of my AmmoReady store before I switch?", "It's a good idea, because the video shows how fast your current site loads, how checkout works on a phone and how much bot traffic reaches it. That gives you a before picture, and the score sheet lists the three fixes we'd make first on the new store."),
+  faqMd("Should I get an ecommerce audit of my AmmoReady store before I switch?", "It's a good idea, because the video shows how fast your current site loads, how checkout works on a phone and how much bot traffic reaches it. That gives you a before picture, and the score sheet lists the three fixes we'd make first on the new store."),
 ];
 
 /** SEO-U5 PR B (Brandy FINAL, 10/21): /leave-gearfire. */

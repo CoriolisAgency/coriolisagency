@@ -150,7 +150,7 @@ const heroSlides = [
     </div>
     <SnowHero />
     <div
-      class="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:py-20 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
+      class="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 pt-4 pb-14 sm:px-6 sm:pt-6 lg:pb-20 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]"
     >
       <div class="flex min-h-0 w-full min-w-0 flex-col">
         <p
@@ -163,6 +163,9 @@ const heroSlides = [
         >
           Coriolis Builds and Manages Ecommerce Websites for FFLs, Retailers, and Brands
         </h1>
+        <p class="mt-3 text-lg font-medium tracking-tight text-zinc-100 sm:text-xl">
+          You run the store. We run the website.
+        </p>
         <p class="mt-5 text-base leading-relaxed text-zinc-300 sm:text-lg" set:html={md("Stop renting a cookie-cutter gun store you don't own and waiting on a vendor every time you want a page changed. Coriolis builds self-hosted WooCommerce websites for independent brick-and-mortar gun shops, ranges, and gunsmiths on your own domain, wired to [FFL Cockpit](/ffl-cockpit) distributor feeds and the POS register already on your counter. If you're moving off a template platform, we build and test the new site first so you never go dark.")} />
         <div class="mt-5 w-full min-w-0">
           <CtaRow

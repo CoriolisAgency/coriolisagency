@@ -9,9 +9,9 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const ok = (n) => console.log(`  ok  ${n}`);
 
 const teardown = read("src/lib/teardown.ts");
-assert.match(teardown, /Free 10-Minute FFL Store Speed & Bot Teardown/);
-assert.match(teardown, /Get my free teardown/);
-assert.match(teardown, /Send my teardown request/);
+assert.match(teardown, /Free 10-Minute FFL Store Speed & Bot Ecommerce Audit/);
+assert.match(teardown, /Get my free ecommerce audit/);
+assert.match(teardown, /Send my ecommerce audit request/);
 assert.match(teardown, /offer=teardown/);
 assert.doesNotMatch(teardown, /[—–]/, "teardown copy has no em or en dashes");
 ok("teardown copy pack strings");
@@ -104,7 +104,7 @@ if (fs.existsSync(dist)) {
   assert.match(bestHtml, /href="\/firearms-dropshipping"/);
 
   const contactHtml = fs.readFileSync(path.join(dist, "contact/index.html"), "utf8");
-  assert.match(contactHtml, /Free 10-Minute FFL Store Speed &amp; Bot Teardown/);
+  assert.match(contactHtml, /Free 10-Minute FFL Store Speed &amp; Bot Ecommerce Audit/);
   ok("built pages carry copy, schema, teardown form, and internal links");
 }
 
