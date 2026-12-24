@@ -83,7 +83,7 @@ ok("FAQ source matches C4 and C6, schema source updated");
 const teardown = read("src/lib/teardown.ts");
 assert.match(teardown, /See what's slowing down your gun store's website/);
 assert.match(teardown, /Drop in your store URL and our team will record a free 10-minute video showing how fast your pages load, where mobile checkout stalls, and how much bot traffic is hammering your catalog\. You get the recording and a one-page list of the top three fixes with zero obligation to hire us\./);
-assert.match(teardown, /Get my free teardown/);
+assert.match(teardown, /Get my free ecommerce audit/);
 ok("shared teardown CTA strings unchanged");
 
 const dist = path.join(root, "dist");
@@ -130,7 +130,7 @@ if (fs.existsSync(dist)) {
   assert.match(bestHtml, /href="\/leave-gearfire"/);
   assert.match(bestHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
   assert.match(bestHtml, /href="\/contact\?offer=teardown"/);
-  assert.match(bestHtml, /Get my free teardown/);
+  assert.match(bestHtml, /Get my free ecommerce audit/);
   assert.doesNotMatch(bestHtml, /href="\/(?:ffl-cockpit|firearms-dropshipping|ammoready-alternative|gearfire-alternative|coreware-alternative|bigcommerce-alternative)\?[^"]*utm_/);
 
   const seoHtml = fs.readFileSync(path.join(dist, "ffl-seo/index.html"), "utf8");

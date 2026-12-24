@@ -57,12 +57,12 @@ export async function postLead(request: Request): Promise<Response> {
 
         const company = typeof body.company === "string" ? body.company.trim() : "";
         if (!company) {
-          body.company = hostnameFromWebsite(website) || "Teardown request";
+          body.company = hostnameFromWebsite(website) || "Ecommerce audit request";
         }
 
         let message = typeof body.message === "string" ? body.message.trim() : "";
         if (!message) {
-          message = "Free 10-Minute FFL Store Speed & Bot Teardown request.";
+          message = "Free 10-Minute FFL Store Speed & Bot Ecommerce Audit request.";
         }
         if (!message.includes(TEARDOWN_TAG)) {
           message = `${message}\n\n${TEARDOWN_TAG}`;
