@@ -21,6 +21,7 @@ export const LINKS = {
   about: "/about",
   press: "/press",
   contact: "/contact",
+  getStarted: "/get-started",
   aimPos: "https://aim-pos.com",
   microbizPos: "https://www.microbiz.com",
   login: "/login",

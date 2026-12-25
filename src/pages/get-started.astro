@@ -1,0 +1,16 @@
+---
+// CA-GET-STARTED (Paul 2026-12-25 11:32 AM ET): interactive 3-step setup and hosting chooser.
+// Inclusion lists, prices, and checkout URLs come from src/lib/plans.ts and src/lib/links.ts.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GetStartedFlow from "../components/GetStartedFlow.astro";
+import { CANON_PATHS } from "../lib/site";
+---
+
+<BaseLayout
+  title="Get Started: Choose Your Setup and Hosting Plan | Coriolis"
+  description="Pick Basic Setup or Retail Setup, then choose a monthly hosting plan. Pay the one-time setup fee through Stripe today. Monthly hosting starts at onboarding with zero annual lock-in."
+  path="/get-started"
+  ogImagePath={CANON_PATHS.rangeMckinney}
+>
+  <GetStartedFlow />
+</BaseLayout>
