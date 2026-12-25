@@ -11,11 +11,12 @@ const ok = (n) => console.log(`  ok  ${n}`);
 
 // 1. Header nav: one Website Plans item, same tab, no GunSearchEngine.com item (desktop and drawer both map MAIN_NAV).
 const nav = read("src/lib/nav.ts");
-assert.match(nav, /\{\s*href:\s*"website-plans",\s*label:\s*"Website Plans",\s*cta:\s*true\s*\}/, "Website Plans item links website-plans and is the CTA");
+assert.match(nav, /\{\s*href:\s*"website-plans",\s*label:\s*"Website Plans"\s*\}/, "Website Plans item links website-plans as a normal pill");
+assert.doesNotMatch(nav, /href:\s*"website-plans",\s*label:\s*"Website Plans",\s*cta:\s*true/, "Website Plans is not the header CTA");
 assert.doesNotMatch(nav, /gunsearchengine/i, "no GunSearchEngine.com header item");
 assert.doesNotMatch(nav, /website-plans[^}]*external/, "Website Plans is not external (same tab)");
 const chrome = read("src/components/SiteChrome.astro");
-assert.equal([...chrome.matchAll(/MAIN_NAV\.map\(/g)].length, 2, "desktop nav and mobile drawer both read MAIN_NAV");
+assert.equal([...chrome.matchAll(/MAIN_NAV\.filter\(/g)].length, 4, "desktop nav and mobile drawer both read MAIN_NAV");
 // Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12) supersedes D-N3/D-N4: the footer family links are gone.
 assert.doesNotMatch(chrome, /GunSearchEngine\.com|gunsearchengine\.com|GunStoreGame|fflintel/i, "footer family links (GSE, GunStoreGame, FFLIntel) removed");
 ok("nav: Website Plans in MAIN_NAV, no GSE header item, no footer family links");
@@ -81,7 +82,7 @@ if (fs.existsSync(dist)) {
     // nav: desktop + drawer each carry the item; no GSE header anchor.
     assert.equal((html.match(/<a href="\/website-plans"[^>]*>Website Plans<\/a>/g) ?? []).length, 2, `${name} nav item (desktop and drawer)`);
     assert.doesNotMatch(html, /<a[^>]*href="https:\/\/gunsearchengine\.com\/for-dealers"/, `${name}: no GSE header item`);
-    // CA-HEADER-NAV-CTA: Website Plans is the yellow CTA, Talk to Coriolis the outline button, FFL Plugins and Press in the footer.
+    // CA-GET-STARTED: Website Plans is a normal pill, Talk to Coriolis the outline button, Get Started the yellow CTA.
     const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
     const drawerAt = html.indexOf('id="nav-drawer"');
     const drawerEnd = Math.min(...[html.indexOf("<script", drawerAt), html.indexOf("<main", drawerAt), html.indexOf("<footer", drawerAt)].filter((i) => i !== -1));
@@ -92,14 +93,19 @@ if (fs.existsSync(dist)) {
     for (const [where, chunk] of [["desktop header", header], ["mobile drawer", drawer]]) {
       const plans = chunk.match(/<a href="\/website-plans"[^>]*>Website Plans<\/a>/g) ?? [];
       assert.equal(plans.length, 1, `${name} ${where}: one Website Plans link`);
-      assert.match(plans[0], /class="[^"]*bg-\[#c8960c\][^"]*"/, `${name} ${where}: Website Plans carries the yellow CTA class`);
-      assert.match(plans[0], /data-nav-cta="primary"/, `${name} ${where}: Website Plans is the primary CTA`);
+      assert.doesNotMatch(plans[0], /bg-\[#c8960c\]/, `${name} ${where}: Website Plans is not the yellow CTA`);
+      assert.doesNotMatch(plans[0], /data-nav-cta="primary"/, `${name} ${where}: Website Plans is not the primary CTA`);
       const talk = chunk.match(/<a href="\/contact"[^>]*>\s*Talk to Coriolis\s*<\/a>/g) ?? [];
       assert.equal(talk.length, 1, `${name} ${where}: one Talk to Coriolis link at /contact`);
       assert.match(talk[0], /class="[^"]*border-zinc-500 bg-transparent[^"]*"/, `${name} ${where}: Talk to Coriolis carries the outline class`);
       assert.doesNotMatch(talk[0], /bg-\[#c8960c\]/, `${name} ${where}: Talk to Coriolis is not yellow`);
       assert.match(talk[0], /data-nav-cta="outline"/, `${name} ${where}: Talk to Coriolis is the outline CTA`);
-      assert.equal((chunk.match(/bg-\[#c8960c\]/g) ?? []).length, 1, `${name} ${where}: only Website Plans is yellow`);
+      const started = chunk.match(/<a href="\/get-started"[^>]*>Get Started<\/a>/g) ?? [];
+      assert.equal(started.length, 1, `${name} ${where}: one Get Started link`);
+      assert.match(started[0], /class="[^"]*bg-\[#c8960c\][^"]*"/, `${name} ${where}: Get Started carries the yellow CTA class`);
+      assert.match(started[0], /data-nav-cta="primary"/, `${name} ${where}: Get Started is the primary CTA`);
+      assert.ok(chunk.indexOf("Talk to Coriolis") < chunk.indexOf(">Get Started<"), `${name} ${where}: Get Started sits after Talk to Coriolis`);
+      assert.equal((chunk.match(/bg-\[#c8960c\]/g) ?? []).length, 1, `${name} ${where}: only Get Started is yellow`);
       assert.doesNotMatch(chunk, /FFL Plugins|>\s*News\s*</, `${name} ${where}: no FFL Plugins or News link`);
     }
     // Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): FFL Plugins reads FFL Filters; the family links (GSE, GunStoreGame, FFLIntel) left the footer.

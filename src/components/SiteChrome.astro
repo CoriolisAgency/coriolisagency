@@ -37,9 +37,9 @@ const posPaths = new Set([
   "/rapid-gun-systems-pos",
 ]);
 
-// CA-HEADER-NAV-CTA: Website Plans is the yellow primary CTA (the colours Talk to
-// Coriolis used before); Talk to Coriolis is the site's standard outline button
-// (btnSecondary in src/lib/links.ts: zinc-500 border, transparent, zinc-100 text).
+// CA-GET-STARTED: Get Started is the yellow primary CTA; Talk to Coriolis stays
+// the site's standard outline button (btnSecondary in src/lib/links.ts:
+// zinc-500 border, transparent, zinc-100 text). Website Plans is a normal pill.
 const ctaDesktop =
   "rounded-sm border border-[#8a6a0a] bg-[#c8960c] px-2.5 py-1.5 text-xs font-semibold !text-[#05080f] hover:bg-[#e0a910] sm:text-sm";
 const ctaDrawer =
@@ -105,22 +105,10 @@ function active(slug: string) {
       aria-label="Main"
     >
       {
-        MAIN_NAV.map((item) => {
+        MAIN_NAV.filter((item) => !item.cta).map((item) => {
           const external = "external" in item && item.external;
           const children = "children" in item ? item.children : undefined;
           const pillActive = !external && active(item.href);
-          if ("cta" in item && item.cta) {
-            return (
-              <a
-                href={external ? item.href : withBase(item.href)}
-                class={ctaDesktop}
-                data-nav-cta="primary"
-                aria-current={pillActive ? "page" : undefined}
-              >
-                {item.label}
-              </a>
-            );
-          }
           const pillClass = [
             "rounded-sm border px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm",
             pillActive
@@ -227,6 +215,22 @@ function active(slug: string) {
       >
         Talk to Coriolis
       </a>
+      {
+        MAIN_NAV.filter((item) => item.cta).map((item) => {
+          const external = "external" in item && item.external;
+          const pillActive = !external && active(item.href);
+          return (
+            <a
+              href={external ? item.href : withBase(item.href)}
+              class={ctaDesktop}
+              data-nav-cta="primary"
+              aria-current={pillActive ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
     </nav>
     <button
       type="button"
@@ -282,21 +286,9 @@ function active(slug: string) {
     </button>
     <nav aria-label="Mobile" class="contents">
     {
-      MAIN_NAV.map((item) => {
+      MAIN_NAV.filter((item) => !item.cta).map((item) => {
         const external = "external" in item && item.external;
         const children = "children" in item ? item.children : undefined;
-        if ("cta" in item && item.cta) {
-          return (
-            <a
-              href={external ? item.href : withBase(item.href)}
-              class={ctaDrawer}
-              data-nav-cta="primary"
-              aria-current={!external && active(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </a>
-          );
-        }
         return (
           <>
             <a
@@ -355,6 +347,21 @@ function active(slug: string) {
     >
       Talk to Coriolis
     </a>
+    {
+      MAIN_NAV.filter((item) => item.cta).map((item) => {
+        const external = "external" in item && item.external;
+        return (
+          <a
+            href={external ? item.href : withBase(item.href)}
+            class={ctaDrawer}
+            data-nav-cta="primary"
+            aria-current={!external && active(item.href) ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        );
+      })
+    }
     </nav>
   </div>
 </div>

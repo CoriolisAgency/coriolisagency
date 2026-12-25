@@ -53,6 +53,8 @@ export const MAIN_NAV: readonly NavItem[] = [
   },
   // CA-WEBSITE-PLANS-PAGE (Paul 2026-11-27 4:56 PM ET via Chief 4:57): the old third-party header item is swapped for
   // Website Plans (/website-plans, same tab). The footer family links stay (D-N3/D-N4).
-  // CA-HEADER-NAV-CTA: Website Plans is the yellow primary CTA (cta: true).
-  { href: "website-plans", label: "Website Plans", cta: true },
+  // CA-GET-STARTED (Paul 2026-12-25 11:32 AM ET): Website Plans is a normal nav pill.
+  { href: "website-plans", label: "Website Plans" },
+  // CA-GET-STARTED: gold CTA to /get-started, rendered to the right of Talk to Coriolis.
+  { href: "get-started", label: "Get Started", cta: true },
 ];

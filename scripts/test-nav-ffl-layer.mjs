@@ -24,6 +24,7 @@ assert.deepEqual(labels, [
   "WooCommerce for MicroBiz",
   "WooCommerce for Trident 1",
   "Website Plans",
+  "Get Started",
 ]);
 assert.deepEqual(hrefs, [
   "ecommerce",
@@ -39,6 +40,7 @@ assert.deepEqual(hrefs, [
   "microbiz-pos",
   "trident-1-pos",
   "website-plans",
+  "get-started",
 ]);
 // Paul 2026-12-23 12:57 PM ET: FFL Ecommerce dropdown keeps three alphabetical children.
 assert.match(
@@ -60,11 +62,11 @@ assert.match(
   /label:\s*"FFL Dropshipping",\s*children:\s*\[[\s\S]*?href:\s*"firearms-dropshipping",\s*label:\s*"FFL Dropshipping"[\s\S]*?href:\s*"ffl-cockpit",\s*label:\s*"FFL Cockpit"/,
   "FFL Dropshipping dropdown must keep the firearms-dropshipping href and include FFL Cockpit",
 );
-// Top-level order: FFL Ecommerce, FFL Dropshipping, Gun Store POS, then the Website Plans CTA last.
+// Top-level order: FFL Ecommerce, FFL Dropshipping, Gun Store POS, Website Plans, then Get Started CTA.
 assert.match(
   navSrc,
-  /label:\s*"FFL Ecommerce",\s*children:[\s\S]*?label:\s*"FFL Dropshipping",\s*children:[\s\S]*?label:\s*"Gun Store POS",\s*children:[\s\S]*?\{\s*href:\s*"website-plans",\s*label:\s*"Website Plans",\s*cta:\s*true\s*\},\s*\];/,
-  "header order is FFL Ecommerce, FFL Dropshipping, Gun Store POS, Website Plans (cta)",
+  /label:\s*"FFL Ecommerce",\s*children:[\s\S]*?label:\s*"FFL Dropshipping",\s*children:[\s\S]*?label:\s*"Gun Store POS",\s*children:[\s\S]*?href:\s*"website-plans",\s*label:\s*"Website Plans"[\s\S]*?href:\s*"get-started",\s*label:\s*"Get Started",\s*cta:\s*true[\s\S]*?\];/,
+  "header order is FFL Ecommerce, FFL Dropshipping, Gun Store POS, Website Plans, Get Started (cta)",
 );
 assert.equal([...navSrc.matchAll(/cta:\s*true\s*\}/g)].length, 1, "exactly one header CTA item");
 // FFL Filters is not a top-level item after FFL Dropshipping.
@@ -76,17 +78,19 @@ assert.doesNotMatch(
 assert.doesNotMatch(navSrc, /Gun Search Engine/);
 // CA-WEBSITE-PLANS-PAGE: the header has no GunSearchEngine.com item (the footer family links below stay), and Website Plans is a same-tab top-level item.
 assert.doesNotMatch(navSrc, /gunsearchengine/i, "no GunSearchEngine.com item in the header nav");
-assert.match(navSrc, /\{\s*href:\s*"website-plans",\s*label:\s*"Website Plans",\s*cta:\s*true\s*\}/, "Website Plans header item links /website-plans and is the CTA");
+assert.match(navSrc, /\{\s*href:\s*"website-plans",\s*label:\s*"Website Plans"\s*\}/, "Website Plans header item links /website-plans as a normal pill");
+assert.doesNotMatch(navSrc, /href:\s*"website-plans",\s*label:\s*"Website Plans",\s*cta:\s*true/, "Website Plans is not the header CTA");
+assert.match(navSrc, /\{\s*href:\s*"get-started",\s*label:\s*"Get Started",\s*cta:\s*true\s*\}/, "Get Started header item links /get-started and is the CTA");
 assert.doesNotMatch(navSrc, /LINKS\.gsa/);
 assert.doesNotMatch(navSrc, /_blank/);
 
 const chrome = read("src/components/SiteChrome.astro");
-assert.equal([...chrome.matchAll(/MAIN_NAV\.map\(/g)].length, 2);
+assert.equal([...chrome.matchAll(/MAIN_NAV\.filter\(/g)].length, 4, "desktop and drawer each render pills then the Get Started CTA");
 assert.doesNotMatch(chrome, /const nav = \[/);
 // CA-HEADER-NAV-CTA: yellow primary CTA for Website Plans, standard outline for Talk to Coriolis, FFL Plugins in the footer.
 assert.match(chrome, /const ctaDesktop =\s*"[^"]*border-\[#8a6a0a\] bg-\[#c8960c\][^"]*"/, "desktop CTA keeps the yellow primary classes");
 assert.match(chrome, /const outlineDesktop =\s*"[^"]*border-zinc-500 bg-transparent[^"]*text-zinc-100[^"]*"/, "desktop outline uses the btnSecondary colours");
-assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Website Plans CTA in desktop and drawer");
+assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Get Started CTA in desktop and drawer");
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
 // Paul 2026-12-14 11:34 AM ET: the Threat Level slide-out badge is removed. No replacement badge.
@@ -95,7 +99,8 @@ assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length
   assert.doesNotMatch(chrome, /Threat Level/, "no Threat Level badge copy remains in the shared chrome");
   assert.match(chrome, /<p class="px-4 pb-6 text-center text-\[11px\] text-zinc-600">/, "footer copyright padding is pb-6, the spacing from before the floating badge");
   const talk = chrome.indexOf("Talk to Coriolis\n      </a>");
-  assert.ok(talk > 0 && /^\s*<\/nav>/.test(chrome.slice(talk + "Talk to Coriolis\n      </a>".length)), "Talk to Coriolis is the last item in the desktop nav");
+  const afterTalk = chrome.slice(talk + "Talk to Coriolis\n      </a>".length);
+  assert.ok(talk > 0 && /MAIN_NAV\.filter\(\(item\) => item\.cta\)/.test(afterTalk) && /<\/nav>/.test(afterTalk), "Get Started CTA sits to the right of Talk to Coriolis in the desktop nav");
 }
 // Paul's 2026-11-30 10:18 AM ET footer lock (via Chief 10:18): FFL Filters left the footer (the ffl-filters page and its other links stay).
 assert.doesNotMatch(chrome, /<a href=\{withBase\("ffl-filters"\)\} class="hover:text-sky-300">FFL Filters<\/a>/, "footer no longer links FFL Filters");
