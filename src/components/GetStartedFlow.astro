@@ -16,7 +16,6 @@ import { md } from "../lib/md";
 const basic = SETUP[0]!;
 const retail = SETUP[1]!;
 const retailAdds = retail.features.slice(1);
-const websitePlansHref = withBase("/website-plans");
 const contactHref = withBase("/contact");
 ---
 
@@ -53,10 +52,6 @@ const contactHref = withBase("/contact");
       <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-[2.75rem] sm:leading-[1.15]">
         Choose your setup and hosting plan
       </h1>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-zinc-300">
-        Pick Basic Setup for a custom online storefront or Retail Setup for a full custom build, then choose the monthly hosting plan that fits how you sell. You pay the one-time setup fee through Stripe today, and your monthly hosting starts at onboarding with zero annual lock-in. Want to compare every plan side by side first?{" "}
-        <a href={websitePlansHref} class={`${linkClass} whitespace-nowrap`}>See Website Plans.</a>
-      </p>
 
       <ol class="gs-steps mt-7 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4" aria-label="Progress">
         <li data-gs-progress="1">

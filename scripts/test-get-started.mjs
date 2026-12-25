@@ -77,7 +77,7 @@ assert.match(copy, /VIP Support/);
 assert.match(copy, /Connect POS/);
 assert.match(copy, /Managed Ecommerce as a Service/);
 assert.match(flow, /See what's included/);
-assert.match(flow, /See Website Plans\./);
+assert.doesNotMatch(flow, /See Website Plans\./);
 assert.match(flow, /whitespace-nowrap/);
 assert.match(flow, /items-start/);
 assert.match(flow, /data-switch-retail/);
@@ -103,8 +103,8 @@ if (fs.existsSync(dist)) {
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.coriolisagency\.com\/get-started"/, "built canonical");
   assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
   assert.match(html, /Choose your setup and hosting plan/);
-  assert.match(html, /See Website Plans\./);
-  assert.ok(html.includes("whitespace-nowrap"), "See Website Plans. is nowrap");
+  assert.doesNotMatch(html, /See Website Plans\./);
+  assert.ok(html.includes("whitespace-nowrap"), "built page still uses nowrap where needed");
   assert.match(html, /items-start/, "Step 3 inclusions grid uses items-start");
 
   const header = html.match(/<header\b[\s\S]*?<\/header>/)?.[0] ?? "";
