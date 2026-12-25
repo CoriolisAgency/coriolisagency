@@ -66,11 +66,12 @@ assert.match(js, /setItem\(cfg\.dismissKey/);
 assert.match(js, /data-ffw-cta\]"\)\) \{ e\.preventDefault\(\); dismiss\(\)/, "CTA closes the pop-up");
 assert.match(read("src/components/FflFirewallPopup.astro"), /withBase\("ffl-firewall"\)/);
 
-// CA-POPUP-FFL-FILTERS (Paul 10:08 AM ET Nov 21): the FFL Filters pop-up is now the active one.
+// CA-POPUP-FFL-FILTERS (Paul 10:08 AM ET Nov 21): the FFL Filters pop-up replaced the Firewall one.
+// Paul 2026-12-25 5:23 PM ET: kill the FFL Filters pop-up. No promo pop-up is mounted now.
 // The Firewall pop-up files stay in the repo, unmounted.
 const layout = read("src/layouts/BaseLayout.astro");
 assert.doesNotMatch(layout, /<FflFirewallPopup/, "Firewall pop-up is no longer mounted");
-assert.match(layout, /emailCapture && !POPUPS_ENABLED \? <FflFiltersPopup \/> : null/);
+assert.doesNotMatch(layout, /FflFiltersPopup|fff-popup/, "FFL Filters pop-up is no longer mounted");
 
 // Built output: no built page carries the Firewall pop-up any more
 const dist = path.join(root, "dist");
