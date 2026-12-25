@@ -1,8 +1,10 @@
 ---
-// CA-GET-STARTED: 3-step chooser. PLANS and SETUP stay the single source of truth
+// CA-GET-STARTED: single-screen configurator. PLANS and SETUP stay the single source of truth
 // for names, prices, and inclusion lists. Checkout URLs come from LINKS.
+// Setup, hosting, and the live order summary stay on one screen, so choosing a plan
+// never swaps panels and never scrolls the page.
 import BulletList from "./BulletList.astro";
-import { LINKS, btnPlan, btnSecondary, linkClass } from "../lib/links";
+import { LINKS, btnPlan, linkClass } from "../lib/links";
 import { PLANS, SETUP } from "../lib/plans";
 import {
   GET_STARTED_HOOKS,
@@ -40,320 +42,266 @@ const contactHref = withBase("/contact");
     })();
   </script>
 
-  <section class="border-b border-zinc-800/80 py-8 sm:py-11">
+  <section class="gs-config border-b border-zinc-800/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <p
-        class="mb-4 text-sm text-zinc-400"
-        set:html={md(
-          "Trusted by 100+ firearms businesses with a [5.0 Google rating](https://www.trustindex.io/reviews/coriolisagency.com) across 17 reviews. Proud member of NSSF, FPC, and GOA.",
-        )}
-      />
-      <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Get started</p>
-      <h1 class="mt-3 max-w-4xl text-3xl font-semibold tracking-tight text-white sm:text-[2.75rem] sm:leading-[1.15]">
-        Choose your setup and hosting plan
-      </h1>
+      <div class="gs-head">
+        <div class="gs-head-copy">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Get started</p>
+          <h1 class="gs-title font-semibold tracking-tight text-white">
+            Choose your setup and hosting plan
+          </h1>
+        </div>
+        <p
+          class="gs-trust text-zinc-400"
+          set:html={md(
+            "Trusted by 100+ firearms businesses with a [5.0 Google rating](https://www.trustindex.io/reviews/coriolisagency.com) across 17 reviews. Proud member of NSSF, FPC, and GOA.",
+          )}
+        />
+      </div>
 
-      <ol class="gs-steps mt-7 grid max-w-4xl grid-cols-3 gap-2 sm:gap-4" aria-label="Progress">
+      <ol class="gs-steps" aria-label="Progress">
         <li data-gs-progress="1">
           <button type="button" class="gs-step-btn" data-goto="1" aria-current="step">
-            <span class="gs-bar"></span>
-            <span class="gs-lab"><span class="gs-num">1</span>Setup</span>
-            <span class="gs-pick" data-gs-pick="1">&nbsp;</span>
+            <span class="gs-num">1</span>
+            <span class="gs-lab">Setup</span>
+            <span class="gs-pick" data-gs-pick="1"></span>
           </button>
         </li>
         <li data-gs-progress="2">
-          <button type="button" class="gs-step-btn" data-goto="2" disabled>
-            <span class="gs-bar"></span>
-            <span class="gs-lab"><span class="gs-num">2</span>Hosting</span>
-            <span class="gs-pick" data-gs-pick="2">&nbsp;</span>
+          <button type="button" class="gs-step-btn" data-goto="2">
+            <span class="gs-num">2</span>
+            <span class="gs-lab">Hosting</span>
+            <span class="gs-pick" data-gs-pick="2"></span>
           </button>
         </li>
         <li data-gs-progress="3">
-          <button type="button" class="gs-step-btn" data-goto="3" disabled>
-            <span class="gs-bar"></span>
-            <span class="gs-lab"><span class="gs-num">3</span>Summary</span>
-            <span class="gs-pick">&nbsp;</span>
+          <button type="button" class="gs-step-btn" data-goto="3">
+            <span class="gs-num">3</span>
+            <span class="gs-lab">Summary</span>
+            <span class="gs-pick" data-gs-pick="3"></span>
           </button>
         </li>
       </ol>
-    </div>
-  </section>
 
-  <section class="gs-panel border-b border-zinc-800/80 py-8 sm:py-10" data-gs-panel="1">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">Step 1: Choose your setup package</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
-        Both setups are one-time fees, and either one pairs with any of the five hosting plans. The full itemized list for each setup shows on the summary step.
-      </p>
-      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5" role="radiogroup" aria-label="Setup package">
-        {
-          SETUP.map((s) => {
-            const copy = SETUP_COPY[s.id];
-            return (
-              <article
-                class="gs-setup-card relative flex cursor-pointer flex-col rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6 sm:p-7"
-                data-setup={s.id}
-                role="radio"
-                aria-checked="false"
-                tabindex="0"
-              >
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">{copy.kicker}</p>
-                <h3 class="mt-2 text-[1.35rem] font-semibold text-white">{s.name}</h3>
-                <p class="mt-1 text-2xl font-semibold text-gold">
-                  {money(s.price)}
-                  <span class="text-sm font-medium text-zinc-500"> one-time</span>
-                </p>
-                <p class="mt-3.5 text-[15px] leading-relaxed text-zinc-300">{copy.summary}</p>
-                <p class="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-500">{copy.highlightsTitle}</p>
-                <ul class="gs-plain mt-2.5 text-sm text-zinc-400">
-                  {copy.highlights.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-                <div class="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
-                  <button
-                    type="button"
-                    class="gs-select-setup inline-flex items-center justify-center rounded-sm border border-zinc-500 bg-transparent px-3.5 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800"
-                    data-setup={s.id}
+      <div class="gs-layout">
+        <div class="gs-choices">
+          <section class="gs-block" data-gs-panel="1" aria-labelledby="gs-setup-heading">
+            <div class="gs-block-head">
+              <h2 id="gs-setup-heading" class="gs-block-title">Step 1: Choose your setup package</h2>
+              <p class="gs-block-note">One-time fee. Either setup pairs with any hosting plan.</p>
+            </div>
+            <div class="gs-setup-grid" role="radiogroup" aria-label="Setup package">
+              {
+                SETUP.map((s) => {
+                  const copy = SETUP_COPY[s.id];
+                  return (
+                    <article
+                      class="gs-setup-card"
+                      data-setup={s.id}
+                      role="radio"
+                      aria-checked="false"
+                      tabindex="0"
+                    >
+                      <span class="gs-check" aria-hidden="true"></span>
+                      <p class="gs-kicker">{copy.kicker}</p>
+                      <div class="gs-setup-line">
+                        <h3 class="gs-card-name">{s.name}</h3>
+                        <p class="gs-card-price">
+                          {money(s.price)}
+                          <span class="gs-per"> one-time</span>
+                        </p>
+                      </div>
+                      <p class="gs-card-desc">{copy.step3Mini}</p>
+                      <div class="gs-setup-actions">
+                      <details class="gs-details">
+                        <summary class={linkClass}>See what's included</summary>
+                        <p class="gs-details-title">{copy.highlightsTitle}</p>
+                        <ul class="gs-plain">
+                          {copy.highlights.map((item) => (
+                            <li>{item}</li>
+                          ))}
+                        </ul>
+                      </details>
+                      <button type="button" class="gs-select-setup" data-setup={s.id} tabindex="-1">
+                        Select {s.name}
+                      </button>
+                      </div>
+                    </article>
+                  );
+                })
+              }
+            </div>
+          </section>
+
+          <section class="gs-block" data-gs-panel="2" aria-labelledby="gs-plan-heading">
+            <div class="gs-block-head">
+              <h2 id="gs-plan-heading" class="gs-block-title">Step 2: Choose your hosting plan</h2>
+              <p class="gs-block-note">Every plan runs on WP Engine under your own domain, and you pay month to month.</p>
+            </div>
+            <div class="gs-plan-list" role="radiogroup" aria-label="Hosting plan">
+              {
+                PLANS.map((plan) => (
+                  <article
+                    class:list={["gs-plan-row", plan.featured ? "is-featured" : ""]}
+                    data-plan={plan.id}
+                    role="radio"
+                    aria-checked="false"
+                    tabindex="0"
                   >
-                    Select {s.name}
-                  </button>
-                </div>
-              </article>
-            );
-          })
-        }
-      </div>
-      <div class="mt-5 rounded-xl border border-zinc-800/80 bg-panel/50 px-4 py-3.5 text-sm leading-relaxed text-zinc-400 sm:px-5">
-        <p>Either setup pairs with any hosting plan, so you can start with Basic Setup and still choose FFL Accelerator, or pick Retail Setup with Minute Man.</p>
-        <p class="mt-1">Your finished site and your customer list stay yours.</p>
-      </div>
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3.5 rounded-2xl border border-zinc-800 bg-panel px-5 py-4">
-        <p class="text-sm text-zinc-400" id="gs-setup-status" data-gs-setup-status>
-          Select Basic Setup or Retail Setup to continue.
-        </p>
-        <button
-          type="button"
-          class={`${btnPlan} gs-continue disabled:cursor-not-allowed disabled:opacity-45`}
-          data-next="2"
-          disabled
-          aria-describedby="gs-setup-status"
-        >
-          Continue to Hosting →
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="gs-panel border-b border-zinc-800/80 py-8 sm:py-10" data-gs-panel="2">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">Step 2: Choose your hosting plan</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
-        Every plan runs on WP Engine under your own domain, and you pay month to month. Each tier includes everything in the tier before it, and you can open any plan to see what it adds.
-      </p>
-      <div class="mt-7 flex flex-col gap-3.5" role="radiogroup" aria-label="Hosting plan">
-        {
-          PLANS.map((plan) => (
-            <article
-              class:list={[
-                "gs-plan-row relative grid cursor-pointer grid-cols-1 gap-3.5 rounded-2xl border p-5 min-[900px]:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)_190px] min-[900px]:items-center min-[900px]:gap-7 min-[900px]:px-6",
-                plan.featured
-                  ? "mt-3 border-gold/60 bg-gold/5"
-                  : "border-zinc-800 bg-zinc-950/50",
-              ]}
-              data-plan={plan.id}
-              role="radio"
-              aria-checked="false"
-              tabindex="0"
-            >
-              {plan.badge ? (
-                <span class="pointer-events-none absolute bottom-[calc(100%+1px)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-t-full rounded-b-none bg-gold px-4 pt-1 pb-0.5 text-[11px] font-semibold leading-4 tracking-[0.04em] text-zinc-950">
-                  {plan.badge}
-                </span>
-              ) : null}
-              <div>
-                <p
-                  class:list={[
-                    "text-xs font-semibold uppercase tracking-[0.14em]",
-                    plan.featured ? "text-gold" : "text-zinc-500",
-                  ]}
-                >
-                  {GET_STARTED_HOOKS[plan.id]}
-                </p>
-                <h3 class="mt-1.5 text-[1.35rem] font-semibold leading-snug text-white">{plan.name}</h3>
-                <p class="mt-0.5 text-2xl font-semibold text-gold">
-                  {money(plan.price)}
-                  <span class="text-sm font-medium text-zinc-500">/mo</span>
-                </p>
-                {plan.includesFrom ? (
-                  <p class="mt-1 text-xs text-zinc-500">Everything in {plan.includesFrom} +</p>
-                ) : null}
-              </div>
-              <div>
-                <p class="text-[15px] leading-relaxed text-zinc-300">
-                  {GET_STARTED_SUMMARIES[plan.id]}
-                  {plan.id === "ffl-accelerator" ? (
-                    <>
-                      {" "}
-                      <a href={LINKS.fflaccelerator} class={linkClass} target="_blank" rel="noopener noreferrer">
-                        See FFLAccelerator.com
-                      </a>
-                    </>
-                  ) : null}
-                </p>
-                <details class="gs-details mt-2">
-                  <summary class={`${linkClass} cursor-pointer text-[13px]`}>See what's included</summary>
-                  <BulletList
-                    items={plan.features}
-                    variant={plan.bullets ?? "default"}
-                    listKey={`${plan.id}-preview`}
-                    class="mt-2 space-y-1.5 text-[13.5px] text-zinc-400"
-                  />
-                </details>
-              </div>
-              <div class="flex items-center justify-between gap-3 min-[900px]:flex-col min-[900px]:items-end min-[900px]:justify-center">
-                <span class="gs-pickbtn inline-flex items-center gap-2 text-[13.5px] font-semibold text-zinc-200">
-                  <span class="gs-radio" aria-hidden="true"></span>
-                  <span data-gs-plan-label>Select</span>
-                </span>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3.5 rounded-2xl border border-zinc-800 bg-panel px-5 py-4">
-        <p class="text-sm text-zinc-400" id="gs-plan-status" data-gs-plan-status>
-          Select a hosting plan to continue.
-        </p>
-        <div class="flex w-full flex-wrap gap-2.5 sm:w-auto">
-          <button type="button" class={`${btnSecondary} flex-1 sm:flex-none`} data-goto="1">← Back to Setup</button>
-          <button
-            type="button"
-            class={`${btnPlan} gs-continue flex-1 disabled:cursor-not-allowed disabled:opacity-45 sm:flex-none`}
-            data-next="3"
-            disabled
-            aria-describedby="gs-plan-status"
-          >
-            Continue to Summary →
-          </button>
+                    <span class="gs-radio" aria-hidden="true"></span>
+                    <div class="gs-plan-main">
+                      <div class="gs-plan-line">
+                        <h3 class="gs-card-name">{plan.name}</h3>
+                        {plan.badge ? <span class="gs-badge whitespace-nowrap">{plan.badge}</span> : null}
+                      </div>
+                      <div class="gs-plan-sub">
+                      <p class="gs-plan-hook">
+                        {GET_STARTED_HOOKS[plan.id]}
+                        {plan.includesFrom ? <span class="gs-plan-from"> · Everything in {plan.includesFrom} +</span> : null}
+                      </p>
+                      <details class="gs-details">
+                        <summary class={linkClass}>See what's included</summary>
+                        <p class="gs-details-copy">
+                          {GET_STARTED_SUMMARIES[plan.id]}
+                          {plan.id === "ffl-accelerator" ? (
+                            <>
+                              {" "}
+                              <a href={LINKS.fflaccelerator} class={linkClass} target="_blank" rel="noopener noreferrer">
+                                See FFLAccelerator.com
+                              </a>
+                            </>
+                          ) : null}
+                        </p>
+                        <BulletList
+                          items={plan.features}
+                          variant={plan.bullets ?? "default"}
+                          listKey={`${plan.id}-preview`}
+                          class="mt-2 space-y-1.5 text-[13px] text-zinc-400"
+                        />
+                      </details>
+                      </div>
+                    </div>
+                    <p class="gs-card-price gs-plan-price">
+                      {money(plan.price)}
+                      <span class="gs-per">/mo</span>
+                    </p>
+                    <span class="gs-pickbtn" data-gs-plan-label>Select</span>
+                  </article>
+                ))
+              }
+            </div>
+          </section>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="gs-panel border-b border-zinc-800/80 py-8 sm:py-10" data-gs-panel="3">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6">
-      <h2 class="text-xl font-semibold text-white">Step 3: Review your choices and purchase your setup</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-zinc-400">
-        Check your setup and hosting plan below. The one-time setup fee is the only charge at checkout today, and your monthly hosting starts at onboarding.
-      </p>
+        <aside class="gs-summary" data-gs-panel="3" aria-labelledby="gs-summary-heading" tabindex="-1">
+          <p class="gs-kicker gs-kicker-gold">Step 3</p>
+          <h2 id="gs-summary-heading" class="gs-summary-title">Review your choices and purchase your setup</h2>
 
-      <div class="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3 lg:items-stretch lg:gap-5">
-        {
-          SETUP.map((s) => {
-            const copy = SETUP_COPY[s.id];
-            return (
-              <article
-                class="gs-show-setup flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6"
-                data-show-setup={s.id}
-              >
-                <div class="flex items-baseline justify-between gap-3">
-                  <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Your setup</p>
-                  <button type="button" class={`${linkClass} bg-transparent p-0 text-[13px]`} data-goto="1">
-                    Edit setup
-                  </button>
+          <div class="gs-sum-rows">
+            {
+              SETUP.map((s) => (
+                <div class="gs-show-setup gs-sum-row" data-show-setup={s.id}>
+                  <div>
+                    <p class="gs-sum-label">Your setup</p>
+                    <p class="gs-sum-name">{s.name}</p>
+                    <p class="gs-sum-sub">{SETUP_COPY[s.id].kicker}</p>
+                  </div>
+                  <p class="gs-sum-amt text-gold">{money(s.price)}</p>
                 </div>
-                <h3 class="mt-2 text-[1.35rem] font-semibold text-white">{s.name}</h3>
-                <p class="mt-1 text-2xl font-semibold text-gold">
-                  {money(s.price)}
-                  <span class="text-sm font-medium text-zinc-500"> one-time</span>
-                </p>
-                <p class="mt-1 text-sm text-zinc-300">{copy.kicker}</p>
-                <p class="mt-3 text-[13.5px] leading-relaxed text-zinc-400">{copy.step3Mini}</p>
-              </article>
-            );
-          })
-        }
-        {
-          PLANS.map((plan) => (
-            <article
-              class:list={[
-                "gs-show-plan flex flex-col rounded-2xl border p-6",
-                plan.featured ? "border-gold/60 bg-gold/5" : "border-zinc-800 bg-zinc-950/50",
-              ]}
-              data-show-plan={plan.id}
-            >
-              <div class="flex items-baseline justify-between gap-3">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Your hosting plan</p>
-                <button type="button" class={`${linkClass} bg-transparent p-0 text-[13px]`} data-goto="2">
-                  Edit plan
-                </button>
+              ))
+            }
+            <div class="gs-sum-empty gs-sum-empty-setup gs-sum-row">
+              <div>
+                <p class="gs-sum-label">Your setup</p>
+                <p class="gs-sum-pending">Select Basic Setup or Retail Setup to continue.</p>
               </div>
-              <h3 class="mt-2 text-[1.35rem] font-semibold text-white">{plan.name}</h3>
-              <p class="mt-1 text-2xl font-semibold text-gold">
-                {money(plan.price)}
-                <span class="text-sm font-medium text-zinc-500">/mo</span>
-              </p>
-              <p class="mt-1 text-sm text-zinc-300">{GET_STARTED_HOOKS[plan.id]}</p>
-              {plan.featured ? <p class="mt-3 text-[13.5px] leading-relaxed text-zinc-400">Webmaster Included.</p> : null}
-            </article>
-          ))
-        }
-        {
-          SETUP.flatMap((s) =>
-            PLANS.map((plan) => (
-              <aside
-                class="gs-show-pair rounded-2xl border border-gold/40 bg-panel p-6"
-                data-show-setup={s.id}
-                data-show-plan={plan.id}
-                aria-label="Billing summary"
-              >
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Billing summary</p>
-                <h3 class="mt-2 text-lg font-semibold text-white">What you pay, and when</h3>
-                <dl class="mt-3.5 grid grid-cols-[1fr_auto] gap-x-3 gap-y-2.5 text-sm">
-                  <dt class="text-zinc-300">
-                    {s.name}
-                    <small class="mt-0.5 block text-[12.5px] text-zinc-500">One-time, paid today through Stripe</small>
-                  </dt>
-                  <dd class="m-0 whitespace-nowrap text-right font-semibold text-gold">{money(s.price)}</dd>
-                  <div class="col-span-2 h-px bg-zinc-800"></div>
-                  <dt class="text-zinc-300">
-                    {plan.name} hosting
-                    <small class="mt-0.5 block text-[12.5px] text-zinc-500">
-                      Starts at onboarding, billed monthly, zero annual lock-in
-                    </small>
-                  </dt>
-                  <dd class="m-0 whitespace-nowrap text-right font-semibold text-white">{money(plan.price)}/mo</dd>
-                </dl>
+            </div>
+            {
+              PLANS.map((plan) => (
+                <div class="gs-show-plan gs-sum-row" data-show-plan={plan.id}>
+                  <div>
+                    <p class="gs-sum-label">Your hosting plan</p>
+                    <p class="gs-sum-name">{plan.name}</p>
+                    <p class="gs-sum-sub">{GET_STARTED_HOOKS[plan.id]}</p>
+                  </div>
+                  <p class="gs-sum-amt">{money(plan.price)}/mo</p>
+                </div>
+              ))
+            }
+            <div class="gs-sum-empty gs-sum-empty-plan gs-sum-row">
+              <div>
+                <p class="gs-sum-label">Your hosting plan</p>
+                <p class="gs-sum-pending">Select a hosting plan to continue.</p>
+              </div>
+            </div>
+          </div>
+
+          <dl class="gs-totals">
+            <div class="gs-total">
+              <dt>
+                Due today
+                <small>One-time, paid today through Stripe</small>
+              </dt>
+              <dd data-gs-due>None selected</dd>
+            </div>
+            <div class="gs-total">
+              <dt>
+                Monthly at onboarding
+                <small>Starts at onboarding, billed monthly, zero annual lock-in</small>
+              </dt>
+              <dd data-gs-monthly>None selected</dd>
+            </div>
+          </dl>
+
+          <div class="gs-cta-wrap">
+            {
+              SETUP.map((s) => (
                 <a
                   href={LINKS[s.checkoutKey]}
-                  class={`${btnPlan} mt-4 w-full`}
+                  class={`${btnPlan} gs-cta`}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-stripe-cta
+                  data-cta-setup={s.id}
                 >
                   Purchase {s.name} ({money(s.price)})
                 </a>
-                <p class="mt-2.5 text-[12.5px] leading-relaxed text-zinc-400">
+              ))
+            }
+            <span class={`${btnPlan} gs-cta gs-cta-wait`} aria-disabled="true" data-gs-cta-wait>
+              Continue to Summary →
+            </span>
+          </div>
+          <p class="gs-cta-note">
+            The one-time setup fee is the only charge at checkout today, and your monthly hosting starts at onboarding.
+          </p>
+          {
+            SETUP.flatMap((s) =>
+              PLANS.map((plan) => (
+                <p class="gs-show-pair gs-cta-note" data-show-setup={s.id} data-show-plan={plan.id}>
                   Opens Stripe checkout in a new tab for the one-time setup fee only. Your {money(plan.price)}/mo hosting plan starts at onboarding, billed monthly with zero annual lock-in.
                 </p>
-                <p class="mt-2.5 text-[13px] text-zinc-400">
-                  Have questions first?{" "}
-                  <a href={contactHref} class={linkClass}>
-                    Talk to Coriolis
-                  </a>
-                </p>
-                <a class={`${linkClass} mt-3 inline-block text-[13px]`} href="#included">
-                  View full breakdown below ↓
-                </a>
-              </aside>
-            )),
-          )
-        }
+              )),
+            )
+          }
+          <div class="gs-sum-foot">
+            <p class="text-[13px] text-zinc-400">
+              Have questions first?{" "}
+              <a href={contactHref} class={linkClass}>Talk to Coriolis</a>
+            </p>
+            <a class={`${linkClass} gs-breakdown-link text-[13px]`} href="#included">View full breakdown below ↓</a>
+          </div>
+          <p class="sr-only" id="gs-setup-status" data-gs-setup-status aria-live="polite">Select Basic Setup or Retail Setup to continue.</p>
+          <p class="sr-only" id="gs-plan-status" data-gs-plan-status aria-live="polite">Select a hosting plan to continue.</p>
+        </aside>
       </div>
+    </div>
+  </section>
 
+  <section class="gs-breakdown border-b border-zinc-800/80 py-8 sm:py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <aside
-        class="gs-hint mt-4 flex items-start gap-3.5 rounded-xl border border-gold/50 bg-gold/5 px-4 py-4 sm:px-5"
+        class="gs-hint flex items-start gap-3.5 rounded-xl border border-gold/50 bg-gold/5 px-4 py-4 sm:px-5"
         data-gs-hint
       >
         <span
@@ -373,7 +321,7 @@ const contactHref = withBase("/contact");
         </div>
       </aside>
 
-      <div class="mt-9 grid grid-cols-1 items-start gap-4 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] min-[900px]:gap-5" id="included">
+      <div class="grid grid-cols-1 items-start gap-4 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] min-[900px]:gap-5" id="included">
         <div id="setup" class="contents">
         <article class="gs-incl-setup rounded-2xl border border-zinc-800 bg-zinc-950/50 p-6" data-show-setup="basic">
           <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">Setup package</p>
@@ -457,6 +405,13 @@ const contactHref = withBase("/contact");
           ))
         }
       </div>
+      <p class="gs-incl-empty text-sm leading-relaxed text-zinc-400">
+        Both setups are one-time fees, and either one pairs with any of the five hosting plans. The full itemized list for each setup shows on the summary step.
+      </p>
+      <div class="mt-5 rounded-xl border border-zinc-800/80 bg-panel/50 px-4 py-3.5 text-sm leading-relaxed text-zinc-400 sm:px-5">
+        <p>Either setup pairs with any hosting plan, so you can start with Basic Setup and still choose FFL Accelerator, or pick Retail Setup with Minute Man.</p>
+        <p class="mt-1">Your finished site and your customer list stay yours.</p>
+      </div>
     </div>
   </section>
 </div>
@@ -494,16 +449,23 @@ const contactHref = withBase("/contact");
       return { step: step as Step, setup: setup as SetupId | null, plan: plan as PlanId | null };
     };
 
+    const progressStep = (state: { setup: SetupId | null; plan: PlanId | null }): Step => {
+      if (state.setup && state.plan) return 3;
+      if (state.setup) return 2;
+      return 1;
+    };
+
     const hrefFor = (state: { step: Step; setup: SetupId | null; plan: PlanId | null }) => {
       const q = new URLSearchParams();
       q.set("step", String(state.step));
       if (state.setup) q.set("setup", state.setup);
       if (state.plan) q.set("plan", state.plan);
-      return `${location.pathname}?${q.toString()}`;
+      return location.pathname + "?" + q.toString();
     };
 
     const apply = (state: { step: Step; setup: SetupId | null; plan: PlanId | null }) => {
-      root.setAttribute("data-step", String(state.step));
+      const step = progressStep(state);
+      root.setAttribute("data-step", String(step));
       root.setAttribute("data-setup", state.setup ?? "");
       root.setAttribute("data-plan", state.plan ?? "");
 
@@ -513,7 +475,7 @@ const contactHref = withBase("/contact");
         card.classList.toggle("is-selected", on);
         const btn = card.querySelector<HTMLButtonElement>(".gs-select-setup");
         if (btn) {
-          btn.textContent = on ? "Selected" : `Select ${SETUP_META[card.dataset.setup as SetupId].name}`;
+          btn.textContent = on ? "Selected" : "Select " + SETUP_META[card.dataset.setup as SetupId].name;
           btn.classList.toggle("is-selected-btn", on);
         }
       });
@@ -526,80 +488,81 @@ const contactHref = withBase("/contact");
         if (label) label.textContent = on ? "Selected" : "Select";
       });
 
+      const due = root.querySelector("[data-gs-due]");
+      const monthly = root.querySelector("[data-gs-monthly]");
+      if (due) due.textContent = state.setup ? SETUP_META[state.setup].price : "None selected";
+      if (monthly) monthly.textContent = state.plan ? PLAN_META[state.plan].price + "/mo" : "None selected";
+
+      root.querySelectorAll<HTMLAnchorElement>("[data-cta-setup]").forEach((cta) => {
+        const ready = !!state.setup && !!state.plan && cta.dataset.ctaSetup === state.setup;
+        cta.classList.toggle("is-on", ready);
+        if (ready) cta.removeAttribute("tabindex");
+        else cta.setAttribute("tabindex", "-1");
+      });
+      const wait = root.querySelector<HTMLElement>("[data-gs-cta-wait]");
+      if (wait) wait.hidden = !!(state.setup && state.plan);
+
       const setupStatus = root.querySelector("[data-gs-setup-status]");
       const planStatus = root.querySelector("[data-gs-plan-status]");
-      const continueHost = root.querySelector<HTMLButtonElement>("[data-next='2']");
-      const continueSum = root.querySelector<HTMLButtonElement>("[data-next='3']");
       if (setupStatus) {
         setupStatus.innerHTML = state.setup
-          ? `Selected: <b class="font-semibold text-white">${SETUP_META[state.setup].name}</b> <span class="font-semibold text-gold">${SETUP_META[state.setup].price} one-time</span>`
+          ? 'Selected: <b class="font-semibold text-white">' + SETUP_META[state.setup].name + '</b> <span class="font-semibold text-gold">' + SETUP_META[state.setup].price + " one-time</span>"
           : "Select Basic Setup or Retail Setup to continue.";
       }
       if (planStatus) {
         const setupBit = state.setup
-          ? `${SETUP_META[state.setup].name} <span class="font-semibold text-gold">${SETUP_META[state.setup].price}</span>`
+          ? SETUP_META[state.setup].name + ' <span class="font-semibold text-gold">' + SETUP_META[state.setup].price + "</span>"
           : "No setup chosen";
         const planBit = state.plan
-          ? ` + ${PLAN_META[state.plan].name} <span class="font-semibold text-gold">${PLAN_META[state.plan].price}/mo</span>`
+          ? " + " + PLAN_META[state.plan].name + ' <span class="font-semibold text-gold">' + PLAN_META[state.plan].price + "/mo</span>"
           : "";
         planStatus.innerHTML = state.plan
-          ? `Your choices: ${setupBit}${planBit}`
-          : `Your choices: ${setupBit}. Select a hosting plan to continue.`;
+          ? "Your choices: " + setupBit + planBit
+          : "Your choices: " + setupBit + ". Select a hosting plan to continue.";
       }
-      if (continueHost) continueHost.disabled = !state.setup;
-      if (continueSum) continueSum.disabled = !(state.setup && state.plan);
 
       root.querySelectorAll<HTMLElement>("[data-gs-progress]").forEach((item) => {
         const n = Number(item.dataset.gsProgress) as Step;
         const btn = item.querySelector<HTMLButtonElement>(".gs-step-btn");
         const num = item.querySelector(".gs-num");
         const pick = item.querySelector("[data-gs-pick]");
-        const done =
-          n < state.step ||
-          (n === 1 && !!state.setup && state.step > 1) ||
-          (n === 2 && !!state.plan && state.step > 2);
-        const now = n === state.step;
+        const done = (n === 1 && !!state.setup) || (n === 2 && !!state.plan) || (n === 3 && !!state.setup && !!state.plan);
+        const now = n === step;
         item.classList.toggle("is-now", now);
         item.classList.toggle("is-done", done && !now);
-        const can = n < state.step || (n === 2 && !!state.setup) || (n === 3 && !!state.setup && !!state.plan);
         if (btn) {
-          btn.disabled = !can;
-          btn.classList.toggle("can-jump", can && !now);
+          btn.disabled = false;
+          btn.classList.add("can-jump");
           if (now) btn.setAttribute("aria-current", "step");
           else btn.removeAttribute("aria-current");
         }
         if (num) num.textContent = done && !now ? "✓" : String(n);
-        if (pick && n === 1) {
-          pick.innerHTML =
-            state.setup && state.step > 1
-              ? `${SETUP_META[state.setup].name} <b>${SETUP_META[state.setup].price}</b>`
-              : "&nbsp;";
-        }
-        if (pick && n === 2) {
-          pick.innerHTML =
-            state.plan && state.step > 2
-              ? `${PLAN_META[state.plan].name} <b>${PLAN_META[state.plan].price}/mo</b>`
-              : "&nbsp;";
-        }
+        if (pick && n === 1) pick.textContent = state.setup ? SETUP_META[state.setup].name + " " + SETUP_META[state.setup].price : "";
+        if (pick && n === 2) pick.textContent = state.plan ? PLAN_META[state.plan].name + " " + PLAN_META[state.plan].price + "/mo" : "";
       });
     };
 
     const go = (next: { step: Step; setup: SetupId | null; plan: PlanId | null }, mode: "push" | "replace" = "push") => {
-      if (next.step === 2 && !next.setup) return;
-      if (next.step === 3 && (!next.setup || !next.plan)) return;
-      const url = hrefFor(next);
-      if (mode === "push") history.pushState(next, "", url);
-      else history.replaceState(next, "", url);
-      apply(next);
-      window.scrollTo(0, 0);
+      const state = { ...next, step: progressStep(next) };
+      const url = hrefFor(state);
+      const y = window.scrollY;
+      if (mode === "push") history.pushState(state, "", url);
+      else history.replaceState(state, "", url);
+      apply(state);
+      if (window.scrollY !== y) window.scrollTo(0, y);
     };
 
     apply(read());
     const initial = read();
-    const current = `${location.pathname}${location.search}`;
-    const canonical = hrefFor(initial);
+    const current = location.pathname + location.search;
+    const canonical = hrefFor({ ...initial, step: progressStep(initial) });
     if (location.search && current !== canonical) history.replaceState(initial, "", canonical);
     else if (!location.search) history.replaceState(initial, "", location.pathname);
+
+    const focusTarget = (selector: string) => {
+      const el = root.querySelector<HTMLElement>(selector);
+      if (el) el.focus({ preventScroll: true });
+    };
 
     root.addEventListener("click", (event) => {
       const t = event.target as HTMLElement | null;
@@ -608,28 +571,25 @@ const contactHref = withBase("/contact");
       const state = read();
       const setupEl = t.closest<HTMLElement>("[data-setup][role='radio'], button.gs-select-setup");
       if (setupEl?.dataset.setup === "basic" || setupEl?.dataset.setup === "retail") {
-        go({ ...state, setup: setupEl.dataset.setup, step: state.step === 3 ? 3 : 1 });
+        go({ ...state, setup: setupEl.dataset.setup, step: state.step });
         return;
       }
       const planEl = t.closest<HTMLElement>("[data-plan][role='radio']");
       if (planEl && PLAN_IDS.includes(planEl.dataset.plan as PlanId)) {
         if (t.closest("details")) return;
-        go({ ...state, plan: planEl.dataset.plan as PlanId, step: 2 });
-        return;
-      }
-      const nextBtn = t.closest<HTMLElement>("[data-next]");
-      if (nextBtn) {
-        const step = Number(nextBtn.dataset.next) as Step;
-        go({ ...state, step });
+        go({ ...state, plan: planEl.dataset.plan as PlanId, step: state.step });
         return;
       }
       const gotoBtn = t.closest<HTMLElement>("[data-goto]");
       if (gotoBtn) {
-        go({ ...state, step: Number(gotoBtn.dataset.goto) as Step });
+        const step = Number(gotoBtn.dataset.goto) as Step;
+        if (step === 1) focusTarget("[data-setup][role='radio']");
+        else if (step === 2) focusTarget("[data-plan][role='radio']");
+        else focusTarget(".gs-summary");
         return;
       }
       if (t.closest("[data-switch-retail]")) {
-        go({ ...state, setup: "retail", step: 3 });
+        go({ ...state, setup: "retail", step: state.step });
       }
     });
 
@@ -643,16 +603,224 @@ const contactHref = withBase("/contact");
     });
 
     window.addEventListener("popstate", () => {
+      const y = window.scrollY;
       apply(read());
+      if (window.scrollY !== y) window.scrollTo(0, y);
     });
   }
 </script>
 
 <style>
-  .gs-panel { display: none; }
-  #gs-root[data-step="1"] [data-gs-panel="1"],
-  #gs-root[data-step="2"] [data-gs-panel="2"],
-  #gs-root[data-step="3"] [data-gs-panel="3"] { display: block; }
+  #gs-root { overflow-anchor: none; }
+  .gs-config { padding: 18px 0 22px; }
+  .gs-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 28px;
+  }
+  .gs-title { margin-top: 6px; font-size: 1.75rem; line-height: 1.15; }
+  .gs-trust { max-width: 34rem; font-size: 12.5px; line-height: 1.45; text-align: right; }
+  .gs-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gs-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 14px;
+    align-items: start;
+  }
+  .gs-choices { display: grid; gap: 12px; min-width: 0; }
+  .gs-block {
+    border: 1px solid #27272a;
+    background: #0c1422;
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .gs-block-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 8px;
+  }
+  .gs-block-title { font-size: 15px; font-weight: 600; color: #fff; }
+  .gs-block-note { font-size: 12px; color: #a1a1aa; text-align: right; }
+  .gs-setup-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .gs-setup-card,
+  .gs-plan-row {
+    position: relative;
+    cursor: pointer;
+    border: 1px solid #27272a;
+    background: rgba(9, 9, 11, 0.5);
+    border-radius: 12px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease, transform 160ms ease;
+  }
+  .gs-setup-card { display: flex; flex-direction: column; padding: 12px 12px 10px; }
+  .gs-setup-card:hover,
+  .gs-plan-row:hover { border-color: #52525b; transform: translateY(-1px); }
+  .gs-setup-card:focus-visible,
+  .gs-plan-row:focus-visible { outline: 2px solid #c8960c; outline-offset: 2px; }
+  .gs-kicker {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #71717a;
+  }
+  .gs-kicker-gold { color: #c8960c; }
+  .gs-setup-line, .gs-plan-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .gs-setup-line { margin-top: 2px; padding-right: 22px; }
+  .gs-card-name { font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.25; }
+  .gs-card-price { font-size: 1.15rem; font-weight: 600; color: #c8960c; white-space: nowrap; }
+  .gs-per { font-size: 12px; font-weight: 500; color: #71717a; }
+  .gs-card-desc { margin-top: 4px; font-size: 12.5px; line-height: 1.4; color: #d4d4d8; }
+  .gs-check {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    border: 1.5px solid #52525b;
+    background: transparent;
+  }
+  .gs-setup-card.is-selected .gs-check { border-color: #c8960c; background: #c8960c; }
+  .gs-setup-card.is-selected .gs-check::after,
+  .gs-plan-row.is-selected .gs-radio::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid #05080f;
+    border-bottom: 2px solid #05080f;
+    transform: rotate(-45deg);
+  }
+  .gs-setup-card.is-selected .gs-check::after { left: 4px; top: 5px; }
+  .gs-setup-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
+  .gs-setup-actions .gs-details { margin-top: 0; }
+  .gs-select-setup {
+    align-self: center;
+    margin-top: 0;
+    border: 1px solid #71717a;
+    background: transparent;
+    color: #f4f4f5;
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .gs-select-setup:hover { background: #27272a; }
+  .gs-select-setup.is-selected-btn { border-color: #8a6a0a; background: #c8960c; color: #05080f; }
+
+  .gs-plan-list { display: flex; flex-direction: column; gap: 6px; }
+  .gs-plan-row {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+  }
+  .gs-plan-row.is-featured { border-color: rgba(200, 150, 12, 0.6); background: rgba(200, 150, 12, 0.05); }
+  .gs-plan-sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 1px; }
+  .gs-plan-sub .gs-details { margin-top: 0; }
+  .gs-plan-hook { margin-top: 0; font-size: 12px; color: #a1a1aa; }
+  .gs-plan-row.is-featured .gs-plan-hook { color: #c8960c; }
+  .gs-plan-from { color: #71717a; }
+  .gs-badge {
+    border-radius: 9999px;
+    background: #c8960c;
+    color: #09090b;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 16px;
+    padding: 0 8px;
+  }
+  .gs-plan-price { text-align: right; }
+  .gs-pickbtn { font-size: 12.5px; font-weight: 600; color: #e4e4e7; min-width: 58px; text-align: right; }
+  .gs-radio {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    border-radius: 9999px;
+    border: 2px solid #52525b;
+    display: inline-flex;
+    flex: none;
+  }
+  .gs-plan-row.is-selected .gs-radio { border-color: #c8960c; background: #c8960c; }
+  .gs-plan-row.is-selected .gs-radio::after { left: 4px; top: 5px; }
+  .gs-plan-row.is-selected .gs-pickbtn { color: #c8960c; }
+
+  .gs-setup-card.is-selected,
+  .gs-plan-row.is-selected {
+    border-color: #c8960c;
+    box-shadow: 0 0 0 1px #c8960c, 0 0 28px #c8960c26;
+    background: #c8960c0a;
+  }
+
+  .gs-details { margin-top: 4px; }
+  .gs-details summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; }
+  .gs-details summary::-webkit-details-marker { display: none; }
+  .gs-details summary::before {
+    content: "";
+    width: 0;
+    height: 0;
+    border-left: 5px solid currentColor;
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+  }
+  .gs-details[open] summary::before { transform: rotate(90deg); }
+  .gs-details-title { margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; }
+  .gs-details-copy { margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: #d4d4d8; }
+  .gs-details .gs-plain { margin-top: 6px; font-size: 12.5px; color: #a1a1aa; }
+
+  .gs-summary {
+    border: 1px solid rgba(200, 150, 12, 0.4);
+    background: #121a2b;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+  }
+  .gs-summary:focus { outline: none; }
+  .gs-summary-title { margin-top: 4px; font-size: 1.05rem; font-weight: 600; color: #fff; line-height: 1.3; }
+  .gs-sum-rows { margin-top: 12px; display: grid; gap: 8px; }
+  .gs-sum-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1px solid #27272a;
+    background: rgba(9, 9, 11, 0.45);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .gs-sum-label { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #71717a; }
+  .gs-sum-name { margin-top: 2px; font-size: 15px; font-weight: 600; color: #fff; }
+  .gs-sum-sub { margin-top: 1px; font-size: 12px; color: #a1a1aa; }
+  .gs-sum-amt { font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .gs-sum-amt.text-gold { color: #c8960c; }
+  .gs-sum-pending { margin-top: 2px; font-size: 13px; color: #a1a1aa; }
+  .gs-totals { margin-top: 12px; display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid #27272a; }
+  .gs-total { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .gs-total dt { font-size: 13.5px; font-weight: 600; color: #fff; }
+  .gs-total small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; color: #71717a; }
+  .gs-total dd { margin: 0; font-size: 15px; font-weight: 600; color: #c8960c; white-space: nowrap; }
+  .gs-cta-wrap { margin-top: 14px; }
+  .gs-cta { width: 100%; }
+  .gs-cta[data-cta-setup] { display: none; }
+  .gs-cta-wait { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  #gs-root[data-setup="basic"]:not([data-plan=""]) .gs-cta[data-cta-setup="basic"],
+  #gs-root[data-setup="retail"]:not([data-plan=""]) .gs-cta[data-cta-setup="retail"] { display: inline-flex; }
+  #gs-root[data-setup="basic"]:not([data-plan=""]) .gs-cta-wait,
+  #gs-root[data-setup="retail"]:not([data-plan=""]) .gs-cta-wait { display: none; }
+  .gs-cta-note { margin-top: 8px; font-size: 12px; line-height: 1.45; color: #a1a1aa; }
+  .gs-sum-foot { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
 
   .gs-show-setup,
   .gs-show-plan,
@@ -661,12 +829,19 @@ const contactHref = withBase("/contact");
   .gs-incl-plan,
   .gs-hint { display: none; }
   #gs-root[data-setup="basic"] .gs-show-setup[data-show-setup="basic"],
-  #gs-root[data-setup="retail"] .gs-show-setup[data-show-setup="retail"],
+  #gs-root[data-setup="retail"] .gs-show-setup[data-show-setup="retail"] { display: flex; }
   #gs-root[data-plan="minute-man"] .gs-show-plan[data-show-plan="minute-man"],
   #gs-root[data-plan="militia"] .gs-show-plan[data-show-plan="militia"],
   #gs-root[data-plan="gun-runner"] .gs-show-plan[data-show-plan="gun-runner"],
   #gs-root[data-plan="warlord"] .gs-show-plan[data-show-plan="warlord"],
   #gs-root[data-plan="ffl-accelerator"] .gs-show-plan[data-show-plan="ffl-accelerator"] { display: flex; }
+  #gs-root[data-setup="basic"] .gs-sum-empty-setup,
+  #gs-root[data-setup="retail"] .gs-sum-empty-setup,
+  #gs-root[data-plan="minute-man"] .gs-sum-empty-plan,
+  #gs-root[data-plan="militia"] .gs-sum-empty-plan,
+  #gs-root[data-plan="gun-runner"] .gs-sum-empty-plan,
+  #gs-root[data-plan="warlord"] .gs-sum-empty-plan,
+  #gs-root[data-plan="ffl-accelerator"] .gs-sum-empty-plan { display: none; }
   #gs-root[data-setup="basic"] .gs-incl-setup[data-show-setup="basic"],
   #gs-root[data-setup="retail"] .gs-incl-setup[data-show-setup="retail"],
   #gs-root[data-plan="minute-man"] .gs-incl-plan[data-show-plan="minute-man"],
@@ -685,18 +860,10 @@ const contactHref = withBase("/contact");
   #gs-root[data-setup="retail"][data-plan="warlord"] .gs-show-pair[data-show-setup="retail"][data-show-plan="warlord"],
   #gs-root[data-setup="retail"][data-plan="ffl-accelerator"] .gs-show-pair[data-show-setup="retail"][data-show-plan="ffl-accelerator"] { display: block; }
   #gs-root[data-setup="basic"][data-plan="ffl-accelerator"] .gs-hint { display: flex; }
+  #gs-root:not([data-setup=""]) .gs-incl-empty,
+  #gs-root:not([data-plan=""]) .gs-incl-empty { display: none; }
+  .gs-hint { margin-bottom: 16px; }
 
-  .gs-setup-card.is-selected,
-  .gs-plan-row.is-selected {
-    border-color: #c8960c;
-    box-shadow: 0 0 0 1px #c8960c, 0 0 28px #c8960c26;
-  }
-  .gs-setup-card.is-selected { background: #c8960c0a; }
-  .gs-select-setup.is-selected-btn {
-    border-color: #8a6a0a;
-    background: #c8960c;
-    color: #05080f;
-  }
   .gs-plain { list-style: none; padding: 0; margin-left: 0; }
   .gs-plain li { position: relative; padding-left: 16px; line-height: 1.45; }
   .gs-plain li + li { margin-top: 6px; }
@@ -710,88 +877,108 @@ const contactHref = withBase("/contact");
     border-radius: 9999px;
     background: #71717a;
   }
-  .gs-details summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; }
-  .gs-details summary::-webkit-details-marker { display: none; }
-  .gs-details summary::before {
-    content: "";
-    width: 0;
-    height: 0;
-    border-left: 5px solid currentColor;
-    border-top: 4px solid transparent;
-    border-bottom: 4px solid transparent;
-  }
-  .gs-details[open] summary::before { transform: rotate(90deg); }
-  .gs-radio {
-    width: 22px;
-    height: 22px;
-    border-radius: 9999px;
-    border: 2px solid #52525b;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-  }
-  .gs-plan-row.is-selected .gs-radio { border-color: #c8960c; background: #c8960c; }
-  .gs-plan-row.is-selected .gs-radio::after {
-    content: "";
-    width: 9px;
-    height: 5px;
-    border-left: 2px solid #05080f;
-    border-bottom: 2px solid #05080f;
-    transform: rotate(-45deg) translate(1px, -1px);
-  }
-  .gs-plan-row.is-selected .gs-pickbtn { color: #c8960c; }
 
   .gs-step-btn {
     all: unset;
     box-sizing: border-box;
-    display: block;
-    width: 100%;
-    cursor: default;
-  }
-  .gs-step-btn.can-jump { cursor: pointer; }
-  .gs-bar { display: block; height: 4px; border-radius: 2px; background: #27272a; }
-  .gs-steps li.is-done .gs-bar,
-  .gs-steps li.is-now .gs-bar { background: #c8960c; }
-  .gs-lab {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #71717a;
+    width: 100%;
+    min-width: 0;
+    cursor: pointer;
+    border-top: 3px solid #27272a;
+    padding-top: 8px;
   }
+  .gs-steps li.is-done .gs-step-btn,
+  .gs-steps li.is-now .gs-step-btn { border-top-color: #c8960c; }
+  .gs-lab { font-size: 13px; font-weight: 600; color: #71717a; }
   .gs-steps li.is-done .gs-lab,
   .gs-steps li.is-now .gs-lab { color: #fff; }
   .gs-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border-radius: 9999px;
     border: 1px solid #3f3f46;
-    font-size: 12px;
+    font-size: 11px;
     color: #a1a1aa;
     flex: none;
   }
   .gs-steps li.is-now .gs-num { border-color: #c8960c; background: #c8960c; color: #05080f; }
   .gs-steps li.is-done .gs-num { border-color: #c8960c; color: #c8960c; }
   .gs-pick {
-    display: block;
-    margin-top: 3px;
-    padding-left: 30px;
-    font-size: 12.5px;
-    color: #a1a1aa;
+    min-width: 0;
+    font-size: 12px;
+    color: #c8960c;
+    font-weight: 600;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .gs-pick b { color: #c8960c; font-weight: 600; }
-  @media (max-width: 480px) {
-    .gs-lab { font-size: 13px; gap: 6px; }
-    .gs-pick { padding-left: 0; font-size: 11.5px; white-space: normal; }
+
+  @media (min-width: 720px) {
+    .gs-setup-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1024px) {
+    .gs-layout { grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr); gap: 16px; }
+    .gs-summary { position: sticky; top: 88px; }
+    .gs-title { font-size: 1.9rem; }
+  }
+  @media (min-width: 1024px) and (max-height: 780px) {
+    .gs-config { padding-top: 12px; padding-bottom: 14px; }
+    .gs-title { font-size: 1.65rem; }
+    .gs-steps { margin-top: 10px; }
+    .gs-layout { margin-top: 10px; }
+    .gs-card-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  }
+  @media (max-width: 719px) {
+    .gs-head { flex-direction: column; align-items: flex-start; }
+    .gs-trust { text-align: left; }
+    .gs-title { font-size: 1.6rem; }
+    .gs-block-head { flex-direction: column; align-items: flex-start; }
+    .gs-block-note { text-align: left; }
+    .gs-plan-row { grid-template-columns: 22px minmax(0, 1fr) auto; }
+    .gs-pickbtn { display: none; }
+    .gs-pick { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gs-setup-card, .gs-plan-row { transition: none; }
+    .gs-setup-card:hover, .gs-plan-row:hover { transform: none; }
   }
 
+  @media (min-width: 1024px) and (max-height: 800px) {
+    .gs-config { padding-top: 8px; padding-bottom: 10px; }
+    .gs-steps { margin-top: 6px; }
+    .gs-step-btn { padding-top: 6px; }
+    .gs-layout { margin-top: 8px; }
+    .gs-choices { gap: 8px; }
+    .gs-block { padding: 8px 10px; }
+    .gs-block-head { margin-bottom: 6px; }
+    .gs-setup-card { padding: 8px 10px 8px; }
+    .gs-setup-actions { margin-top: 4px; }
+    .gs-plan-list { gap: 4px; }
+    .gs-plan-row { padding-top: 4px; padding-bottom: 4px; }
+    .gs-summary { padding: 10px 12px; }
+    .gs-sum-rows { margin-top: 8px; gap: 6px; }
+    .gs-sum-row { padding: 7px 10px; }
+    .gs-totals { margin-top: 8px; padding-top: 8px; gap: 6px; }
+    .gs-cta-wrap { margin-top: 8px; }
+    .gs-cta { padding-top: 9px; padding-bottom: 9px; }
+    .gs-cta-note { margin-top: 6px; }
+    .gs-sum-foot { margin-top: 6px; }
+  }
+
+  #gs-root[data-setup="basic"][data-plan="minute-man"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="basic"][data-plan="militia"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="basic"][data-plan="gun-runner"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="basic"][data-plan="warlord"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="basic"][data-plan="ffl-accelerator"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="retail"][data-plan="minute-man"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="retail"][data-plan="militia"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="retail"][data-plan="gun-runner"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="retail"][data-plan="warlord"] .gs-cta-note:not(.gs-show-pair),
+  #gs-root[data-setup="retail"][data-plan="ffl-accelerator"] .gs-cta-note:not(.gs-show-pair) { display: none; }
 </style>
