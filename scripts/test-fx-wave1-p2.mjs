@@ -130,7 +130,7 @@ if (fs.existsSync(dist)) {
   assert.match(bestHtml, /href="\/leave-ammoready"/);
   assert.match(bestHtml, /href="\/leave-gearfire"/);
   assert.match(bestHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
-  assert.match(bestHtml, /href="\/contact\?offer=teardown"/);
+  assert.match(bestHtml, /href="\/contact\?offer=ecommerce-audit"/);
   assert.match(bestHtml, /Get my free ecommerce audit/);
   assert.doesNotMatch(bestHtml, /href="\/(?:ffl-cockpit|firearms-dropshipping|ammoready-alternative|gearfire-alternative|coreware-alternative|bigcommerce-alternative)\?[^"]*utm_/);
 
@@ -144,7 +144,7 @@ if (fs.existsSync(dist)) {
   assert.match(seoHtml, /href="\/ffl-cockpit"/);
   assert.match(seoHtml, /href="\/firearms-dropshipping"/);
   assert.match(seoHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
-  assert.match(seoHtml, /href="\/contact\?offer=teardown"/);
+  assert.match(seoHtml, /href="\/contact\?offer=ecommerce-audit"/);
   assert.doesNotMatch(seoHtml, /href="\/(?:ffl-cockpit|firearms-dropshipping|ammoready-alternative|gearfire-alternative|coreware-alternative|bigcommerce-alternative)\?[^"]*utm_/);
   ok("built HTML and JSON-LD carry P2 copy, owner links, teardown, and scrub");
 }

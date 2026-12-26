@@ -1,0 +1,73 @@
+---
+/**
+ * SHOT Show Wave 0+1: Unified Suite Value Matrix.
+ * Copy: Brandy, /workspace/campaigns/shot-show-2027-readiness/copy-5site-polish.md section 1, verbatim.
+ * Placement: below the five plan cards on /website-plans.
+ */
+import { btnPlan, linkClass } from "../lib/links";
+import { withBase } from "../lib/base";
+
+const rows = [
+  ["Managed WooCommerce hosting on WP Engine, on a domain you control", "Included, with a webmaster", "Included, with updates, backups, and our team running the site", "Priced inside each monthly plan, from Minute Man at $169/mo"],
+  ["21 wholesale distributor catalogs through FFL Cockpit, with FFL Checkout", "Included", "Included", "Included from Militia ($269/mo) up"],
+  ["Managed POS integration with AIM, MicroBiz, Rapid Gun Systems, Trident 1, or any POS that works with WooCommerce", "Included at no added cost", "Included at no added cost", "Starts with Warlord ($469/mo)"],
+  ["FFL Firewall, the $79/month version", "Not included", "Included at no added cost", "$79/mo on FFLFirewall.com"],
+  ["GunSearchEngine.com Pro", "Not included", "Included free", "$99/month"],
+  ["Managed email marketing (Welcome, Back In Stock, Browse Abandonment, Thank You for Purchase, Abandoned Cart)", "Not included", "Included", "Retail Setup ($2,500 one-time) builds the email setup"],
+  ["Email capture on your site", "Included with Basic Setup or Retail Setup", "Included with Basic Setup or Retail Setup", "Basic Setup ($500 one-time) includes email capture"],
+  ["Up to 2 hours a month of other tech work", "Not included", "Included", "$250 value at $125/hour"],
+  ["FFL Messenger shop-to-shop messaging and transfer tickets", "Free for every licensed FFL", "Free for every licensed FFL", "Free; Pro for your team is $29/mo for up to 5 seats, then $5/seat"],
+] as const;
+const cols = ["Warlord ($469/mo)", "FFL Accelerator ($569/mo)", "Buying it separately"] as const;
+---
+
+<section class="border-b border-zinc-800/80 py-12" id="included-in-your-plan" aria-labelledby="suite-matrix-heading">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold">Included in your plan</p>
+    <h2 id="suite-matrix-heading" class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl">What FFL Accelerator and Warlord Include, Next to Buying Each Piece Separately</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400">FFL Accelerator runs $569 a month and puts our team on your ecommerce, and Warlord runs $469 a month with your counter POS connected. The table shows what a brick-and-mortar gun store gets on each plan, next to the price of each piece when it is sold on its own.</p>
+
+    <div class="mt-8 hidden overflow-hidden rounded-xl border border-zinc-800 md:block">
+      <table class="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr class="bg-zinc-900/70">
+            <th scope="col" class="px-4 py-3 font-semibold text-zinc-300">What your store gets</th>
+            {cols.map((c) => <th scope="col" class="px-4 py-3 font-semibold text-gold">{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class="border-t border-zinc-800 align-top">
+              <th scope="row" class="px-4 py-3 font-medium text-zinc-100">{r[0]}</th>
+              <td class="px-4 py-3 text-zinc-300">{r[1]}</td>
+              <td class="px-4 py-3 text-zinc-300">{r[2]}</td>
+              <td class="px-4 py-3 text-zinc-400">{r[3]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <ul class="mt-8 grid gap-4 md:hidden">
+      {rows.map((r) => (
+        <li class="rounded-xl border border-zinc-800 bg-zinc-900/40 p-4">
+          <p class="text-sm font-semibold text-zinc-100">{r[0]}</p>
+          <dl class="mt-3 grid gap-2 text-sm">
+            {cols.map((c, i) => (
+              <div class="flex flex-col gap-0.5">
+                <dt class="text-xs font-semibold uppercase tracking-[0.08em] text-gold">{c}</dt>
+                <dd class="text-zinc-300">{r[i + 1]}</dd>
+              </div>
+            ))}
+          </dl>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-6 max-w-4xl text-sm leading-relaxed text-zinc-300">FFL Accelerator at $569 a month includes the $79/month version of FFL Firewall and GunSearchEngine.com Pro ($99/month) at no added cost, along with managed POS integration, 21 distributor catalogs, and managed email marketing, and every plan is billed monthly with zero annual lock-in.</p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <a href={withBase("get-started")} class={btnPlan}>Choose your setup and plan</a>
+      <a href={withBase("shot-show")} class={linkClass + " text-sm"}>See the SHOT Show promo</a>
+    </div>
+  </div>
+</section>

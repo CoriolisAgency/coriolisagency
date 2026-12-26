@@ -149,19 +149,19 @@ if (fs.existsSync(dist)) {
   assert.doesNotMatch(gearBody, /Demand Intelligence/, "Gearfire page body has no Demand Intelligence mention outside the shared contact topic list");
 
   const ecoHtml = fs.readFileSync(path.join(dist, "ecommerce/index.html"), "utf8");
-  assert.match(ecoHtml, /href="\/contact\?offer=teardown"/);
+  assert.match(ecoHtml, /href="\/contact\?offer=ecommerce-audit"/);
   assert.match(ecoHtml, /Get my free ecommerce audit/);
   assert.match(ecoHtml, /Want our team to run the store for you\? FFL Accelerator is our fully managed ecommerce plan/);
   assert.match(ecoHtml, /Brick-and-mortar gun stores need a valid FFL/);
 
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
-  assert.match(homeHtml, /href="\/contact\?offer=teardown"/);
+  assert.match(homeHtml, /href="\/contact\?offer=ecommerce-audit"/);
   assert.match(homeHtml, /Monthly hosting from \$169 to \$569, with zero annual contracts\./);
   assert.doesNotMatch(homeHtml, /fflaccelerator\.com\/\?[^"]*utm_/);
   assert.match(homeHtml, /independent brick-and-mortar gun shops/);
 
   const wpHtml = fs.readFileSync(path.join(dist, "website-plans/index.html"), "utf8");
-  assert.match(wpHtml, /href="\/contact\?offer=teardown"/);
+  assert.match(wpHtml, /href="\/contact\?offer=ecommerce-audit"/);
   assert.match(wpHtml, /See how FFL Accelerator works/);
   assert.match(wpHtml, /href="https:\/\/fflaccelerator\.com\/"/);
 

@@ -12,6 +12,7 @@ import HostingPlansSection from "../components/HostingPlansSection.astro";
 import SetupPackagesSection from "../components/SetupPackagesSection.astro";
 import TeardownOffer from "../components/TeardownOffer.astro";
 import FflaRunItBridge from "../components/FflaRunItBridge.astro";
+import SuiteValueMatrix from "../components/SuiteValueMatrix.astro";
 import { CANON_PATHS } from "../lib/site";
 ---
 
@@ -22,6 +23,7 @@ import { CANON_PATHS } from "../lib/site";
   ogImagePath={CANON_PATHS.rangeMckinney}
 >
   <HostingPlansSection headingTag="h1" />
+  <SuiteValueMatrix />
   <SetupPackagesSection />
   <TeardownOffer band />
   <FflaRunItBridge />

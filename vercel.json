@@ -61,6 +61,26 @@
   ],
   "redirects": [
     {
+      "source": "/shotshow",
+      "destination": "/shot-show",
+      "statusCode": 301
+    },
+    {
+      "source": "/shotshow/",
+      "destination": "/shot-show",
+      "statusCode": 301
+    },
+    {
+      "source": "/shot-show-2027",
+      "destination": "/shot-show",
+      "statusCode": 301
+    },
+    {
+      "source": "/shot-show-2027/",
+      "destination": "/shot-show",
+      "statusCode": 301
+    },
+    {
       "source": "/ffl-firewall/setup",
       "destination": "https://fflfirewall.com",
       "statusCode": 301

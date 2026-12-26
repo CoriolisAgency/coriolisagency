@@ -146,19 +146,20 @@ const promoFeatures = [
           <p class="shot-show-countdown__open" data-countdown-open hidden={!countdown.open}>Show Floor Open</p>
         </div>
         {
-          calendlyUrl ? (
+          (
             <p class="shot-show-banner__cta-wrap">
               <a
                 class="shot-show-banner__cta"
-                href={calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-shot-show-calendly
+                href={calendlyUrl || "#shot-show-contact"}
+                target={calendlyUrl ? "_blank" : undefined}
+                rel={calendlyUrl ? "noopener noreferrer" : undefined}
+                data-shot-show-calendly={calendlyUrl ? true : undefined}
+                data-shot-show-booth-request={calendlyUrl ? undefined : true}
               >
                 Book a 15-Minute Booth Appointment
               </a>
             </p>
-          ) : null
+          )
         }
         <p class="shot-show-banner__appt">
           Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific.
@@ -254,7 +255,7 @@ const promoFeatures = [
           </section>
         </div>
 
-        <section class="shot-show-form" aria-labelledby="shot-show-contact-heading" data-shot-show-lead>
+        <section class="shot-show-form" id="shot-show-contact" aria-labelledby="shot-show-contact-heading" data-shot-show-lead>
           <h2 id="shot-show-contact-heading">Talk to Coriolis</h2>
           <LeadForm site="coriolisagency" defaultPillar="Ecommerce" pillars={["Ecommerce"]} />
         </section>
@@ -284,6 +285,21 @@ const promoFeatures = [
         <p class="shot-show-promo__terms">
           Jan 1 to 31, 2027 · Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.
         </p>
+      </section>
+
+      {/* SHOT Show Wave 0+1: Brandy copy-5site-polish.md section 2, verbatim.
+          No promo checkout that waives setup exists yet, and /get-started checks out the paid
+          setup fee, so "Claim free setup" scrolls to the booth contact form instead of checkout. */}
+      <section class="shot-show-claim" aria-labelledby="shot-show-claim-heading" data-shot-show-claim>
+        <p class="shot-show-claim__eyebrow">SHOT Show 2027 Promo</p>
+        <h2 id="shot-show-claim-heading">Get Free Setup With a 12-Month Subscription, January 1 to 31, 2027</h2>
+        <p class="shot-show-claim__sub">From January 1 to 31, 2027, a 12-month subscription gets you free setup: Basic Setup ($500) on Gun Runner ($369/mo) or Warlord ($469/mo), or Retail Setup ($2,500) on FFL Accelerator ($569/mo).</p>
+        <div class="shot-show-claim__actions">
+          <a class="shot-show-claim__primary" href="#shot-show-contact" data-shot-show-claim-cta>Claim free setup</a>
+          <a class="shot-show-claim__secondary" href="#shot-show-contact" data-shot-show-booth-request>Book a 15-minute booth demo at Booth 75223</a>
+          <a class="shot-show-claim__link" href={withBase("get-started")}>Start with Get Started</a>
+        </div>
+        <p class="shot-show-claim__terms">Jan 1 to 31, 2027. Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.</p>
       </section>
     </div>
   </div>
@@ -740,6 +756,93 @@ const promoFeatures = [
 
     .shot-show-partners__grid img.is-tall {
       height: 3.55rem;
+    }
+  }
+  .shot-show-form {
+    scroll-margin-top: 6rem;
+  }
+
+  .shot-show-claim {
+    margin-top: 1.6rem;
+    padding: 1.7rem 1.4rem 1.6rem;
+    border: 1px solid rgba(242, 193, 78, 0.35);
+    border-radius: 1rem;
+    background: #162544;
+  }
+
+  .shot-show-claim__eyebrow {
+    margin: 0;
+    color: #f2c14e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .shot-show-claim h2 {
+    margin: 0.6rem 0 0;
+    color: #ffffff;
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .shot-show-claim__sub {
+    margin: 0.9rem 0 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .shot-show-claim__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.1rem;
+    margin-top: 1.3rem;
+  }
+
+  .shot-show-claim__primary,
+  .shot-show-claim__secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1.1rem;
+    border-radius: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .shot-show-claim__primary {
+    border: 1px solid #f2c14e;
+    background: #f2c14e;
+    color: #0e1b33;
+  }
+
+  .shot-show-claim__secondary {
+    border: 1px solid rgba(242, 193, 78, 0.7);
+    background: transparent;
+    color: #f2c14e;
+  }
+
+  .shot-show-claim__link {
+    color: #ffffff;
+    font-size: 0.92rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .shot-show-claim__terms {
+    margin: 1.2rem 0 0;
+    color: #cbd5e1;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 639px) {
+    .shot-show-claim__primary,
+    .shot-show-claim__secondary {
+      width: 100%;
     }
   }
 </style>
