@@ -84,6 +84,12 @@ assert.match(flow, /data-switch-retail/);
 assert.match(flow, /About email with this pairing/);
 assert.match(flow, /history\.pushState/);
 assert.match(flow, /popstate/);
+assert.doesNotMatch(flow, /scrollTo\(0,\s*0\)/, "selecting a plan must not scroll the page to the top");
+assert.doesNotMatch(flow, /scrollIntoView/, "selecting a plan must not scroll an element into view");
+assert.match(flow, /class="gs-layout"/, "setup, hosting, and summary share one configurator layout");
+assert.match(flow, /Due today/, "summary shows Due today");
+assert.match(flow, /Monthly at onboarding/, "summary shows Monthly at onboarding");
+assert.match(flow, /data-cta-setup/, "summary checkout buttons stay tied to the selected setup");
 assert.doesNotMatch(flow, /ecommerce audit|teardown/i, "no ecommerce audit or teardown on /get-started");
 ok("approved labels, nowrap, items-start, hint, and history wiring");
 
