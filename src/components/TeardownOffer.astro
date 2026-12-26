@@ -5,7 +5,7 @@
  *
  * FX-08 / FX-09 / FX-11: variant="switcher" uses the switcher CTA copy and
  * the secondary "We'll move your store" link.
- * FX-13: band links the hub CTA to /contact?offer=teardown (no in-page form).
+ * FX-13: band links the hub CTA to /contact?offer=ecommerce-audit (no in-page form).
  */
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
 import TeardownLeadScript from "./TeardownLeadScript.astro";
@@ -26,14 +26,14 @@ import {
 
 interface Props {
   variant?: "default" | "switcher";
-  /** Hub CTA band: button goes to /contact?offer=teardown, no in-page form. */
+  /** Hub CTA band: button goes to /contact?offer=ecommerce-audit, no in-page form. */
   band?: boolean;
 }
 
 const { variant = "default", band = false } = Astro.props;
 const switcher = variant === "switcher";
 const ctaText = switcher ? TEARDOWN_SWITCHER_CTA_TEXT : TEARDOWN_CTA_TEXT;
-const buttonHref = band ? `${withBase("contact")}?offer=teardown` : "#teardown";
+const buttonHref = band ? `${withBase("contact")}?offer=ecommerce-audit` : "#teardown";
 ---
 
 <section class="border-t border-zinc-800/80 py-12">

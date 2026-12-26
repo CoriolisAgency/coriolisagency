@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import gseLinks from "./src/integrations/gse-links.mjs";
+import leadFormPlates from "./src/integrations/lead-form-plates.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -68,6 +69,7 @@ export default defineConfig({
   },
   integrations: [
     gseLinks(),
+    leadFormPlates(),
     sitemap({
       // Keep out: preview/legacy pages and the noindex list pages.
       filter: (page) => {

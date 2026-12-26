@@ -52,7 +52,8 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
       <script is:inline>
         (function () {
           var params = new URLSearchParams(location.search);
-          if (params.get("offer") === "teardown") {
+          var offerParam = params.get("offer");
+          if (offerParam === "ecommerce-audit" || offerParam === "teardown") {
             var block = document.querySelector("[data-teardown-offer]");
             if (block) block.hidden = false;
           }

@@ -43,7 +43,8 @@ const ecommerceHref = withBase("ecommerce");
 >
   (function () {
     var params = new URLSearchParams(location.search);
-    var fromQuery = params.get("offer") === offer;
+    var offerParam = params.get("offer");
+    var fromQuery = offerParam === offer || offerParam === "ecommerce-audit";
     if (!always && !fromQuery) return;
 
     function setLabel(form, name, text) {

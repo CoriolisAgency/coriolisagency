@@ -4,6 +4,9 @@
  */
 
 export const TEARDOWN_OFFER = "teardown";
+/** Public link param since SHOT Show Wave 0+1. Legacy ?offer=teardown links still open the audit form. */
+export const TEARDOWN_OFFER_PARAM = "ecommerce-audit";
+export const TEARDOWN_OFFER_PARAMS = [TEARDOWN_OFFER_PARAM, TEARDOWN_OFFER] as const;
 export const TEARDOWN_TAG = "offer=teardown";
 export const TEARDOWN_MESSAGE =
   "Free 10-Minute FFL Store Speed & Bot Ecommerce Audit request.";
@@ -27,7 +30,7 @@ export const TEARDOWN_SWITCHER_CTA_TEXT =
 
 export const TEARDOWN_SWITCHER_SECONDARY = "We'll move your store. Talk to Coriolis.";
 
-export const TEARDOWN_CONTACT_HREF = "/contact?offer=teardown";
+export const TEARDOWN_CONTACT_HREF = "/contact?offer=ecommerce-audit";
 
 /** FX-13 "run it for me" bridge. Clean B2B link, no UTM. */
 export const FFLA_RUN_IT_HEADING = "Want us to run it for you?";
