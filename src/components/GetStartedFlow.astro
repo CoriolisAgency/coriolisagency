@@ -14,6 +14,8 @@ import {
 } from "../lib/get-started";
 import { withBase } from "../lib/base";
 import { md } from "../lib/md";
+import GetStartedShotPromo from "./GetStartedShotPromo.astro";
+import GetStartedShotPromoForm from "./GetStartedShotPromoForm.astro";
 
 const basic = SETUP[0]!;
 const retail = SETUP[1]!;
@@ -39,8 +41,11 @@ const contactHref = withBase("/contact");
       root.setAttribute("data-step", String(step));
       root.setAttribute("data-setup", setup);
       root.setAttribute("data-plan", plan);
+      if (q.get("promo") === "shot-show") root.setAttribute("data-promo", "shot-show");
     })();
   </script>
+
+  <GetStartedShotPromo />
 
   <section class="gs-config border-b border-zinc-800/80">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
@@ -240,14 +245,14 @@ const contactHref = withBase("/contact");
             <div class="gs-total">
               <dt>
                 Due today
-                <small>One-time, paid today through Stripe</small>
+                <small data-gs-due-note>One-time, paid today through Stripe</small>
               </dt>
               <dd data-gs-due>None selected</dd>
             </div>
             <div class="gs-total">
               <dt>
                 Monthly at onboarding
-                <small>Starts at onboarding, billed monthly, zero annual lock-in</small>
+                <small data-gs-monthly-note>Starts at onboarding, billed monthly, zero annual lock-in</small>
               </dt>
               <dd data-gs-monthly>None selected</dd>
             </div>
@@ -268,6 +273,7 @@ const contactHref = withBase("/contact");
                 </a>
               ))
             }
+            <GetStartedShotPromoForm />
             <span class={`${btnPlan} gs-cta gs-cta-wait`} aria-disabled="true" data-gs-cta-wait>
               Continue to Summary →
             </span>
@@ -455,11 +461,19 @@ const contactHref = withBase("/contact");
       return 1;
     };
 
+    const GS_KEEP_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "pos_register", "pos", "entry_door"];
+
     const hrefFor = (state: { step: Step; setup: SetupId | null; plan: PlanId | null }) => {
       const q = new URLSearchParams();
       q.set("step", String(state.step));
       if (state.setup) q.set("setup", state.setup);
       if (state.plan) q.set("plan", state.plan);
+      const live = new URLSearchParams(location.search);
+      if (live.get("promo") === "shot-show") q.set("promo", "shot-show");
+      for (const key of GS_KEEP_PARAMS) {
+        const v = live.get(key);
+        if (v && !q.has(key)) q.set(key, v);
+      }
       return location.pathname + "?" + q.toString();
     };
 
@@ -490,8 +504,39 @@ const contactHref = withBase("/contact");
 
       const due = root.querySelector("[data-gs-due]");
       const monthly = root.querySelector("[data-gs-monthly]");
-      if (due) due.textContent = state.setup ? SETUP_META[state.setup].price : "None selected";
+      const promoOn = root.getAttribute("data-promo") === "shot-show";
+      const promoEligible =
+        promoOn &&
+        ((state.setup === "basic" && (state.plan === "gun-runner" || state.plan === "warlord")) ||
+          (state.setup === "retail" && state.plan === "ffl-accelerator"));
+      root.setAttribute("data-promo-eligible", promoEligible ? "yes" : "no");
+      const promoBanner = root.querySelector<HTMLElement>("[data-gs-shot-promo]");
+      if (promoBanner) promoBanner.hidden = !promoOn;
+      const promoForm = root.querySelector<HTMLElement>("[data-gs-shot-promo-form]");
+      if (promoForm) promoForm.hidden = !promoEligible;
+      const promoNote = root.querySelector<HTMLElement>("[data-gs-shot-promo-note]");
+      if (promoNote) promoNote.hidden = !(promoOn && !!state.setup && !!state.plan && !promoEligible);
+      if (due) {
+        due.textContent = promoEligible ? "$0" : state.setup ? SETUP_META[state.setup].price : "None selected";
+      }
       if (monthly) monthly.textContent = state.plan ? PLAN_META[state.plan].price + "/mo" : "None selected";
+      const dueNote = root.querySelector("[data-gs-due-note]");
+      if (dueNote) {
+        dueNote.textContent = promoEligible
+          ? "SHOT Show setup waiver applied"
+          : promoOn
+            ? "One-time setup fee, paid today through Stripe"
+            : "One-time, paid today through Stripe";
+      }
+      const monthlyNote = root.querySelector("[data-gs-monthly-note]");
+      if (monthlyNote) {
+        monthlyNote.textContent = promoOn
+          ? "Starts at onboarding, billed monthly"
+          : "Starts at onboarding, billed monthly, zero annual lock-in";
+      }
+      root.querySelectorAll<HTMLElement>("[data-gs-promo-line]").forEach((line) => {
+        line.hidden = !(promoEligible && line.dataset.gsPromoLine === state.plan);
+      });
 
       root.querySelectorAll<HTMLAnchorElement>("[data-cta-setup]").forEach((cta) => {
         const ready = !!state.setup && !!state.plan && cta.dataset.ctaSetup === state.setup;
@@ -981,4 +1026,107 @@ const contactHref = withBase("/contact");
   #gs-root[data-setup="retail"][data-plan="gun-runner"] .gs-cta-note:not(.gs-show-pair),
   #gs-root[data-setup="retail"][data-plan="warlord"] .gs-cta-note:not(.gs-show-pair),
   #gs-root[data-setup="retail"][data-plan="ffl-accelerator"] .gs-cta-note:not(.gs-show-pair) { display: none; }
+
+  /* SHOT-ENV-AND-CONVERSION-POLISH: /get-started?promo=shot-show */
+  .gs-shot-promo[hidden],
+  .gs-shot-promo-form[hidden],
+  .gs-shot-promo-note[hidden] { display: none !important; }
+  .gs-shot-promo {
+    width: min(80rem, calc(100% - 2rem));
+    margin: 14px auto 0;
+    padding: 12px 16px;
+    border: 1px solid rgba(200, 150, 12, 0.55);
+    border-radius: 12px;
+    background: rgba(200, 150, 12, 0.07);
+    color: #f4f4f5;
+  }
+  .gs-shot-promo__eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #c8960c; }
+  .gs-shot-promo__title { margin: 4px 0 0; font-size: 1.05rem; font-weight: 600; color: #fff; }
+  .gs-shot-promo__tiers { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: 13px; line-height: 1.45; }
+  .gs-shot-promo__terms { margin-top: 6px; font-size: 12px; color: #d4d4d8; }
+  .gs-shot-promo__terms summary { cursor: pointer; color: #c8960c; font-weight: 600; }
+  .gs-shot-promo__terms p { margin: 6px 0 0; line-height: 1.5; }
+  #gs-root[data-promo="shot-show"][data-promo-eligible="yes"] .gs-cta[data-stripe-cta],
+  #gs-root[data-promo="shot-show"][data-promo-eligible="yes"] .gs-cta-note { display: none !important; }
+  #gs-root[data-promo="shot-show"] .gs-cta-note:not(.gs-shot-promo-note) { display: none !important; }
+  .gs-shot-promo-disclosure { padding: 10px 12px; border: 1px solid rgba(200, 150, 12, 0.5); border-radius: 8px; background: rgba(200, 150, 12, 0.06); }
+  .gs-shot-promo-disclosure p[hidden] { display: none !important; }
+  .gs-shot-promo-disclosure__line { margin: 0 0 6px; font-size: 12.5px; line-height: 1.45; font-weight: 600; color: #fff; }
+  .gs-shot-promo-disclosure__clause { margin: 0; font-size: 11.5px; line-height: 1.5; color: #d4d4d8; }
+  .gs-shot-promo-form__submit:disabled { opacity: 0.45; cursor: not-allowed; }
+  .gs-shot-promo__hint { margin: 6px 0 0; font-size: 12px; color: #a1a1aa; }
+  .gs-shot-promo-form { display: grid; gap: 8px; margin-top: 4px; }
+  .gs-shot-promo-form__head { margin: 0 0 2px; font-size: 14px; font-weight: 600; color: #fff; }
+  .gs-shot-promo-form label span { display: block; margin-bottom: 2px; font-size: 12px; color: #d4d4d8; }
+  .gs-shot-promo-form input:not([type="checkbox"]) {
+    width: 100%;
+    min-height: 38px;
+    padding: 6px 9px;
+    border: 1px solid #3f3f46;
+    border-radius: 6px;
+    background: #09090b;
+    color: #fff;
+    font: inherit;
+    font-size: 13.5px;
+  }
+  .gs-shot-promo-form__accept { display: flex; gap: 8px; align-items: flex-start; }
+  .gs-shot-promo-form__accept span { margin: 0; line-height: 1.4; }
+  .gs-shot-promo-form__accept input { margin-top: 2px; }
+  .gs-shot-promo-form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .gs-shot-promo-form__submit {
+    min-height: 42px;
+    border: 1px solid #c8960c;
+    border-radius: 2px;
+    background: #c8960c;
+    color: #05080f;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .gs-shot-promo-form__status { margin: 0; min-height: 1rem; font-size: 12.5px; color: #c8960c; }
+  .gs-shot-promo-form__fine { margin: 0; font-size: 11.5px; line-height: 1.4; color: #a1a1aa; }
 </style>
+
+<script>
+  import { bindShotIntakeForm, readShotAttribution } from "../lib/shot-show-intake-client";
+
+  const promoRoot = document.getElementById("gs-root");
+  const promoForm = document.querySelector<HTMLFormElement>("[data-gs-shot-promo-form]");
+  if (promoRoot && promoForm && promoRoot.getAttribute("data-promo") === "shot-show") {
+    const consent = promoForm.querySelector<HTMLInputElement>("[data-gs-shot-promo-consent]");
+    const submit = promoForm.querySelector<HTMLButtonElement>("[data-gs-shot-promo-submit]");
+    const syncConsent = () => {
+      if (submit) submit.disabled = !consent?.checked;
+    };
+    if (consent) consent.checked = false;
+    syncConsent();
+    consent?.addEventListener("change", syncConsent);
+    promoForm.addEventListener("reset", () => window.setTimeout(syncConsent, 0));
+    promoForm.addEventListener("shot-intake-settled", syncConsent);
+
+    bindShotIntakeForm(promoForm, {
+      statusSelector: "[data-gs-shot-promo-status]",
+      submitSelector: "[data-gs-shot-promo-submit]",
+      successText: "Request received. Coriolis will contact you to start onboarding with your waived setup.",
+      buildPayload: () => {
+        const attr = readShotAttribution();
+        const setup = promoRoot.getAttribute("data-setup") || "";
+        const plan = promoRoot.getAttribute("data-plan") || "";
+        return {
+          kind: "promo",
+          setup,
+          plan,
+          consent: consent?.checked === true,
+          entry_door: "shot_show_promo",
+          product_interest: plan === "ffl-accelerator" ? "FFL Accelerator" : "Ecommerce hosting",
+          pos_register: attr.pos_register,
+          utm_source: attr.utm.utm_source || "shotshow2027",
+          utm_medium: attr.utm.utm_medium || "",
+          utm_campaign: attr.utm.utm_campaign || "",
+          utm_content: attr.utm.utm_content || "",
+          utm_term: attr.utm.utm_term || "",
+        };
+      },
+    });
+  }
+</script>

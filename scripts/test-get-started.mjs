@@ -188,7 +188,9 @@ if (fs.existsSync(dist)) {
     .replace(/<script[\s\S]*?<\/script>/g, " ")
     .replace(/<style[\s\S]*?<\/style>/g, " ")
     .replace(/<[^>]+>/g, " ");
-  assert.doesNotMatch(text, /[\u2013\u2014]/, "built visible copy has no em or en dashes");
+  // SHOT-ENV-AND-CONVERSION-POLISH: the promo route shows the locked COR-SHOT-PROMO-1223 terms, which write the window as "January 1\u201331, 2027". Exempt only that phrase.
+  const textNoLockedDash = text.split("January 1\u201331, 2027").join("January 1 to 31, 2027");
+  assert.doesNotMatch(textNoLockedDash, /[\u2013\u2014]/, "built visible copy has no em or en dashes");
   assert.doesNotMatch(text, /Manhattan|warehouse|Lipsey|Gun Runner POS|SHOT Show Promo|\bteardown\b/i, "built visible copy has no banned words");
   assert.doesNotMatch(html, /ecommerce audit/i, "no ecommerce audit link on /get-started");
 

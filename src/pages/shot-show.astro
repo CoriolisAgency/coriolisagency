@@ -6,6 +6,7 @@
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
+import ShotShowFollowUp from "../components/ShotShowFollowUp.astro";
 import { withBase } from "../lib/base";
 import {
   GOOGLE_REVIEW_RATING,
@@ -21,6 +22,12 @@ import {
 const calendlyUrl = calendlyShotUrl(
   import.meta.env.CALENDLY_SHOT_URL || process.env.CALENDLY_SHOT_URL,
 );
+// Optional 15-minute calendar embed. Falls back to CALENDLY_SHOT_URL, then to the built-in slot request form.
+const calendarEmbedUrl =
+  calendlyShotUrl(
+    import.meta.env.NEXT_PUBLIC_SHOT_SHOW_CALENDAR_URL || process.env.NEXT_PUBLIC_SHOT_SHOW_CALENDAR_URL,
+  ) || calendlyUrl;
+const promoStartHref = withBase("get-started") + "?promo=shot-show";
 const bannerOverride = String(
   import.meta.env.SHOT_SHOW_BANNER_OVERRIDE || process.env.SHOT_SHOW_BANNER_OVERRIDE || "",
 )
@@ -161,6 +168,9 @@ const promoFeatures = [
             </p>
           )
         }
+        <p class="shot-show-banner__followup">
+          <a class="shot-show-banner__followup-link" href="#book-followup" data-book-followup-link>Book a Follow-Up</a>
+        </p>
         <p class="shot-show-banner__appt">
           Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific.
         </p>
@@ -289,20 +299,22 @@ const promoFeatures = [
       </section>
 
       {/* SHOT Show Wave 0+1: Brandy copy-5site-polish.md section 2, verbatim.
-          No promo checkout that waives setup exists yet, and /get-started checks out the paid
-          setup fee, so "Claim free setup" scrolls to the booth contact form instead of checkout. */}
+          SHOT-ENV-AND-CONVERSION-POLISH: "Claim free setup" and "Start with Get Started" open
+          /get-started?promo=shot-show, where the setup fee shows as $0 for qualifying pairings. */}
       <section class="shot-show-claim" aria-labelledby="shot-show-claim-heading" data-shot-show-claim>
         <p class="shot-show-claim__eyebrow">SHOT Show 2027 Promo</p>
         <h2 id="shot-show-claim-heading">Get Free Setup With a 12-Month Subscription, January 1 to 31, 2027</h2>
         <p class="shot-show-claim__sub">From January 1 to 31, 2027, a 12-month subscription gets you free setup: Basic Setup ($500) on Gun Runner ($369/mo) or Warlord ($469/mo), or Retail Setup ($2,500) on FFL Accelerator ($569/mo).</p>
         <div class="shot-show-claim__actions">
-          <a class="shot-show-claim__primary" href="#shot-show-contact" data-shot-show-claim-cta>Claim free setup</a>
-          <a class="shot-show-claim__secondary" href="#shot-show-contact" data-shot-show-booth-request>Book a 15-minute booth demo at Booth 75223</a>
-          <a class="shot-show-claim__link" href={withBase("get-started")}>Start with Get Started</a>
+          <a class="shot-show-claim__primary" href={promoStartHref} data-shot-show-claim-cta>Claim free setup</a>
+          <a class="shot-show-claim__secondary" href="#book-followup" data-shot-show-booth-request data-book-followup-link>Book a Follow-Up</a>
+          <a class="shot-show-claim__link" href={promoStartHref}>Start with Get Started</a>
         </div>
         {/* COR-SHOT-PROMO-1223: same finalized promo terms as the SHOT Show Promo block, verbatim. */}
         <p class="shot-show-claim__terms" data-shot-show-final-terms><strong>SHOT Show 2027 Promotion Terms (January 1–31, 2027, ET):</strong> Enroll in a new Gun Runner ($369/mo) or Warlord ($469/mo) 12-month hosting subscription between January 1, 2027 (12:00 AM ET) and January 31, 2027 (11:59 PM ET) and Coriolis waives Basic Setup (regularly $500), or enroll in a new FFL Accelerator ($569/mo) 12-month hosting subscription during the same window and Coriolis waives Retail Setup (regularly $2,500). Limit one promotional setup waiver per store/FFL. Subscriptions bill monthly and you may cancel at any time with no separate early-termination penalty. If you cancel before your cumulative settled monthly subscription payments equal or exceed the regular price of the waived setup ($500 for Basic Setup; $2,500 for Retail Setup), you owe only the remaining difference between the waived setup value and the total settled monthly subscription fees you have paid to date upon cancellation (capped at the waived setup value). Once your settled monthly subscription payments reach or exceed the waived setup value, you owe $0 toward setup upon cancellation. For this calculation, settled monthly subscription payments exclude refunded or disputed charges, taxes, third-party fees, and optional add-ons.</p>
       </section>
+
+      <ShotShowFollowUp calendarUrl={calendarEmbedUrl} />
     </div>
   </div>
 
@@ -410,6 +422,23 @@ const promoFeatures = [
   }
 
   .shot-show-banner__meta,
+  .shot-show-banner__followup {
+    margin: 0.7rem 0 0;
+  }
+
+  .shot-show-banner__followup-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid rgba(242, 193, 78, 0.7);
+    border-radius: 0.4rem;
+    color: #f2c14e;
+    font-size: 0.92rem;
+    font-weight: 700;
+  }
+
   .shot-show-banner__appt {
     margin: 0.35rem 0 0;
     color: #cbd5e1;

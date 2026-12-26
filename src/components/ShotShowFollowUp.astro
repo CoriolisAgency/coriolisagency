@@ -1,0 +1,317 @@
+---
+/**
+ * SHOT-ENV-AND-CONVERSION-POLISH: /shot-show #book-followup.
+ * 1-tap "Book a Follow-Up" target for QR scans and counter tablet handoffs.
+ * When a calendar URL is configured (NEXT_PUBLIC_SHOT_SHOW_CALENDAR_URL, or the
+ * existing CALENDLY_SHOT_URL), the 15-minute calendar embed renders above the
+ * request form. With no calendar URL, the built-in 15-minute slot request form
+ * stands alone and posts to /api/shot-show-intake, which forwards to Ops intake.
+ */
+import { calendlyShotUrl } from "../lib/shot-show.mjs";
+
+interface Props {
+  calendarUrl?: string;
+}
+const { calendarUrl = "" } = Astro.props;
+const embedUrl = calendlyShotUrl(calendarUrl);
+
+const interests = [
+  "Ecommerce hosting",
+  "FFL Accelerator",
+  "POS integration",
+  "FFL Firewall",
+  "FFL Messenger",
+  "Not sure yet",
+];
+---
+
+<section
+  class="shot-followup"
+  id="book-followup"
+  aria-labelledby="book-followup-heading"
+  data-shot-followup
+  data-calendar-embed={embedUrl ? "on" : "off"}
+>
+  <p class="shot-followup__eyebrow">Booth 75223</p>
+  <h2 id="book-followup-heading">Book a Follow-Up</h2>
+  <p class="shot-followup__sub">
+    Pick a 15-minute slot at Booth 75223 during SHOT Show, Tuesday through Friday, January 19 to 22, 2027, or a 15-minute follow-up after the show. Tell us what you want to see and we will confirm the time.
+  </p>
+  <p class="shot-followup__cta-wrap">
+    <a class="shot-followup__cta" href="#book-followup-form" data-book-followup-cta>Book a Follow-Up</a>
+  </p>
+
+  {
+    embedUrl ? (
+      <div class="shot-followup__embed" data-shot-followup-embed>
+        <iframe
+          src={embedUrl}
+          title="Book a 15-minute SHOT Show follow-up"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    ) : null
+  }
+
+  <form
+    class="shot-followup__form"
+    id="book-followup-form"
+    data-shot-followup-form
+    data-intake-action="/api/shot-show-intake"
+    method="post"
+    action="/api/shot-show-intake"
+  >
+    <fieldset class="shot-followup__slots">
+      <legend>Which 15-minute slot?</legend>
+      <label>
+        <input type="radio" name="slot" value="booth_15min" checked />
+        <span>15 minutes at Booth 75223 during SHOT Show</span>
+      </label>
+      <label>
+        <input type="radio" name="slot" value="after_show_15min" />
+        <span>15-minute follow-up after the show</span>
+      </label>
+    </fieldset>
+
+    <div class="shot-followup__grid">
+      <label>
+        <span>Your name</span>
+        <input name="name" autocomplete="name" required maxlength="200" />
+      </label>
+      <label>
+        <span>Store name</span>
+        <input name="company" autocomplete="organization" required maxlength="200" />
+      </label>
+      <label>
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" required maxlength="200" />
+      </label>
+      <label>
+        <span>Phone (optional)</span>
+        <input name="phone" type="tel" autocomplete="tel" maxlength="80" />
+      </label>
+      <label>
+        <span>Preferred day and time (optional)</span>
+        <input name="preferred_time" maxlength="160" />
+      </label>
+      <label>
+        <span>What do you want to see?</span>
+        <select name="product_interest">
+          {interests.map((item) => <option value={item}>{item}</option>)}
+        </select>
+      </label>
+    </div>
+
+    <label class="shot-followup__message">
+      <span>Anything else? (optional)</span>
+      <textarea name="message" rows="3" maxlength="2000"></textarea>
+    </label>
+
+    <div class="shot-followup__hp" aria-hidden="true">
+      <label>
+        Company URL
+        <input name="company_url" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+
+    <button class="shot-followup__submit" type="submit" data-shot-followup-submit>Request my 15-minute slot</button>
+    <p class="shot-followup__status" data-shot-followup-status role="status" aria-live="polite"></p>
+    <p class="shot-followup__fine">Goes to Coriolis. We will confirm your time by email.</p>
+  </form>
+</section>
+
+<script>
+  import { bindShotIntakeForm, readShotAttribution } from "../lib/shot-show-intake-client";
+
+  const form = document.querySelector<HTMLFormElement>("[data-shot-followup-form]");
+  if (form) {
+    bindShotIntakeForm(form, {
+      statusSelector: "[data-shot-followup-status]",
+      submitSelector: "[data-shot-followup-submit]",
+      successText: "Request received. We will confirm your 15-minute slot by email.",
+      buildPayload: (data) => {
+        const attr = readShotAttribution();
+        return {
+          kind: "followup",
+          slot: String(data.get("slot") || "booth_15min"),
+          preferred_time: String(data.get("preferred_time") || ""),
+          product_interest: String(data.get("product_interest") || ""),
+          message: String(data.get("message") || ""),
+          entry_door: attr.entry_door === "shot_show_promo" ? "shot_show_followup" : attr.entry_door,
+          pos_register: attr.pos_register,
+          ...attr.utm,
+        };
+      },
+    });
+  }
+
+  const cta = document.querySelector<HTMLAnchorElement>("[data-book-followup-cta]");
+  cta?.addEventListener("click", (event) => {
+    const target = document.getElementById("book-followup-form");
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const first = target.querySelector<HTMLInputElement>('input[name="name"]');
+    window.setTimeout(() => first?.focus({ preventScroll: true }), 350);
+  });
+</script>
+
+<style>
+  .shot-followup {
+    scroll-margin-top: 6rem;
+    margin-top: 1.6rem;
+    padding: 1.7rem 1.4rem 1.6rem;
+    border: 1px solid rgba(242, 193, 78, 0.35);
+    border-radius: 1rem;
+    background: #162544;
+    color: #ffffff;
+  }
+
+  .shot-followup__eyebrow {
+    margin: 0;
+    color: #f2c14e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .shot-followup h2 {
+    margin: 0.6rem 0 0;
+    font-size: 1.35rem;
+    line-height: 1.3;
+  }
+
+  .shot-followup__sub {
+    margin: 0.9rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .shot-followup__cta-wrap {
+    margin: 1.2rem 0 0;
+  }
+
+  .shot-followup__cta,
+  .shot-followup__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.8rem 1.3rem;
+    border: 1px solid #f2c14e;
+    border-radius: 0.4rem;
+    background: #f2c14e;
+    color: #0e1b33;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .shot-followup__embed {
+    margin-top: 1.3rem;
+    border-radius: 0.6rem;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .shot-followup__embed iframe {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: 0;
+  }
+
+  .shot-followup__form {
+    scroll-margin-top: 6rem;
+    margin-top: 1.3rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .shot-followup__slots {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .shot-followup__slots legend {
+    margin-bottom: 0.4rem;
+    font-weight: 700;
+  }
+
+  .shot-followup__slots label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(242, 193, 78, 0.35);
+    border-radius: 0.4rem;
+    cursor: pointer;
+  }
+
+  .shot-followup__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .shot-followup label span {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .shot-followup input:not([type="radio"]),
+  .shot-followup select,
+  .shot-followup textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #3b4d6e;
+    border-radius: 0.4rem;
+    background: #0e1b33;
+    color: #ffffff;
+    font: inherit;
+  }
+
+  .shot-followup__hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .shot-followup__status {
+    margin: 0;
+    min-height: 1.2rem;
+    font-size: 0.92rem;
+    color: #f2c14e;
+  }
+
+  .shot-followup__fine {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+  }
+
+  @media (min-width: 720px) {
+    .shot-followup__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .shot-followup__cta,
+    .shot-followup__submit {
+      width: 100%;
+    }
+  }
+</style>
