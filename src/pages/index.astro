@@ -3,88 +3,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CtaRow from "../components/CtaRow.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import PartnerLogos from "../components/PartnerLogos.astro";
-import FaqBlock from "../components/FaqBlock.astro";
+import HomeLowerSections from "../components/HomeLowerSections.astro";
+import HomeLeadForm from "../components/HomeLeadForm.astro";
 import TeardownOffer from "../components/TeardownOffer.astro";
 import SnowHero from "../components/SnowHero.astro";
-import LeadForm from "@coriolis/lead-form/LeadForm.astro";
 import { FAQ_HOME } from "../lib/faq";
-import { TRUSTINDEX_REVIEWS_HREF } from "../lib/google-reviews";
 import { CANON_PATHS } from "../lib/site";
-import { LINKS, linkClass } from "../lib/links";
 import { withBase } from "../lib/base";
 import { md } from "../lib/md";
-
-// CA-VOICE-P1 batch 1 (Paul yes via Chief, 2026-11-10 12:49 PM ET): copy from batch-1/home.md, shipped as drafted.
-// Cards are "**Title.** body [See X](href)"; the title, body and link are split out below.
-const CARD = /^\*\*(.+?)\.\*\*\s+(.*?)\s+(\[See [^\]]+\]\([^)\s]+\))$/;
-const splitCard = (s: string) => {
-  const m = s.match(CARD);
-  if (!m) throw new Error("home card: " + s);
-  return { title: m[1], body: m[2], link: m[3] };
-};
-const audiences = (["**Gun shops.** Put your shop online on a domain you own, wired to the POS register your counter staff already uses. [See FFL website design](/ecommerce)","**Brick-and-mortar shops that dropship.** Stream 21 wholesale distributor catalogs onto your store so buyers can order guns and ammo you don't have to stock on the wall. [See FFL dropshipping](/firearms-dropshipping)","**Ranges, gunsmiths and instructors.** Book lane time, training classes, and memberships on the exact same WooCommerce site as your retail catalog. [See range and instructor websites](/websites-for-ranges-gunsmiths-instructors)","**Firearms brands.** Put your own rifle builds and custom parts front and center without fighting a generic store template. [See what we built for Tier 1 Kinetics](/press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores)"] as const).map(splitCard);
-
-type Pillar = {
-  href: string;
-  kicker: string;
-  title: string;
-  body: string;
-  /** External absolute href; open in a new tab and skip withBase. */
-  external?: boolean;
-  /** CTA after "See "; defaults to title. */
-  cta?: string;
-  /** Inline external links inside `body`, in order (rendered above the card's stretched link). */
-  links?: readonly { text: string; href: string }[];
-};
-
-const PILLAR_KICKERS = ["For FFLs, ranges, and brands", "Website integration", "On FFL Accelerator", "GunSearchEngine.com"] as const;
-const MDLINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
-const pillars: readonly Pillar[] = (["**Ecommerce.** A custom WooCommerce store on your own domain that you control completely, built for in-store stock, 21 distributor feeds, or both. [See Ecommerce](/ecommerce)","**Gun Store POS.** Keep the counter software your team already knows. Warlord and FFL Accelerator sync WooCommerce with AIM, MicroBiz, Rapid Gun Systems, Trident 1, and any WooCommerce-compatible POS. [See Gun Store POS](/gun-store-pos)","**Email Marketing.** Turn one-time range and counter buyers into repeat online orders. On FFL Accelerator, our team runs list capture plus welcome, abandoned cart, back-in-stock, and thank-you flows. [See Email Marketing](/email-marketing-for-ffl-ecommerce)","**Consumer Search.** Put your catalog in front of active gun buyers on [GunSearchEngine.com](https://www.gunsearchengine.com/?utm_source=coriolisagency&utm_medium=referral&utm_campaign=home&utm_content=consumer-search). Free GSE Basic also includes FFL Analytics so you see every model shoppers searched on your store, including empty results. [See the Dealer Program](https://www.gunsearchengine.com/for-dealers?utm_source=coriolisagency&utm_medium=referral&utm_campaign=home&utm_content=dealer-program)"] as const).map((item, i) => {
-  const c = splitCard(item);
-  const [, cta, href] = c.link.match(/^\[See ([^\]]+)\]\(([^)\s]+)\)$/)!;
-  const links = [...c.body.matchAll(MDLINK)].map((m) => ({ text: m[1], href: m[2] }));
-  const external = /^https?:/.test(href);
-  return {
-    href: external ? href : href.replace(/^\//, ""),
-    external: external || undefined,
-    kicker: PILLAR_KICKERS[i],
-    title: c.title,
-    cta: cta === c.title ? undefined : cta,
-    body: c.body.replace(MDLINK, "$1"),
-    links: links.length ? links : undefined,
-  };
-});
-
-// gse-links (src/integrations/gse-links.mjs) links plain-text "GunSearchEngine.com" that is
-// not inside an <a>. The pillar cards used to be one <a>, so the card text stayed plain.
-// Keep it plain under the stretched link: an auto-link there would sit under the card
-// overlay and could not be clicked. The empty comment splits the token; the text reads the same.
-const GSE_LABEL = "GunSearchEngine.com";
-const escapeHtml = (t: string) =>
-  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const plainCardText = (t: string) =>
-  escapeHtml(t).split(GSE_LABEL).join("GunSearchEngine<!-- -->.com");
-
-/** Split a card body into plain-text runs and its inline links, in order. */
-type BodyPart = { text: string; href?: string };
-const bodyParts = (p: Pillar): BodyPart[] => {
-  const parts: BodyPart[] = [];
-  let rest = p.body;
-  for (const l of p.links ?? []) {
-    const i = rest.indexOf(l.text);
-    if (i === -1) throw new Error(`pillar "${p.title}": link text "${l.text}" not in body`);
-    if (i > 0) parts.push({ text: rest.slice(0, i) });
-    parts.push({ text: l.text, href: l.href });
-    rest = rest.slice(i + l.text.length);
-  }
-  if (rest) parts.push({ text: rest });
-  return parts;
-};
-
-// Global CSS sets `a { color: inherit }` outside Tailwind's layers, so it beats the
-// `text-sky-400` utility in linkClass. `!text-sky-400` (important, as btnPlan does) keeps
-// the inline card links sky-blue.
-const cardLinkClass = `${linkClass} !text-sky-400 relative z-10`;
 
 const heroSlides = [
   {
@@ -418,61 +344,7 @@ const heroSlides = [
 
   <GoogleReviews intro={"Seventeen five-star Google reviews from gun-store owners who moved their websites to Coriolis."} />
 
-  <section class="border-b border-zinc-800/80 bg-zinc-950/40">
-    <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-      <h2 class="text-2xl font-semibold tracking-tight text-white">{"What Coriolis builds and hosts for FFLs, ranges, and brands"}</h2>
-      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          pillars.map((p) => {
-            const parts = bodyParts(p);
-            return (
-              <div class="group relative flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6 transition hover:border-gold/50">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500">
-                  {p.kicker}
-                </p>
-                <h3 class="mt-2 text-xl font-semibold text-white group-hover:text-gold">
-                  <a
-                    href={p.external ? p.href : withBase(p.href)}
-                    class="focus-visible:outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-gold"
-                    target={p.external ? "_blank" : undefined}
-                    rel={p.external ? "noopener noreferrer" : undefined}
-                  >
-                    {p.title}
-                  </a>
-                </h3>
-                <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">
-                  {parts.map((part) => part.href ? (<a href={part.href} target="_blank" rel="noopener noreferrer" class={cardLinkClass}>{part.text}</a>) : (<Fragment set:html={plainCardText(part.text)} />))}
-                </p>
-                <p class="mt-5 text-sm font-medium text-sky-400" aria-hidden="true">
-                  See {p.cta ?? p.title} →
-                </p>
-              </div>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
-
-  <section class="border-b border-zinc-800/80" data-who-we-build-for>
-    <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-      <h2 class="text-2xl font-semibold tracking-tight text-white">{"The brick-and-mortar gun shops, ranges, and brands we build for"}</h2>
-      <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          audiences.map((a) => (
-            <div class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6">
-              <h3 class="text-xl font-semibold text-white">{a.title}</h3>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-zinc-400">{a.body}</p>
-              <p class="mt-5 text-sm" set:html={md(a.link)} />
-            </div>
-          ))
-        }
-      </div>
-      <p class="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Monthly hosting runs from Minute Man at $169 to [FFL Accelerator](https://fflaccelerator.com/) at $569, with one-time setup at $500 or $2,500 and zero annual contracts. Compare every tier on [FFL ecommerce plans](/ecommerce), see our [side-by-side of nine FFL store platforms](/best-ffl-ecommerce-website), or read our plain-English guides to [FFL payment processing](/ffl-payment-processing) and [gun-friendly hosting](/gun-friendly-hosting).")} />
-    </div>
-  </section>
-
-  <FaqBlock items={FAQ_HOME} heading={"The questions gun dealers ask us before they start"} />
+  <HomeLowerSections />
 
   <TeardownOffer band />
 
@@ -482,7 +354,7 @@ const heroSlides = [
         <h2 class="text-2xl font-semibold tracking-tight text-white">{"Ready for a gun store website you actually own?"}</h2>
         <p class="mt-3 text-sm leading-relaxed text-zinc-400">{"Tell us what platform and POS you run today, and what you want the new store to do. We build, host, and support your WooCommerce site on a domain you keep, billed monthly with no annual commitment."}</p>
       </div>
-      <LeadForm site="coriolisagency" defaultPillar="Ecommerce" />
+      <HomeLeadForm site="coriolisagency" defaultPillar="Ecommerce" />
     </div>
   </section>
 </BaseLayout>

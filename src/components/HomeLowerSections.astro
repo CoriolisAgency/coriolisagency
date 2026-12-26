@@ -1,0 +1,802 @@
+---
+import { withBase } from "../lib/base";
+
+const segments = [
+  {
+    id: "gun-shops",
+    num: "01",
+    tabLabel: "Gun shops",
+    eyebrow: "Gun shops",
+    headline: "Put your shop online on a domain you own, connected to the POS your team already uses.",
+    bullets: [
+      "You keep the domain, the WordPress and WooCommerce files, the product database, and the customer list.",
+      "On Warlord and FFL Accelerator, we sync your in-store inventory with AIM, MicroBiz, Trident 1, and Rapid Gun Systems.",
+      "Online firearm orders go to a receiving FFL through FFL Checkout, and your 4473s and NICS checks stay in the POS you already run.",
+    ],
+    proofCols: [
+      { k: "Domain", v: "Your domain" },
+      { k: "Site files", v: "Your WooCommerce files" },
+      { k: "Customer list", v: "Your customer list" },
+    ],
+    proofFoot: [
+      "Billed month to month, and you can export the whole site anytime",
+      "Trusted by 100+ FFLs, ranges, and brands",
+    ],
+    linkText: "See FFL website design",
+    linkHref: withBase("ecommerce"),
+  },
+  {
+    id: "dropship",
+    num: "02",
+    tabLabel: "Brick-and-mortar shops that dropship",
+    eyebrow: "Shops that dropship",
+    headline: "List 21 wholesale distributor catalogs on your store so buyers can order guns and ammo you do not keep on the wall.",
+    bullets: [
+      "Sell what is on your floor next to 21 wholesale distributor feeds, all in one WooCommerce store.",
+      "The store stays on your domain, under your shop name, with the page URLs you control.",
+      "Firearm orders route through FFL Checkout, and hosting stays month to month with no annual contract.",
+    ],
+    proofCols: [
+      { k: "Distributor feeds", v: "21 wholesale catalogs" },
+      { k: "Inventory", v: "In-store and wholesale" },
+      { k: "Checkout", v: "FFL Checkout routing" },
+    ],
+    proofFoot: [
+      "Built for brick-and-mortar FFLs that want a wider online selection, with zero annual contracts",
+    ],
+    linkText: "See FFL dropshipping",
+    linkHref: withBase("firearms-dropshipping"),
+  },
+  {
+    id: "ranges",
+    num: "03",
+    tabLabel: "Ranges, gunsmiths and instructors",
+    eyebrow: "Ranges and instructors",
+    headline: "Book lane time, training classes, and memberships on the same WooCommerce site as your retail catalog.",
+    bullets: [
+      "Run range bookings, class registrations, and gunsmith service pages alongside firearms, optics, and ammo.",
+      "Capture range visitors on your email list and follow up with automated flows on FFL Accelerator.",
+      "The whole site runs on gun-friendly hosting, and one team supports it.",
+    ],
+    proofCols: [
+      { k: "Lane bookings", v: "Lanes and classes" },
+      { k: "Memberships", v: "Range memberships" },
+      { k: "Retail catalog", v: "Same WooCommerce site" },
+    ],
+    proofFoot: [
+      "One site you own for range bookings and retail orders, on gun-friendly hosting",
+    ],
+    linkText: "See range and instructor websites",
+    linkHref: withBase("websites-for-ranges-gunsmiths-instructors"),
+  },
+  {
+    id: "brands",
+    num: "04",
+    tabLabel: "Firearms brands",
+    eyebrow: "Firearms brands",
+    headline: "Put your rifle builds and custom parts up front on a WooCommerce store built around your brand.",
+    bullets: [
+      "Show custom builds, specs, and parts on a WooCommerce storefront you own.",
+      "Take payments through firearm-friendly processors, on hosting built for gun businesses.",
+      "Add managed email flows and a GunSearchEngine.com listing when you want more buyers to find the catalog.",
+    ],
+    proofCols: [
+      { k: "Storefront", v: "Custom WooCommerce" },
+      { k: "Payments", v: "FFL payment processing" },
+      { k: "Ownership", v: "Your site files" },
+    ],
+    proofFoot: [
+      "Built for firearms brands that want a store of their own, hosted month to month",
+    ],
+    linkText: "See what we built for Tier 1 Kinetics",
+    linkHref: withBase("press/four-firearms-businesses-choose-coriolis-for-custom-woocommerce-stores"),
+  },
+] as const;
+
+const hostingPlans = [
+  {
+    name: "Minute Man",
+    price: "$169",
+    note: "A custom WooCommerce site on your own domain, with hosting included.",
+    flagship: false,
+  },
+  {
+    name: "Militia",
+    price: "$269",
+    note: "Adds FFL Cockpit, FFL Checkout, and 21 distributor catalogs for dropshipping.",
+    flagship: false,
+  },
+  {
+    name: "Gun Runner",
+    price: "$369",
+    note: "Adds DNS and email administration, advanced search, and VIP support, with POS sync available as an add-on.",
+    flagship: false,
+  },
+  {
+    name: "Warlord",
+    price: "$469",
+    note: "Includes free POS integration managed by Coriolis at no added cost.",
+    flagship: false,
+  },
+  {
+    name: "FFL Accelerator",
+    price: "$569",
+    badge: "Fully managed",
+    note: "Everything in Warlord, plus list capture and email flows our team runs for you.",
+    flagship: true,
+  },
+] as const;
+
+const faqs = [
+  {
+    q: "What does Coriolis actually own vs. what does my shop own?",
+    a: "Your shop owns the domain, the WordPress and WooCommerce site files, the product database, and the entire customer list. Coriolis builds, hosts, and supports it month to month, and you can export the whole site whenever you want.",
+  },
+  {
+    q: "What does an FFL website cost?",
+    a: "One-time setup is $500 for Basic Setup or $2,500 for Retail Setup with custom pages and automated email flows. Monthly hosting plans run from Minute Man at $169 to FFL Accelerator at $569, with no annual contract.",
+  },
+  {
+    q: "Can I switch from my current ecommerce platform without my store going dark?",
+    a: "Yes. We build and test the new WooCommerce store on a staging site before you cancel your current platform, set up redirects so pages that already rank keep working, and point DNS over once checkout clears.",
+  },
+  {
+    q: "Does it work with the POS I already use?",
+    a: "Yes. Warlord ($469/mo) and FFL Accelerator ($569/mo) sync WooCommerce with the POS your shop already runs, including AIM, MicroBiz, Trident 1, and Rapid Gun Systems, so in-store inventory and the website stay aligned.",
+  },
+  {
+    q: "Do you file 4473s or run NICS?",
+    a: "No. Your Form 4473s, NICS checks, and A&D bound book stay in the POS you already run, and online firearm orders go to a receiving FFL through FFL Checkout.",
+  },
+] as const;
+---
+
+<div class="ca-home-lower">
+  <section id="capabilities" class="section section--band section--bordered">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What we build and host</p>
+        <h2 class="section-title">What Coriolis builds and hosts for FFLs, ranges, and brands</h2>
+        <p class="section-sub">You run the store. We run the website.</p>
+      </div>
+
+      <div class="bento">
+        <article class="bento-card bento-flagship">
+          <div>
+            <div class="flagship-top">
+              <p class="eyebrow eyebrow--muted eyebrow--inline">For FFLs, ranges, and brands</p>
+              <span class="flagship-badge">Your domain</span>
+            </div>
+            <h3 class="flagship-title">Managed Ecommerce</h3>
+            <p class="flagship-desc">A custom WooCommerce store on your own domain that you control completely, built for in-store stock, 21 distributor feeds, or both.</p>
+
+            <div class="browser-ui" aria-label="Managed Ecommerce storefront schematic">
+              <div class="browser-bar">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="browser-url"><span class="lock" aria-hidden="true">&#9679;</span> yourshop.com/shop</div>
+                <span class="browser-tag">Your domain</span>
+              </div>
+              <div class="browser-body">
+                <div class="browser-nav">
+                  <div class="bnav-head">Catalog</div>
+                  <div class="bnav-item active"><span>All Stock</span><span aria-hidden="true">&#8250;</span></div>
+                  <div class="bnav-item"><span>Handguns</span></div>
+                  <div class="bnav-item"><span>Rifles</span></div>
+                  <div class="bnav-item"><span>Optics</span></div>
+                  <div class="bnav-item"><span>Ammo</span></div>
+                </div>
+                <div class="browser-grid-wrap">
+                  <div class="browser-grid">
+                    <div class="prod-tile">
+                      <div class="prod-thumb" aria-hidden="true">
+                        <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><rect x="2" y="6" width="32" height="4" rx="1.5" fill="#334155"/><rect x="34" y="7" width="10" height="2" rx="1" fill="#475569"/><rect x="10" y="10" width="5" height="5" rx="1" fill="#334155"/></svg>
+                      </div>
+                      <div class="prod-line-lg"></div>
+                      <div class="prod-line-sm"></div>
+                      <span class="prod-pill prod-pill--store">In store</span>
+                    </div>
+                    <div class="prod-tile">
+                      <div class="prod-thumb" aria-hidden="true">
+                        <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><rect x="6" y="5" width="26" height="5" rx="1.5" fill="#334155"/><rect x="32" y="6" width="8" height="3" rx="1" fill="#475569"/><rect x="12" y="10" width="6" height="4" rx="1" fill="#334155"/></svg>
+                      </div>
+                      <div class="prod-line-lg"></div>
+                      <div class="prod-line-sm"></div>
+                      <span class="prod-pill prod-pill--dist">Distributor</span>
+                    </div>
+                    <div class="prod-tile">
+                      <div class="prod-thumb" aria-hidden="true">
+                        <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><rect x="11" y="5" width="24" height="6" rx="2" fill="#334155"/><circle cx="23" cy="8" r="2" fill="#64748b"/></svg>
+                      </div>
+                      <div class="prod-line-lg"></div>
+                      <div class="prod-line-sm"></div>
+                      <span class="prod-pill prod-pill--store">In store</span>
+                    </div>
+                    <div class="prod-tile">
+                      <div class="prod-thumb" aria-hidden="true">
+                        <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><rect x="4" y="6" width="34" height="3.5" rx="1.5" fill="#334155"/><rect x="14" y="9.5" width="5" height="4.5" rx="1" fill="#334155"/></svg>
+                      </div>
+                      <div class="prod-line-lg"></div>
+                      <div class="prod-line-sm"></div>
+                      <span class="prod-pill prod-pill--dist">Distributor</span>
+                    </div>
+                    <div class="prod-tile">
+                      <div class="prod-thumb" aria-hidden="true">
+                        <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><rect x="10" y="4" width="26" height="8" rx="1.5" fill="#334155"/><line x1="15" y1="8" x2="31" y2="8" stroke="#64748b" stroke-width="1.5"/></svg>
+                      </div>
+                      <div class="prod-line-lg"></div>
+                      <div class="prod-line-sm"></div>
+                      <span class="prod-pill prod-pill--store">In store</span>
+                    </div>
+                    <div class="prod-tile">
+                      <div class="prod-thumb" aria-hidden="true">
+                        <svg width="46" height="16" viewBox="0 0 46 16" fill="none"><rect x="8" y="6" width="28" height="4" rx="1.5" fill="#334155"/><rect x="36" y="7" width="6" height="2" rx="1" fill="#475569"/></svg>
+                      </div>
+                      <div class="prod-line-lg"></div>
+                      <div class="prod-line-sm"></div>
+                      <span class="prod-pill prod-pill--dist">Distributor</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="browser-footer">
+                <div class="browser-chips">
+                  <span class="mini-chip"><span class="dot dot--green"></span>In-store stock</span>
+                  <span class="mini-chip"><span class="dot dot--sky"></span>21 distributor feeds</span>
+                  <span class="mini-chip"><span class="dot"></span>FFL Checkout routing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flagship-foot">
+            <a class="card-link" href={withBase("ecommerce")}>
+              See Managed Ecommerce
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="flagship-meta">Billed month to month, and you can export the whole site anytime</span>
+          </div>
+        </article>
+
+        <div class="bento-stack">
+          <article class="bento-card stack-card">
+            <div class="stack-copy">
+              <p class="eyebrow eyebrow--muted eyebrow--inline">Website integration</p>
+              <h3 class="stack-title">Gun Store POS</h3>
+              <p class="stack-desc">Keep the POS your team already knows. Warlord and FFL Accelerator sync WooCommerce with AIM, MicroBiz, Rapid Gun Systems, Trident 1, and any POS that works with WooCommerce.</p>
+              <a class="card-link" href={withBase("gun-store-pos")}>
+                See Gun Store POS
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="micro-ui" aria-label="POS sync schematic">
+              <div class="pos-bridge">
+                <div class="pos-node">Your store POS</div>
+                <div class="pos-sync-pill">
+                  <span>Synced</span>
+                  <span class="pos-sync-line"></span>
+                </div>
+                <div class="pos-node">WooCommerce</div>
+              </div>
+              <div class="pos-chips">
+                <span class="pos-chip">AIM</span>
+                <span class="pos-chip">MicroBiz</span>
+                <span class="pos-chip">Rapid Gun Systems</span>
+                <span class="pos-chip">Trident 1</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card stack-card">
+            <div class="stack-copy">
+              <p class="eyebrow eyebrow--muted eyebrow--inline">On FFL Accelerator</p>
+              <h3 class="stack-title">Email Marketing</h3>
+              <p class="stack-desc">Turn one-time range and in-store buyers into repeat online orders. On FFL Accelerator, our team runs list capture plus welcome, abandoned cart, back-in-stock, and thank-you flows.</p>
+              <a class="card-link" href={withBase("email-marketing-for-ffl-ecommerce")}>
+                See Email Marketing
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="micro-ui" aria-label="Automated email flows schematic">
+              <div class="flow-grid">
+                <div class="flow-node flow-node--active"><span class="flow-step">1</span>Welcome</div>
+                <div class="flow-node"><span class="flow-step">2</span>Abandoned cart</div>
+                <div class="flow-node"><span class="flow-step">3</span>Back in stock</div>
+                <div class="flow-node"><span class="flow-step">4</span>Thank-you</div>
+              </div>
+              <div class="flow-caption">
+                <span>List capture + 4 flows</span>
+                <strong>We run these</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card stack-card">
+            <div class="stack-copy">
+              <p class="eyebrow eyebrow--muted eyebrow--inline" set:html={"GunSearchEngine<!-- -->.com"} />
+              <h3 class="stack-title">Consumer Search</h3>
+              <p class="stack-desc">Put your catalog in front of active gun buyers on GunSearchEngine.com. Free GSE Basic also includes FFL Analytics so you see every model shoppers searched on your store, including empty results.</p>
+              <a class="card-link" href="https://gunsearchengine.com/dealers" target="_blank" rel="noopener noreferrer">
+                See the Dealer Program
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <div class="micro-ui" aria-label="Consumer search and analytics schematic">
+              <div class="search-bar-ui">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14" stroke-linecap="round"/></svg>
+                <span>Shopper search on your store</span>
+              </div>
+              <div class="search-rows">
+                <div class="search-row">
+                  <span>Model you have in stock</span>
+                  <span class="search-badge search-badge--match">Listed</span>
+                </div>
+                <div class="search-row">
+                  <span>Search with no match</span>
+                  <span class="search-badge search-badge--empty">Empty results</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who-we-build-for" class="section section--bordered" data-who-we-build-for>
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Who we build for</p>
+        <h2 class="section-title">The brick-and-mortar gun shops, ranges, and brands we build for</h2>
+      </div>
+
+      <div class="segment-split" data-segment-switcher>
+        <div class="segment-rail" role="tablist" aria-label="Business types Coriolis builds for">
+          {
+            segments.map((seg, i) => (
+              <button
+                type="button"
+                id={`tab-${seg.id}`}
+                class:list={["seg-tab", i === 0 && "is-active"]}
+                role="tab"
+                aria-selected={i === 0 ? "true" : "false"}
+                aria-controls={`pane-${seg.id}`}
+                tabindex={i === 0 ? 0 : -1}
+                data-seg={seg.id}
+              >
+                <div>
+                  <span class="seg-tab-num">{seg.num}</span>
+                  <span class="seg-tab-label">{seg.tabLabel}</span>
+                </div>
+                <svg class="seg-tab-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="segment-panel">
+          {
+            segments.map((seg, i) => (
+              <div
+                class:list={["seg-pane", i === 0 && "is-active"]}
+                id={`pane-${seg.id}`}
+                role="tabpanel"
+                aria-labelledby={`tab-${seg.id}`}
+                hidden={i !== 0}
+              >
+                <div>
+                  <p class="eyebrow">{seg.eyebrow}</p>
+                  <h3 class="seg-pane-title">{seg.headline}</h3>
+                  <ul class="seg-bullets">
+                    {seg.bullets.map((bullet) => (
+                      <li>
+                        <span class="seg-check" aria-hidden="true">&#10003;</span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div class="proof-strip">
+                  <div class="proof-cols">
+                    {seg.proofCols.map((col) => (
+                      <div class="proof-cell">
+                        <div class="proof-cell-k">{col.k}</div>
+                        <div class="proof-cell-v">{col.v}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="proof-foot">
+                    {seg.proofFoot.map((line) => (
+                      <span>{line}</span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="seg-pane-foot">
+                  <a class="card-link" href={seg.linkHref}>
+                    {seg.linkText}
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="pricing-band">
+        <div class="pricing-top">
+          <div>
+            <p class="eyebrow eyebrow--tight">Monthly hosting</p>
+            <h3 class="pricing-title">Monthly hosting from $169 to $569, with zero annual contracts.</h3>
+          </div>
+          <div class="pricing-actions">
+            <span class="setup-pill">One-time setup: $500 Basic or $2,500 Retail</span>
+            <a class="btn-gold" href={withBase("get-started")}>Get Started</a>
+          </div>
+        </div>
+
+        <div class="plan-strip">
+          {
+            hostingPlans.map((plan) => (
+              <div class:list={["plan-tier", plan.flagship && "plan-tier--flagship"]}>
+                <div class="plan-name-row">
+                  <span class="plan-name">{plan.name}</span>
+                  {"badge" in plan && plan.badge ? <span class="plan-tag">{plan.badge}</span> : null}
+                </div>
+                <div class="plan-price">{plan.price}<span>/mo</span></div>
+                <div class="plan-note">{plan.note}</div>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="pricing-foot">
+          <div class="pricing-links">
+            <span>Compare every tier:</span>
+            <a href={withBase("ecommerce")}>FFL ecommerce plans</a>
+            <a href={withBase("best-ffl-ecommerce-website")}>Side-by-side of nine FFL store platforms</a>
+            <a href={withBase("ffl-payment-processing")}>FFL payment processing</a>
+            <a href={withBase("gun-friendly-hosting")}>Gun-friendly hosting</a>
+          </div>
+          <span class="pricing-pos-note">Free POS integration managed by Coriolis at no added cost on Warlord and FFL Accelerator.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section section--band">
+    <div class="container">
+      <div class="faq-split">
+        <div class="faq-intro">
+          <p class="eyebrow">Before you start</p>
+          <h2 class="section-title">The questions gun dealers ask us before they start</h2>
+          <p class="faq-support">Straight answers on who owns the site, what it costs, switching platforms, connecting the POS you already use, and how 4473s and NICS stay with your shop.</p>
+          <div class="faq-cta-row">
+            <a class="btn-gold" href={`${withBase("contact")}?offer=teardown`}>Get my free ecommerce audit</a>
+            <a class="btn-ghost" href={withBase("get-started")}>Get Started</a>
+          </div>
+        </div>
+
+        <div class="accordion" id="faq-accordion" data-faq-accordion>
+          {
+            faqs.map((item, i) => (
+              <div class:list={["acc-item", i === 0 && "is-open"]}>
+                <button
+                  type="button"
+                  id={`faq-trigger-${i}`}
+                  class="acc-trigger"
+                  aria-expanded={i === 0 ? "true" : "false"}
+                  aria-controls={`faq-panel-${i}`}
+                >
+                  <span class="acc-q">{item.q}</span>
+                  <span class="acc-icon" aria-hidden="true">{i === 0 ? "−" : "+"}</span>
+                </button>
+                <div
+                  id={`faq-panel-${i}`}
+                  class="acc-body"
+                  role="region"
+                  aria-labelledby={`faq-trigger-${i}`}
+                  hidden={i !== 0}
+                >
+                  {item.a}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    document.querySelectorAll("[data-segment-switcher]").forEach((root) => {
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panes = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      if (!tabs.length) return;
+
+      function activate(tab: HTMLButtonElement, moveFocus = false) {
+        const target = tab.getAttribute("data-seg");
+        tabs.forEach((b) => {
+          const on = b === tab;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+          b.tabIndex = on ? 0 : -1;
+        });
+        panes.forEach((p) => {
+          const on = p.id === "pane-" + target;
+          p.classList.toggle("is-active", on);
+          p.hidden = !on;
+        });
+        if (moveFocus) tab.focus();
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => activate(tab));
+        tab.addEventListener("keydown", (event) => {
+          let nextIdx = -1;
+          if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+            nextIdx = (idx + 1) % tabs.length;
+          } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+            nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          } else if (event.key === "Home") {
+            nextIdx = 0;
+          } else if (event.key === "End") {
+            nextIdx = tabs.length - 1;
+          }
+          if (nextIdx !== -1) {
+            event.preventDefault();
+            activate(tabs[nextIdx], true);
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll("[data-faq-accordion]").forEach((root) => {
+      const items = Array.from(root.querySelectorAll<HTMLElement>(".acc-item"));
+      items.forEach((item) => {
+        const btn = item.querySelector<HTMLButtonElement>(".acc-trigger");
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          const wasOpen = item.classList.contains("is-open");
+          items.forEach((el) => {
+            el.classList.remove("is-open");
+            const t = el.querySelector<HTMLButtonElement>(".acc-trigger");
+            const icon = el.querySelector<HTMLElement>(".acc-icon");
+            const body = el.querySelector<HTMLElement>(".acc-body");
+            if (t) t.setAttribute("aria-expanded", "false");
+            if (icon) icon.textContent = "+";
+            if (body) body.hidden = true;
+          });
+          if (!wasOpen) {
+            item.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            const icon = btn.querySelector<HTMLElement>(".acc-icon");
+            const body = item.querySelector<HTMLElement>(".acc-body");
+            if (icon) icon.textContent = "−";
+            if (body) body.hidden = false;
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .ca-home-lower {
+    --hl-ink: #0a1220;
+    --hl-panel: #121a2b;
+    --hl-chrome: #0c1424;
+    --hl-border: #27272a;
+    --hl-border-soft: rgba(148, 163, 184, 0.14);
+    --hl-gold: #c8960c;
+    --hl-gold-hover: #e0a910;
+    --hl-gold-border: #8a6a0a;
+    --hl-gold-soft: rgba(200, 150, 12, 0.11);
+    --hl-gold-line: rgba(200, 150, 12, 0.34);
+    --hl-sky: #38bdf8;
+    --hl-sky-hover: #7dd3fc;
+    --hl-text-strong: #f8fafc;
+    --hl-text-body: #cbd5e1;
+    --hl-text-muted: #94a3b8;
+    --hl-text-dim: #71717a;
+    --hl-green-soft: rgba(34, 197, 94, 0.12);
+    --hl-green-text: #86efac;
+    --hl-sky-soft: rgba(56, 189, 248, 0.12);
+    --hl-radius-card: 16px;
+    --hl-radius-inner: 12px;
+    --hl-radius-btn: 4px;
+    font-family: "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 68px 0; position: relative; }
+  .section--bordered { border-bottom: 1px solid rgba(39, 39, 42, 0.85); }
+  .section--band { background: linear-gradient(180deg, rgba(9, 14, 26, 0.55) 0%, rgba(10, 18, 32, 0.15) 100%); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--hl-gold); margin: 0 0 12px 0; }
+  .eyebrow--muted { color: #a1a1aa; letter-spacing: 0.14em; }
+  .eyebrow--inline { margin: 0; }
+  .eyebrow--tight { margin-bottom: 6px; }
+  .section-head { max-width: 780px; margin-bottom: 34px; }
+  .section-title { margin: 0 0 10px 0; font-size: 32px; line-height: 1.18; font-weight: 600; letter-spacing: -0.025em; color: var(--hl-text-strong); }
+  .section-sub { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--hl-text-muted); }
+  .btn-gold { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background-color: var(--hl-gold); border: 1px solid var(--hl-gold-border); color: #05080f !important; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: var(--hl-radius-btn); cursor: pointer; text-decoration: none; transition: background-color 140ms ease, transform 140ms ease, box-shadow 140ms ease; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2) inset, 0 8px 20px rgba(0, 0, 0, 0.28); white-space: nowrap; }
+  .btn-gold:hover { background-color: var(--hl-gold-hover); color: #05080f !important; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.28) inset, 0 10px 24px rgba(200, 150, 12, 0.22); }
+  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: transparent; border: 1px solid rgba(148, 163, 184, 0.32); color: #f4f4f5 !important; font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: var(--hl-radius-btn); text-decoration: none; transition: border-color 140ms ease, background-color 140ms ease; white-space: nowrap; }
+  .btn-ghost:hover { border-color: rgba(200, 150, 12, 0.65); background: rgba(200, 150, 12, 0.08); color: #ffffff !important; }
+  .card-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--hl-sky) !important; text-decoration: none; transition: color 140ms ease; }
+  .card-link:hover { color: var(--hl-sky-hover) !important; }
+  .card-link svg { width: 14px; height: 14px; transition: transform 140ms ease; }
+  .card-link:hover svg { transform: translateX(2px); }
+  .bento { display: grid; grid-template-columns: minmax(0, 6.6fr) minmax(0, 5.4fr); gap: 18px; align-items: stretch; }
+  .bento-card { background: linear-gradient(180deg, rgba(18, 26, 43, 0.94) 0%, rgba(13, 20, 34, 0.96) 100%); border: 1px solid var(--hl-border); border-radius: var(--hl-radius-card); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 18px 40px rgba(0, 0, 0, 0.28); position: relative; overflow: hidden; }
+  .bento-flagship { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; border-color: rgba(200, 150, 12, 0.28); background: radial-gradient(ellipse 90% 45% at 20% 0%, rgba(200, 150, 12, 0.09), transparent 62%), linear-gradient(180deg, #131d31 0%, #0e1626 100%); }
+  .bento-flagship::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--hl-gold) 0%, rgba(200, 150, 12, 0.32) 65%, transparent 100%); }
+  .flagship-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .flagship-badge { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #f4d57a; background: var(--hl-gold-soft); border: 1px solid var(--hl-gold-line); padding: 4px 10px; border-radius: 999px; }
+  .flagship-title { margin: 0 0 10px 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #ffffff; }
+  .flagship-desc { margin: 0 0 22px 0; font-size: 15px; line-height: 1.62; color: var(--hl-text-body); max-width: 600px; }
+  .browser-ui { background: var(--hl-chrome); border: 1px solid var(--hl-border-soft); border-radius: var(--hl-radius-inner); overflow: hidden; margin-bottom: 22px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36); }
+  .browser-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: #09101d; border-bottom: 1px solid var(--hl-border-soft); }
+  .browser-dots { display: flex; align-items: center; gap: 6px; }
+  .browser-dots span { width: 8px; height: 8px; border-radius: 50%; background: #273248; }
+  .browser-dots span:first-child { background: rgba(200, 150, 12, 0.65); }
+  .browser-url { display: inline-flex; align-items: center; gap: 6px; background: #111b2e; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 6px; padding: 4px 12px; font-size: 11.5px; color: #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .browser-url .lock { color: #86efac; font-size: 10px; }
+  .browser-tag { font-size: 10.5px; font-weight: 600; color: var(--hl-text-muted); background: rgba(148, 163, 184, 0.08); border: 1px solid rgba(148, 163, 184, 0.14); padding: 3px 8px; border-radius: 4px; }
+  .browser-body { display: grid; grid-template-columns: 124px minmax(0, 1fr); min-height: 214px; }
+  .browser-nav { padding: 14px 12px; border-right: 1px solid var(--hl-border-soft); background: rgba(9, 16, 29, 0.45); display: flex; flex-direction: column; gap: 6px; }
+  .bnav-head { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--hl-text-dim); margin-bottom: 4px; }
+  .bnav-item { font-size: 11.5px; color: var(--hl-text-muted); padding: 5px 8px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; }
+  .bnav-item.active { background: rgba(200, 150, 12, 0.12); color: #f8fafc; font-weight: 600; border-left: 2px solid var(--hl-gold); border-radius: 0 6px 6px 0; }
+  .browser-grid-wrap { padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .browser-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .prod-tile { background: #121c30; border: 1px solid rgba(148, 163, 184, 0.12); border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .prod-thumb { height: 36px; border-radius: 5px; background: linear-gradient(135deg, #18253e 0%, #0e1729 100%); border: 1px solid rgba(148, 163, 184, 0.08); display: flex; align-items: center; justify-content: center; }
+  .prod-line-lg { height: 6px; width: 78%; border-radius: 3px; background: rgba(226, 232, 240, 0.24); }
+  .prod-line-sm { height: 5px; width: 52%; border-radius: 3px; background: rgba(148, 163, 184, 0.16); }
+  .prod-pill { align-self: flex-start; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; letter-spacing: 0.02em; }
+  .prod-pill--store { background: var(--hl-green-soft); color: var(--hl-green-text); border: 1px solid rgba(34, 197, 94, 0.22); }
+  .prod-pill--dist { background: var(--hl-sky-soft); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.22); }
+  .browser-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; background: #09101d; border-top: 1px solid var(--hl-border-soft); }
+  .browser-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mini-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; color: #e2e8f0; background: #131e33; border: 1px solid rgba(148, 163, 184, 0.16); padding: 4px 10px; border-radius: 6px; }
+  .mini-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--hl-gold); }
+  .mini-chip .dot--green { background: #4ade80; }
+  .mini-chip .dot--sky { background: var(--hl-sky); }
+  .flagship-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--hl-border-soft); }
+  .flagship-meta { font-size: 12px; color: var(--hl-text-muted); }
+  .bento-stack { display: flex; flex-direction: column; gap: 16px; }
+  .stack-card { padding: 20px 22px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr); gap: 18px; align-items: center; flex: 1; }
+  .stack-copy { display: flex; flex-direction: column; gap: 7px; }
+  .stack-title { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 600; color: var(--hl-text-strong); letter-spacing: -0.015em; }
+  .stack-desc { margin: 0 0 4px 0; font-size: 13.5px; line-height: 1.56; color: var(--hl-text-muted); }
+  .micro-ui { background: var(--hl-chrome); border: 1px solid var(--hl-border-soft); border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .pos-bridge { display: grid; grid-template-columns: auto minmax(28px, 1fr) auto; align-items: center; gap: 6px; }
+  .pos-node { background: #141f35; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 7px; padding: 7px 8px; text-align: center; font-size: 10px; line-height: 1.2; font-weight: 600; color: #f1f5f9; white-space: nowrap; }
+  .pos-sync-pill { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f4d57a; }
+  .pos-sync-line { width: 100%; height: 2px; background: linear-gradient(90deg, rgba(200, 150, 12, 0.3), var(--hl-gold), rgba(200, 150, 12, 0.3)); border-radius: 2px; }
+  .pos-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .pos-chip { font-size: 10px; font-weight: 600; color: #cbd5e1; background: rgba(148, 163, 184, 0.08); border: 1px solid rgba(148, 163, 184, 0.14); padding: 3px 7px; border-radius: 4px; }
+  .flow-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .flow-node { background: #141f35; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 7px; padding: 7px 8px; display: flex; align-items: center; gap: 6px; font-size: 10.5px; line-height: 1.22; font-weight: 600; color: #e2e8f0; min-width: 0; }
+  .flow-node--active { border-color: var(--hl-gold-line); background: rgba(200, 150, 12, 0.09); }
+  .flow-step { width: 17px; height: 17px; border-radius: 50%; background: rgba(200, 150, 12, 0.18); color: #f4d57a; font-size: 9.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .flow-caption { font-size: 10.5px; color: var(--hl-text-muted); display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--hl-border-soft); padding-top: 7px; }
+  .flow-caption strong { color: #86efac; font-weight: 600; }
+  .search-bar-ui { display: flex; align-items: center; gap: 7px; background: #141f35; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 6px; padding: 6px 9px; font-size: 11px; color: #94a3b8; }
+  .search-rows { display: flex; flex-direction: column; gap: 6px; }
+  .search-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(20, 31, 53, 0.72); border: 1px solid rgba(148, 163, 184, 0.1); border-radius: 6px; padding: 6px 9px; font-size: 11px; color: #e2e8f0; }
+  .search-badge { font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  .search-badge--match { background: var(--hl-green-soft); color: var(--hl-green-text); }
+  .search-badge--empty { background: var(--hl-gold-soft); color: #f4d57a; border: 1px solid var(--hl-gold-line); }
+  .segment-split { display: grid; grid-template-columns: minmax(0, 36fr) minmax(0, 64fr); gap: 24px; align-items: stretch; margin-bottom: 28px; }
+  .segment-rail { display: flex; flex-direction: column; border-top: 1px solid var(--hl-border); }
+  .seg-tab { appearance: none; background: transparent; border: none; border-bottom: 1px solid var(--hl-border); border-left: 3px solid transparent; padding: 18px 18px 18px 20px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; transition: background-color 140ms ease, border-color 140ms ease; font-family: inherit; }
+  .seg-tab:hover { background: rgba(18, 26, 43, 0.55); }
+  .seg-tab:focus-visible { outline: 2px solid var(--hl-gold); outline-offset: -2px; }
+  .seg-tab.is-active { background: linear-gradient(90deg, rgba(200, 150, 12, 0.1) 0%, rgba(18, 26, 43, 0.92) 30%, rgba(18, 26, 43, 0.92) 100%); border-left-color: var(--hl-gold); }
+  .seg-tab-num { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--hl-text-dim); margin-bottom: 3px; display: block; }
+  .seg-tab.is-active .seg-tab-num { color: var(--hl-gold); }
+  .seg-tab-label { font-size: 16px; font-weight: 600; color: var(--hl-text-muted); line-height: 1.3; display: block; }
+  .seg-tab.is-active .seg-tab-label { color: #ffffff; }
+  .seg-tab-arrow { color: var(--hl-text-dim); flex-shrink: 0; transition: transform 140ms ease, color 140ms ease; }
+  .seg-tab.is-active .seg-tab-arrow { color: var(--hl-gold); transform: translateX(2px); }
+  .segment-panel { background: linear-gradient(180deg, #131d31 0%, #0e1626 100%); border: 1px solid var(--hl-border); border-radius: var(--hl-radius-card); padding: 30px 32px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 20px 44px rgba(0, 0, 0, 0.3); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+  .seg-pane { display: none; flex-direction: column; gap: 20px; height: 100%; justify-content: space-between; }
+  .seg-pane.is-active { display: flex; }
+  .seg-pane-title { margin: 0 0 14px 0; font-size: 22px; line-height: 1.32; font-weight: 600; letter-spacing: -0.015em; color: #ffffff; }
+  .seg-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .seg-bullets li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; line-height: 1.52; color: #cbd5e1; }
+  .seg-check { width: 18px; height: 18px; border-radius: 50%; background: var(--hl-gold-soft); border: 1px solid var(--hl-gold-line); color: #f4d57a; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; font-size: 11px; font-weight: 700; }
+  .proof-strip { background: var(--hl-chrome); border: 1px solid var(--hl-border-soft); border-radius: 10px; overflow: hidden; }
+  .proof-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .proof-cell { padding: 13px 15px; border-right: 1px solid var(--hl-border-soft); }
+  .proof-cell:last-child { border-right: none; }
+  .proof-cell-k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hl-gold); margin-bottom: 4px; }
+  .proof-cell-v { font-size: 13px; font-weight: 600; color: #f8fafc; }
+  .proof-foot { padding: 9px 15px; background: #09101d; border-top: 1px solid var(--hl-border-soft); font-size: 11.5px; color: var(--hl-text-muted); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .seg-pane-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; border-top: 1px solid var(--hl-border-soft); }
+  .pricing-band { background: radial-gradient(ellipse 65% 80% at 92% 0%, rgba(200, 150, 12, 0.08), transparent 65%), var(--hl-panel); border: 1px solid rgba(200, 150, 12, 0.24); border-radius: var(--hl-radius-card); padding: 28px 30px 24px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 44px rgba(0, 0, 0, 0.32); }
+  .pricing-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .pricing-title { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; color: #ffffff; }
+  .pricing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .setup-pill { font-size: 12.5px; font-weight: 600; color: #e2e8f0; background: var(--hl-chrome); border: 1px solid var(--hl-border-soft); padding: 9px 14px; border-radius: var(--hl-radius-btn); }
+  .plan-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); background: var(--hl-chrome); border: 1px solid var(--hl-border-soft); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+  .plan-tier { padding: 18px 16px; border-right: 1px solid var(--hl-border-soft); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; position: relative; }
+  .plan-tier:last-child { border-right: none; }
+  .plan-tier--flagship { background: linear-gradient(180deg, rgba(200, 150, 12, 0.12) 0%, rgba(18, 26, 43, 0.72) 100%); box-shadow: inset 0 2px 0 var(--hl-gold); }
+  .plan-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .plan-name { font-size: 13.5px; font-weight: 600; color: #f8fafc; }
+  .plan-tag { font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f4d57a; background: var(--hl-gold-soft); border: 1px solid var(--hl-gold-line); padding: 2px 6px; border-radius: 4px; white-space: nowrap; }
+  .plan-price { font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: #ffffff; }
+  .plan-price span { font-size: 13px; font-weight: 500; color: var(--hl-text-muted); }
+  .plan-note { font-size: 12px; line-height: 1.45; color: var(--hl-text-muted); }
+  .pricing-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--hl-border-soft); font-size: 13px; color: var(--hl-text-muted); }
+  .pricing-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .pricing-links a { font-weight: 600; color: var(--hl-sky) !important; text-decoration: none; }
+  .pricing-links a:hover { color: var(--hl-sky-hover) !important; text-decoration: underline; text-underline-offset: 2px; }
+  .pricing-pos-note { font-size: 12px; color: #cbd5e1; }
+  .faq-split { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 48px; align-items: start; }
+  .faq-intro { position: sticky; top: 24px; }
+  .faq-intro .section-title { font-size: 30px; margin-bottom: 14px; }
+  .faq-support { margin: 0 0 24px 0; font-size: 15px; line-height: 1.62; color: var(--hl-text-muted); }
+  .faq-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+  .accordion { border-top: 1px solid var(--hl-border); }
+  .acc-item { border-bottom: 1px solid var(--hl-border); }
+  .acc-trigger { appearance: none; width: 100%; background: transparent; border: none; padding: 21px 4px; text-align: left; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 18px; font-family: inherit; transition: color 140ms ease; }
+  .acc-trigger:focus-visible { outline: 2px solid var(--hl-gold); outline-offset: -2px; }
+  .acc-q { font-size: 16.5px; line-height: 1.38; font-weight: 600; color: #f8fafc; }
+  .acc-trigger:hover .acc-q { color: #f4d57a; }
+  .acc-icon { width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, 0.25); color: var(--hl-text-muted); display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; flex-shrink: 0; transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease; }
+  .acc-item.is-open .acc-icon { background: var(--hl-gold-soft); border-color: var(--hl-gold-line); color: #f4d57a; }
+  .acc-body { display: none; padding: 0 40px 22px 4px; font-size: 14.5px; line-height: 1.66; color: var(--hl-text-body); }
+  .acc-item.is-open .acc-body { display: block; }
+  @media (max-width: 980px) {
+    .bento { grid-template-columns: 1fr; }
+    .segment-split { grid-template-columns: 1fr; }
+    .plan-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plan-tier { border-bottom: 1px solid var(--hl-border-soft); }
+    .plan-tier--flagship { grid-column: 1 / -1; border-bottom: none; }
+    .faq-split { grid-template-columns: 1fr; gap: 30px; }
+    .faq-intro { position: static; }
+  }
+  @media (max-width: 640px) {
+    .container { padding: 0 16px; }
+    .section { padding: 44px 0; }
+    .section-head { margin-bottom: 24px; }
+    .section-title, .faq-intro .section-title { font-size: 25px; }
+    .section-sub { font-size: 14.5px; }
+    .bento-flagship { padding: 20px; }
+    .flagship-title { font-size: 22px; }
+    .browser-body { grid-template-columns: 1fr; }
+    .browser-nav { display: none; }
+    .browser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .browser-tag { display: none; }
+    .flagship-foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .stack-card { grid-template-columns: 1fr; padding: 18px; gap: 14px; }
+    .seg-tab { padding: 14px 14px 14px 16px; }
+    .seg-tab-label { font-size: 15px; }
+    .segment-panel { padding: 20px; }
+    .seg-pane-title { font-size: 19px; }
+    .proof-cols { grid-template-columns: 1fr; }
+    .proof-cell { border-right: none; border-bottom: 1px solid var(--hl-border-soft); }
+    .proof-cell:last-child { border-bottom: none; }
+    .proof-foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .pricing-band { padding: 20px; }
+    .pricing-title { font-size: 19px; }
+    .pricing-actions { width: 100%; }
+    .setup-pill { width: 100%; text-align: center; }
+    .pricing-actions .btn-gold { width: 100%; }
+    .plan-strip { grid-template-columns: 1fr; }
+    .plan-tier { border-right: none; border-bottom: 1px solid var(--hl-border-soft); }
+    .plan-tier:last-child { border-bottom: none; }
+    .plan-tier--flagship { grid-column: auto; }
+    .faq-cta-row { flex-direction: column; align-items: stretch; }
+    .faq-cta-row .btn-gold, .faq-cta-row .btn-ghost { width: 100%; }
+    .acc-trigger { padding: 17px 0; }
+    .acc-q { font-size: 15.5px; }
+    .acc-body { padding: 0 0 18px 0; font-size: 14px; }
+  }
+</style>
