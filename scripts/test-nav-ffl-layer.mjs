@@ -1,4 +1,4 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -246,16 +246,12 @@ assert.equal(transformHtml('<a href="/ecommerce">x</a>'), '<a href="/ecommerce">
 const home = read("src/pages/index.astro");
 assert.equal(home.indexOf("data-grok-bot-plate"), -1, "Grok Bot plate must stay removed from homepage");
 
-// What we do pillars: card with a stretched title link; the inline Botopticon.com link sits above it (no link inside a link).
-const pillarsStart = home.indexOf("pillars.map(");
-assert.ok(pillarsStart !== -1, "pillars map missing");
-const pillarsBlock = home.slice(pillarsStart, home.indexOf("</section>", pillarsStart));
-assert.doesNotMatch(pillarsBlock, /return \(\s*<a\b/, "pillar card must not be a link");
-assert.match(pillarsBlock, /<div class="group relative /);
-assert.match(pillarsBlock, /after:absolute after:inset-0/);
-assert.match(pillarsBlock, /class=\{cardLinkClass\}/);
-// OPS-34: inline card links must render sky-blue even though global CSS sets `a { color: inherit }`.
-assert.match(home, /const cardLinkClass = `\$\{linkClass\} !text-sky-400 relative z-10`;/);
+// Homepage lower three sections refresh: Capabilities bento, Who We Build For tabs + Monthly Hosting, Pre-Sales FAQ accordion.
+assert.match(home, /<HomeLowerSections \/>/);
+const homeLower = read("src/components/HomeLowerSections.astro");
+assert.match(homeLower, /id="capabilities"/);
+assert.match(homeLower, /id="who-we-build-for"/);
+assert.match(homeLower, /id="faq"/);
 // Ad-safe Demand Intelligence sample is hosted on this site.
 assert.ok(fs.existsSync(path.join(root, "public/images/ffl-demand-intelligence-sample-august-2026.png")));
 
@@ -346,7 +342,7 @@ assert.ok(fs.existsSync(path.join(root, "public/images/ffl-demand-intelligence-s
   assert.doesNotMatch(navSrc, /ffl-messenger/);
   // Paul's 2026-11-30 10:09/10:11 AM ET footer lock (via Chief 10:12): the CA-VOICE-P1 (#166) FFL Messenger footer link is gone; neither header nor chrome links it.
   assert.equal([...chrome.matchAll(/ffl-messenger/g)].length, 0);
-  assert.match(home, /<LeadForm site="coriolisagency" defaultPillar="Ecommerce" \/>/);
+  assert.match(home, /<HomeLeadForm site="coriolisagency" defaultPillar="Ecommerce" \/>/);
   const talk = read("src/components/TalkSection.astro");
   assert.match(talk, /<LeadForm site="coriolisagency" defaultPillar=\{pillar\} \/>/);
   // HOMEPAGE-TALK-PLATES: TalkSection pillars match WHAT WE DO plates only.

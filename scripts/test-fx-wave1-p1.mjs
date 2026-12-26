@@ -95,7 +95,8 @@ ok("ecommerce hero teardown, CTA bands, dropshipping paragraph");
 const home = read("src/pages/index.astro");
 assert.match(home, /showTeardown/);
 assert.match(home, /<TeardownOffer band \/>/);
-assert.match(home, /Monthly hosting runs from Minute Man at \$169 to \[FFL Accelerator\]\(https:\/\/fflaccelerator\.com\/\) at \$569/);
+const homeLower = read("src/components/HomeLowerSections.astro");
+assert.match(homeLower, /Monthly hosting from \$169 to \$569, with zero annual contracts\./);
 assert.match(home, /independent brick-and-mortar gun shops/);
 ok("home hero teardown, FAQ band, FFLA bridge, brick-and-mortar copy");
 
@@ -155,7 +156,7 @@ if (fs.existsSync(dist)) {
 
   const homeHtml = fs.readFileSync(path.join(dist, "index.html"), "utf8");
   assert.match(homeHtml, /href="\/contact\?offer=teardown"/);
-  assert.match(homeHtml, /href="https:\/\/fflaccelerator\.com\/"/);
+  assert.match(homeHtml, /Monthly hosting from \$169 to \$569, with zero annual contracts\./);
   assert.doesNotMatch(homeHtml, /fflaccelerator\.com\/\?[^"]*utm_/);
   assert.match(homeHtml, /independent brick-and-mortar gun shops/);
 
