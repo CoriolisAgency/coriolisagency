@@ -29,9 +29,9 @@ export const FAQ_ECOMMERCE: FaqItem[] = [
 export const FAQ_HOME: FaqItem[] = [
   faqMd("What does Coriolis actually own vs. what does my shop own?", "Your shop owns the domain, the WordPress and WooCommerce site files, the product database, and the entire customer list. Coriolis builds, hosts, and supports it month to month, and you can export the whole site whenever you want."),
   faqMd("What does an FFL website cost?", "One-time setup is $500 for Basic Setup or $2,500 for Retail Setup with custom pages and automated email flows. Monthly hosting plans run from Minute Man at $169 to FFL Accelerator at $569, with no annual contract."),
-  faqMd("Can I leave AmmoReady or Gearfire without my site going dark?", "Yes. We build and test the new WooCommerce store on a staging environment before you give notice, carry over your URL redirects so rankings hold, and flip DNS once checkout clears. Read our step-by-step guides for [leaving AmmoReady](/leave-ammoready) and [leaving Gearfire](/leave-gearfire)."),
-  faqMd("Does it work with the POS register on my counter?", "Yes. Warlord ($469/mo) and FFL Accelerator ($569/mo) sync WooCommerce directly with leading gun-store registers (including AIM, MicroBiz, Trident 1, and Rapid Gun Systems) so your floor stock and website stay aligned."),
-  faqMd("Do you file 4473s or run NICS?", "No. Your Form 4473s, NICS checks, and A&D bound book stay inside the licensed counter software you already run, while online firearm orders route to a receiving FFL through FFL Checkout."),
+  faqMd("Can I switch from my current ecommerce platform without my store going dark?", "Yes. We build and test the new WooCommerce store on a staging site before you cancel your current platform, set up redirects so pages that already rank keep working, and point DNS over once checkout clears."),
+  faqMd("Does it work with the POS I already use?", "Yes. Warlord ($469/mo) and FFL Accelerator ($569/mo) sync WooCommerce with the POS your shop already runs, including AIM, MicroBiz, Trident 1, and Rapid Gun Systems, so in-store inventory and the website stay aligned."),
+  faqMd("Do you file 4473s or run NICS?", "No. Your Form 4473s, NICS checks, and A&D bound book stay in the POS you already run, and online firearm orders go to a receiving FFL through FFL Checkout."),
 ];
 
 export const FAQ_DROPSHIP: FaqItem[] = [
