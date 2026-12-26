@@ -282,8 +282,9 @@ const promoFeatures = [
             ))
           }
         </ul>
-        <p class="shot-show-promo__terms">
-          Jan 1 to 31, 2027 · Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.
+        {/* COR-SHOT-PROMO-1223: finalized promo terms, coriolis docs/decisions/2026-12-26-shot-show-promo-final-terms-and-booth-locks.md, verbatim. */}
+        <p class="shot-show-promo__terms" data-shot-show-final-terms>
+          <strong>SHOT Show 2027 Promotion Terms (January 1–31, 2027, ET):</strong> Enroll in a new Gun Runner ($369/mo) or Warlord ($469/mo) 12-month hosting subscription between January 1, 2027 (12:00 AM ET) and January 31, 2027 (11:59 PM ET) and Coriolis waives Basic Setup (regularly $500), or enroll in a new FFL Accelerator ($569/mo) 12-month hosting subscription during the same window and Coriolis waives Retail Setup (regularly $2,500). Limit one promotional setup waiver per store/FFL. Subscriptions bill monthly and you may cancel at any time with no separate early-termination penalty. If you cancel before your cumulative settled monthly subscription payments equal or exceed the regular price of the waived setup ($500 for Basic Setup; $2,500 for Retail Setup), you owe only the remaining difference between the waived setup value and the total settled monthly subscription fees you have paid to date upon cancellation (capped at the waived setup value). Once your settled monthly subscription payments reach or exceed the waived setup value, you owe $0 toward setup upon cancellation. For this calculation, settled monthly subscription payments exclude refunded or disputed charges, taxes, third-party fees, and optional add-ons.
         </p>
       </section>
 
@@ -299,7 +300,8 @@ const promoFeatures = [
           <a class="shot-show-claim__secondary" href="#shot-show-contact" data-shot-show-booth-request>Book a 15-minute booth demo at Booth 75223</a>
           <a class="shot-show-claim__link" href={withBase("get-started")}>Start with Get Started</a>
         </div>
-        <p class="shot-show-claim__terms">Jan 1 to 31, 2027. Cancel any time. If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation.</p>
+        {/* COR-SHOT-PROMO-1223: same finalized promo terms as the SHOT Show Promo block, verbatim. */}
+        <p class="shot-show-claim__terms" data-shot-show-final-terms><strong>SHOT Show 2027 Promotion Terms (January 1–31, 2027, ET):</strong> Enroll in a new Gun Runner ($369/mo) or Warlord ($469/mo) 12-month hosting subscription between January 1, 2027 (12:00 AM ET) and January 31, 2027 (11:59 PM ET) and Coriolis waives Basic Setup (regularly $500), or enroll in a new FFL Accelerator ($569/mo) 12-month hosting subscription during the same window and Coriolis waives Retail Setup (regularly $2,500). Limit one promotional setup waiver per store/FFL. Subscriptions bill monthly and you may cancel at any time with no separate early-termination penalty. If you cancel before your cumulative settled monthly subscription payments equal or exceed the regular price of the waived setup ($500 for Basic Setup; $2,500 for Retail Setup), you owe only the remaining difference between the waived setup value and the total settled monthly subscription fees you have paid to date upon cancellation (capped at the waived setup value). Once your settled monthly subscription payments reach or exceed the waived setup value, you owe $0 toward setup upon cancellation. For this calculation, settled monthly subscription payments exclude refunded or disputed charges, taxes, third-party fees, and optional add-ons.</p>
       </section>
     </div>
   </div>

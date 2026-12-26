@@ -71,8 +71,10 @@ const banned = [
   /compliance/i,
 ];
 const stripPlaceholders = (html) => html.replace(/\splaceholder="[^"]*"/g, "");
+// COR-SHOT-PROMO-1223 locked clause writes the window as "January 1\u201331, 2027". Exempt only that phrase.
+const stripLockedTermsDash = (text) => text.split("January 1\u201331, 2027").join("January 1 to 31, 2027");
 for (const [label, text] of [
-  ["source", src + "\n" + helpers],
+  ["source", stripLockedTermsDash(src + "\n" + helpers)],
 ]) {
   for (const re of banned) assert.doesNotMatch(text, re, `${label} has no ${re}`);
   assert.doesNotMatch(text, /placeholder/i, `${label} has no placeholder`);
@@ -110,7 +112,8 @@ assert.match(html, /Gun Runner \(\$369\/mo\)/, "built Gun Runner price");
 assert.match(html, /Warlord \(\$469\/mo\)/, "built Warlord price");
 assert.match(html, /Free Retail Setup \(\$2,500\)/, "built Retail Setup tier");
 assert.match(html, /FFL Accelerator \(\$569\/mo\)/, "built Accelerator price");
-assert.match(html, /Jan 1 to 31, 2027 · Cancel any time\./, "built promo window and cancel line");
+assert.equal((html.match(/data-shot-show-final-terms/g) ?? []).length, 2, "finalized promo terms render in both promo blocks");
+assert.doesNotMatch(html, /cumulative payments reach the waived setup value/, "short draft terms are replaced");
 assert.match(html, /<h1[^>]*>Ecommerce for FFLs<\/h1>/, "Ecommerce for FFLs is the page H1");
 assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
 assert.doesNotMatch(builtBanner, /<h1[ >]/, "pre-show banner does not use an H1");
@@ -120,7 +123,7 @@ const visibleCopy = html
   .replace(/<[^>]+>/g, " ");
 const altText = [...html.matchAll(/\salt="([^"]*)"/g)].map((m) => m[1]).join("\n");
 for (const [label, text] of [
-  ["visible copy", visibleCopy],
+  ["visible copy", stripLockedTermsDash(visibleCopy)],
   ["alt text", altText],
 ]) {
   assert.doesNotMatch(text, /—/, `${label} has no em dash`);
@@ -138,8 +141,12 @@ assert.ok(body.indexOf("Trusted By Industry Partners") < body.indexOf('id="shot-
 assert.ok(body.indexOf('id="shot-show-contact-heading"') < body.indexOf("SHOT Show Promo"), "promo follows the two-column block");
 assert.match(
   html,
-  /If you cancel before cumulative payments reach the waived setup value, you pay the remaining difference on cancellation\./,
-  "built cancellation terms",
+  /<strong[^>]*>SHOT Show 2027 Promotion Terms \(January 1\u201331, 2027, ET\):<\/strong> Enroll in a new Gun Runner \(\$369\/mo\) or Warlord \(\$469\/mo\) 12-month hosting subscription/,
+  "built finalized promo terms (COR-SHOT-PROMO-1223)",
+);
+assert.ok(
+  html.includes("For this calculation, settled monthly subscription payments exclude refunded or disputed charges, taxes, third-party fees, and optional add-ons."),
+  "built finalized promo terms closing sentence",
 );
 assert.doesNotMatch(html, /shot-show-pos-note/, "removed POS sync note class stays off the built page");
 assert.match(html, /form[^>]*data-lf-form/, "built shared lead form");
@@ -156,7 +163,7 @@ assert.ok(sitemapFiles.length > 0, "sitemap files exist");
 const sitemap = sitemapFiles.map((f) => fs.readFileSync(path.join(root, "dist", f), "utf8")).join("\n");
 assert.match(sitemap, /https:\/\/www\.coriolisagency\.com\/shot-show/, "sitemap includes /shot-show");
 
-const builtScan = stripPlaceholders(html);
+const builtScan = stripLockedTermsDash(stripPlaceholders(html));
 for (const re of banned) assert.doesNotMatch(builtScan, re, `built HTML has no ${re}`);
 assert.doesNotMatch(builtScan, /placeholder/i, "built HTML has no placeholder outside form attributes");
 ok("built HTML: SEO, locked copy, form, sitemap, and banned-term scan");
