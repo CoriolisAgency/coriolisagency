@@ -1,0 +1,125 @@
+---
+/**
+ * /press/woocommerce-store-api-card-testing-attack-post-mortem
+ * Card-testing post-mortem for CoriolisAgency.com. Paul 2026-12-27 9:16 AM ET:
+ * "Publish on both sites and give me links for review". Karp cleared.
+ * Own page file because press/[slug].astro carries the five-FFLs body.
+ * Listed on /press and in the sitemap via PRESS_POSTS (standalone: true).
+ * Body is coriolisagency-press-post.md verbatim from the H1 down.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { pressBySlug } from "../../lib/press";
+import { SITE_ORIGIN } from "../../lib/site";
+import { withBase } from "../../lib/base";
+import { md } from "../../lib/md";
+
+const post = pressBySlug("woocommerce-store-api-card-testing-attack-post-mortem")!;
+const siteOrigin = Astro.site ?? new URL(SITE_ORIGIN);
+const pageUrl = new URL(withBase(post.path), siteOrigin).href;
+const imageUrl = new URL(withBase(post.ogImagePath), siteOrigin).href;
+const heroPath = post.heroImagePath ?? post.ogImagePath;
+const pngPath = heroPath.replace(/\.webp$/, ".png");
+---
+
+<BaseLayout
+  title="WooCommerce Card Testing Attack Post-Mortem | Coriolis Agency"
+  description={post.dek}
+  path={post.path}
+  ogImagePath={post.ogImagePath}
+  ogImageAlt={post.imageAlt}
+  ogType="article"
+  publishedTime={post.date}
+  extraJsonLd={[
+    {
+      "@type": "NewsArticle",
+      "@id": `${pageUrl}#article`,
+      headline: post.title,
+      description: post.dek,
+      datePublished: post.date,
+      dateModified: post.modified ?? post.date,
+      url: pageUrl,
+      image: imageUrl,
+      inLanguage: "en-US",
+      author: {
+        "@type": "Person",
+        name: "Paul Angell",
+      },
+      publisher: { "@id": `https://www.coriolisagency.com/#organization` },
+      isPartOf: { "@id": `${pageUrl}#webpage` },
+    },
+  ]}
+>
+  <article class="border-b border-zinc-800/80 py-12 sm:py-16">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <p class="text-xs text-zinc-500">
+        <a href={withBase("press")} class="hover:text-sky-300">Press</a>
+        <span class="px-1.5">/</span>
+        Post-mortem
+      </p>
+      <p
+        class="mt-4 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold"
+      >
+        {post.kicker}
+      </p>
+      <h1
+        class="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl text-balance"
+      >
+        {post.title}
+      </h1>
+      <p class="mt-4 text-sm text-zinc-500">
+        By Paul Angell · {post.location}, {post.dateLabel}
+      </p>
+
+      <figure class="mt-8 overflow-hidden rounded-2xl ring-1 ring-white/10">
+        <picture>
+          <source srcset={withBase(heroPath)} type="image/webp" />
+          <img
+            src={withBase(pngPath)}
+            alt={post.imageAlt}
+            width="1423"
+            height="1227"
+            class="w-full bg-[#111] object-contain"
+          />
+        </picture>
+        <figcaption class="px-4 py-2 text-[11px] text-zinc-500">
+          The orders list from a live FFL storefront, with order IDs and customer names redacted. The repeated $6.00 failed Direct orders are the card testing attempts.
+        </figcaption>
+      </figure>
+
+      <div class="mt-8 space-y-5 text-[1.05rem] leading-relaxed text-zinc-300">
+        <p set:html={md("At 7:57 AM ET this Sunday, I was looking at a pile of failed-order emails from a live brick-and-mortar FFL storefront we manage. About 42 failed payment notices had come in overnight, between 2:34 AM and 7:53 AM ET. That is a lot of declined checkouts for a gun store before the doors open. This WooCommerce card testing attack post-mortem covers what we found, where our own earlier design missed it, and what we changed the same morning.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">What the Overnight Orders Showed</h2>
+        <p set:html={md("From 8:00 to 8:28 AM ET we went through the orders on that store, and the pattern was steady. There were 49 failed orders by then, and the count kept climbing past 50 before we had enforcement in place. Every one of them was for the same single $6.00 part.")} />
+        <p>The attempts were posted to the WooCommerce Blocks Store API checkout, at <code>POST /wp-json/wc/store/v1/checkout</code>. The checkout page a shopper sees on that store uses the classic shortcode, so the bot was using a path the visible page did not show. The attempts landed several minutes apart, slow enough that one failed order on its own looks like a customer whose card was declined.</p>
+        <p set:html={md("The bot rotated IP addresses across four /24 subnets, all on one hosting network. It also rotated guest sessions, email addresses, names, and phone numbers from one attempt to the next. The one thing that stayed the same was a single forged browser user agent, identical on every attempt.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">Where Our Earlier Design Missed It</h2>
+        <p set:html={md("I want to be straight about this part, because the miss was in our own design. The version of FFL Firewall running on stores that morning had four openings that this attack used.")} />
+        <p set:html={md("First, checkout submit was intentionally exempt from the shared bad-bot feed. A bot the feed already knew about could still submit an order. Second, the velocity rules watched each IP address, email, and session on its own. A slow bot that changed those between attempts never stacked up enough failures in one place to trip them. Third, the $6.00 part sat above the small-order check we used for cheap test charges. Fourth, the Store API post never loaded the classic checkout form, so the honeypot on that form never saw it.")} />
+        <p set:html={md("Put together, those four openings let a patient bot keep testing cards overnight on a store that otherwise had bot defenses in place.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">How We Stopped the Bleed</h2>
+        <p>Between 8:55 and 9:07 AM ET we licensed FFL Firewall on that store, turned on Bot Defense, and added the attacker's subnets to the store's local Block List. The live logs showed the blocked checkout attempts stopping at the <code>wc-checkout-draft</code> stage, before the payment gateway ever fired.</p>
+        <p set:html={md("From 8:55 AM ET on, the blocked subnets produced zero failed orders. The redacted orders screenshot in this post covers more than 17 clean minutes after that block went in. The earlier run of failed $6.00 Direct orders is still listed above that quiet stretch.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">What We Built and Tested in 42 Minutes</h2>
+        <p set:html={md("We started on the fix at 8:47 AM ET. At 9:29 AM ET we published the checkout defenses we added after this attack, 42 minutes later. In that stretch the team built the changes, migrated the Ops database, passed all 11 CI checks (1,007 PHP tests and 35 proxy tests), and deployed the proxy.")} />
+        <p set:html={md("The shared bad-bot feed now enforces at checkout on both the classic checkout and the Store API, for high-confidence entries. A shopper on the Allow List, or one marked Not-a-bot, still gets through. Login and admin pages stay exempt from that feed.")} />
+        <p set:html={md("We added matching at the network level, both by /24 range and by hosting network. Ops can now add an entry to the shared feed by hand. Checkout also checks for a forged or impossible browser user agent, which is the one detail this bot never bothered to change.")} />
+        <p set:html={md("The new pattern check looks at the orders themselves. A store-wide failed-order velocity breaker watches for repeats of the same product or the same amount. It catches a run of failed orders inside a sliding window, even when the IP address, email, session, and browser all change from one order to the next. We also save the device fingerprint when an order is submitted. A gateway decline that comes back later still counts toward that velocity check.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">What the Replay Showed</h2>
+        <p set:html={md("To see whether the fix held, we replayed a wave modeled on the real attack. We mixed 25 legitimate shoppers with mixed carts into that wave. Against the real wave with the forged user agent, all 59 attack orders were blocked starting with the first one. None of the 25 legitimate shoppers were blocked, even with the shared feed left out. The shared-feed rule that matches the hosting network gave the same result: 59 of 59 blocked, and 0 of 25 legitimate shoppers blocked.")} />
+        <p set:html={md("We also ran a harder wave, where the bot used valid browsers that rotated and the shared feed played no part. In that run the breaker for the same product and the same amount tripped early in the wave. Again, none of the 25 legitimate shoppers were blocked.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">What We Plan Next</h2>
+        <p set:html={md("The next layer is planned, and it is not live on any store today. It would be an AI review of rolling order patterns, run in the background with personal details stripped out. It would start only after one of the deterministic checks has already flagged something unusual. Before it ships, we will test it against the telemetry from real attacks, including this one.")} />
+
+        <h2 class="pt-4 text-lg font-semibold text-white">If You Run an Independent Gun Store</h2>
+        <p set:html={md("If you want the defensive detail, read the technical guide on [stopping WooCommerce Store API card testing](https://www.fflfirewall.com/threat-desk/woocommerce-store-api-card-testing). The free plugin is on the [FFL Firewall download page](https://www.fflfirewall.com/download) if you want to put it on your own store.")} />
+        <p set:html={md("If you'd rather have us look at the store you already run, you can [request a teardown](https://www.coriolisagency.com/contact?offer=teardown). We build, host, and manage [WooCommerce stores for gun dealers](https://www.coriolisagency.com/ecommerce). You can also read how [FFL Firewall](https://www.coriolisagency.com/ffl-firewall) fits into that work, along with our [gun-friendly hosting](https://www.coriolisagency.com/gun-friendly-hosting).")} />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

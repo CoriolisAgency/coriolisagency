@@ -23,6 +23,23 @@ export type PressPost = {
 
 export const PRESS_POSTS: PressPost[] = [
   {
+    // Card-testing post-mortem (Paul 2026-12-27 9:16 AM ET: "Publish on both sites and give me links for review"). Listed on /press and in the sitemap. Own page file.
+    slug: "woocommerce-store-api-card-testing-attack-post-mortem",
+    path: "/press/woocommerce-store-api-card-testing-attack-post-mortem",
+    kicker: "Engineering post-mortem",
+    title: "A WooCommerce Card Testing Attack Post-Mortem From a Sunday Morning",
+    dek: "A Sunday morning WooCommerce card testing attack post-mortem: how failed-order emails exposed a gap in our own design, and how we stopped it and shipped a fix.",
+    date: "2026-12-27",
+    dateLabel: "December 27, 2026",
+    location: "Greenville, S.C.",
+    ogImagePath: "images/press/orders-attack-polished.png",
+    heroImagePath: "images/press/orders-attack-polished.webp",
+    imageAlt:
+      "Redacted WooCommerce orders list from a live FFL storefront, with order IDs and customer names covered, showing a run of failed $6.00 Direct orders.",
+    standalone: true,
+  },
+
+  {
     // FFLFW Partner Program release (Paul 2026-12-09 9:16 AM ET via Chief): listed on /press and in the sitemap. CA row id pending.
     slug: "ffl-firewall-announces-partner-program-to-turn-ecommerce-security-into-revenue-for-2a-companies",
     path: "/press/ffl-firewall-announces-partner-program-to-turn-ecommerce-security-into-revenue-for-2a-companies",
