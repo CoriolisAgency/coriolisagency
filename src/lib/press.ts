@@ -27,7 +27,7 @@ export const PRESS_POSTS: PressPost[] = [
     slug: "woocommerce-store-api-card-testing-attack-post-mortem",
     path: "/press/woocommerce-store-api-card-testing-attack-post-mortem",
     kicker: "Engineering post-mortem",
-    title: "A WooCommerce Card Testing Attack Post-Mortem From a Sunday Morning",
+    title: "Post Mortem: WooCommerce Card Testing Attack Stopped by FFL Firewall",
     dek: "A Sunday morning WooCommerce card testing attack post-mortem: how failed-order emails exposed a gap in our own design, and how we stopped it and shipped a fix.",
     date: "2026-12-27",
     dateLabel: "December 27, 2026",
