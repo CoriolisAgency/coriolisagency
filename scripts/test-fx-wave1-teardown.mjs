@@ -23,6 +23,14 @@ assert.match(wrap, /offer=teardown/);
 assert.match(wrap, /Add your store's web address so we know which site to review/);
 ok("lead API preserves offer=teardown");
 
+// Vercel runs api/*.js as Node ESM, which does not resolve extensionless relative imports (ERR_MODULE_NOT_FOUND, 500).
+for (const rel of ["api/lead.ts", "api/contact.ts"]) {
+  const src = read(rel);
+  assert.ok(src.includes('teardown-lead.js"'), rel + " imports ./teardown-lead.js with an explicit extension");
+  assert.ok(!src.includes('teardown-lead"'), rel + " has no extensionless local import");
+}
+ok("lead and contact APIs import ./teardown-lead.js");
+
 const contact = read("src/pages/contact.astro");
 assert.match(contact, /TeardownLeadScript/);
 assert.match(contact, /data-teardown-offer/);

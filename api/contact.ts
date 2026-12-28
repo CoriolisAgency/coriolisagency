@@ -1,5 +1,5 @@
 import { MIN_FILL_MS } from "@coriolis/lead-form";
-import { postLead } from "./teardown-lead";
+import { postLead } from "./teardown-lead.js";
 
 /**
  * Legacy alias for `/api/lead`. Old callers never sent `started_at`; the
