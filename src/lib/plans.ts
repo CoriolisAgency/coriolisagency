@@ -68,6 +68,8 @@ export const PLANS: Plan[] = [
       {
         label: "Marketplace Integrations:",
         items: [
+          // CA-MILITIA-GSE-LINK (Paul 2026-12-04 5:27 AM ET via Chief): first; gse-links turns the name into a new-tab link. The other entries stay plain text.
+          "GunSearchEngine.com",
           "GunBroker.com",
           "AmmoSeek.com",
           "Gun.Deals",
@@ -155,6 +157,7 @@ export const PLANS: Plan[] = [
         items: [
           "Google Analytics",
           "Google Search Console",
+          "GunSearchEngine.com",
           "Email & SMS",
         ],
       },
@@ -183,10 +186,11 @@ export const SETUP = [
       "Design Review and Revisions",
       "Advanced Search, Sort, and Filtering",
       "Pricing, Taxes, and Shipping Setup",
-      "FFL Cockpit Configuration (license included on Militia and above)",
-      "FFL Checkout Configuration (license included on Militia and above)",
+      "FFL Cockpit configuration for stores on Militia and higher plans",
+      "FFL Checkout configuration for stores on Militia and higher plans",
       "Payment Gateway Installation",
       "Email Capture Implementation",
+      "GunSearchEngine.com setup (free plan)",
       "DNS Configuration (Launch)",
       "Additional custom pages $125 each",
     ],
@@ -227,6 +231,10 @@ export const CAPABILITIES = [
   {
     title: "Feeds that sell",
     body: "AmmoSeek product feed and GunBroker listing automation are included on Militia. They are not a separate project.",
+  },
+  {
+    title: "Betsy on the domain",
+    body: "Basic setup includes free GunSearchEngine.com. Accelerator includes Betsy on the shop. Betsy lives on their site and answers search demand. This page is not an OEM product.",
   },
 ] as const;
 

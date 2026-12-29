@@ -26,16 +26,16 @@ export const SETUP_COPY = {
   basic: {
     kicker: "Custom online storefront",
     summary:
-      "Basic Setup gets you a custom online storefront on WooCommerce, with your own theme and homepage design, FFL Cockpit, FFL Checkout, your payment gateway, and email capture, so you can start selling online.",
+      "Basic Setup gets you a custom online storefront on WooCommerce, with your own theme and homepage design, your payment gateway, and email capture, so you can start selling online. If your store chooses Militia or a higher plan, we also configure FFL Cockpit and FFL Checkout during setup.",
     highlightsTitle: "Key pieces",
     highlights: [
       "WooCommerce custom theme and custom homepage design",
-      "FFL Cockpit and FFL Checkout licenses, configured",
+      "Setup of FFL Cockpit and FFL Checkout if you choose Militia or above",
       "Payment gateway installation and email capture",
       "Additional custom pages $125 each",
     ],
     step3Mini:
-      "A custom online storefront on WooCommerce with FFL Cockpit, FFL Checkout, your payment gateway, and email capture.",
+      "A custom online storefront on WooCommerce with your payment gateway and email capture. For stores on Militia or a higher plan, we also configure FFL Cockpit and FFL Checkout.",
   },
   retail: {
     kicker: "Full custom build",

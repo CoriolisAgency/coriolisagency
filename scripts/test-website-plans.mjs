@@ -126,6 +126,8 @@ if (fs.existsSync(dist)) {
   assert.match(wpHtml, /href="https:\/\/fflaccelerator.com\/"/);
   assert.doesNotMatch(wpHtml, /fflaccelerator\.com\/\?[^"]*utm_/);
   assert.equal(block(wpHtml, "setup"), block(ecoHtml, "setup"), "setup packages identical on both pages");
+  assert.ok(block(wpHtml, "setup").includes("<li>GunSearchEngine.com setup (free plan)</li>"), "setup bullet stays plain text on /website-plans, as on /ecommerce");
+  assert.ok(block(ecoHtml, "setup").includes("<li>GunSearchEngine.com setup (free plan)</li>"), "setup bullet stays plain text on /ecommerce");
   const sm = fs.readdirSync(dist).filter((f) => /^sitemap-\d+\.xml$/.test(f)).map((f) => fs.readFileSync(path.join(dist, f), "utf8")).join("");
   assert.match(sm, /<loc>https:\/\/www\.coriolisagency\.com\/website-plans<\/loc>/, "sitemap lists /website-plans");
   ok("built: canonical, one H1, cards identical on /website-plans and /ecommerce, nav item, sitemap");

@@ -27,7 +27,7 @@ const built = [join(root, "dist", "ecommerce", "index.html"), join(root, "dist",
 if (built) {
   const html = readFileSync(built, "utf8");
   // The gse-links build integration links the GunSearchEngine.com name site-wide, so allow its closing </a>.
-  assert.doesNotMatch(html, /GunSearchEngine.com(?:</a>)? Pro Included Free/, "built: GSE Pro removed");
+  assert.doesNotMatch(html, /GunSearchEngine\.com.{0,10}Pro Included Free/, "built: GSE Pro removed");
   assert.match(html, /<a href="https:\/\/www\.fflfirewall\.com\/" class="[^"]*!text-sky-400[^"]*" target="_blank" rel="noopener noreferrer">FFL Firewall<\/a> Included: the <s>\$79\/month<\/s> version, at no added cost/, "built: FFL Firewall link (new tab) + struck price");
   assert.equal((html.match(/<s>/g) ?? []).length, 1, "built: exactly one struck span on /ecommerce (FFL Firewall)");
   ok(`built ${built.slice(root.length + 1)}: strings, strike and link present`);
