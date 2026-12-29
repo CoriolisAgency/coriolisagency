@@ -1,5 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
+
+// Google review, 2026-12-10 (Trustindex, source: Google). Trimmed with ellipses only.
+const featuredReview = {
+  name: "Jason Panchou",
+  shop: "Trash Panda Armory LLC",
+  body: "…What made working with Coriolis Agency particularly rewarding was Paul and Joel's willingness to embrace this unconventional approach.…",
+};
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
 import TeardownLeadScript from "../components/TeardownLeadScript.astro";
 import { CANON_PATHS } from "../lib/site";
@@ -20,6 +28,8 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
     <section class="cr-intro" aria-labelledby="cr-h1">
       <p class="cr-eyebrow">Contact</p>
       <h1 id="cr-h1">Talk to the team that builds and runs your website</h1>
+
+      <GoogleReviews featured={featuredReview} />
 
       <dl class="cr-direct">
         <div class="cr-row"><dt>Call</dt><dd><a href="tel:+12792586771">(279) 258-6771</a></dd></div>
@@ -137,7 +147,7 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
   .cr-contact > * { min-width: 0; }
   .cr-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #c8960c; }
   .cr-contact h1 { margin: 22px 0 0; font-size: 72px; line-height: 1.0; letter-spacing: -.03em; font-weight: 600; color: #fff; max-width: none; text-wrap: balance; }
-  .cr-direct { margin: 56px 0 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .cr-direct { margin: 44px 0 0; border-top: 1px solid rgba(255,255,255,.16); }
   .cr-direct .cr-row { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.09); }
   .cr-direct dt { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #71717a; }
   .cr-direct dd { margin: 0; }
