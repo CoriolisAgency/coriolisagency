@@ -19,7 +19,7 @@
     "@astrojs/sitemap": "^3.7.3",
     "@coriolis/lead-form": "github:CoriolisAgency/lead-form#fe4ce2132557e259cc8bf00e1aee504d864b5a08",
     "@tailwindcss/vite": "^4.3.3",
-    "astro": "^7.2.0",
+    "astro": "^7.5.4",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
