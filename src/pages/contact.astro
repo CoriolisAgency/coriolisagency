@@ -3,67 +3,205 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
 import TeardownLeadScript from "../components/TeardownLeadScript.astro";
 import { CANON_PATHS } from "../lib/site";
-import { withBase } from "../lib/base";
-import { md } from "../lib/md";
 import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
-// CA-VOICE-P1 batch 3 (Paul yes via Chief, 2026-11-10 12:49 PM ET): copy from batch-3/contact.md, shipped as drafted.
+// Contact redesign v2 (Paul via Chief, 2026-12-28 7:26 PM ET, verbatim: "Build it and test it again after the merge so we are SURE it's working").
+// Copy is the approved v2 mockup, word for word. The shared lead-form script is kept as-is (rendered in a hidden holder so it binds this form);
+// the only addition is the capture-phase prepend of "Working on: <choice>" to the message before that script builds the payload.
 ---
 
 <BaseLayout
-  title="Contact Coriolis, LLC"
-  description="Talk to Coriolis in Greenville, SC about launching a WooCommerce gun store, migrating off a template platform, connecting your POS, or booking a free store ecommerce audit."
+  title="Contact Coriolis, Greenville, SC"
+  description="Talk to the team that builds and runs WooCommerce stores for independent gun stores."
   path="/contact"
   ogImagePath={CANON_PATHS.contactHero}
   emailCapture={false}
 >
-  <section class="flex grow shrink-0 items-center py-12 sm:py-16">
-    <div class="mx-auto grid w-full max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2">
-      <div class="min-w-0">
-        <p
-          class="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold"
-        >
-          Contact
-        </p>
-        <h1
-          class="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
-        >
-          Tell us what you need
-        </h1>
-        <img
-          src={withBase(CANON_PATHS.contactHero)}
-          alt="Agency Overwatch: website uptime monitoring and QRF"
-          width="1600"
-          height="900"
-          class="mt-6 w-full min-w-0 rounded-2xl object-cover ring-1 ring-white/10"
-        />
-        <h2 class="mt-6 text-xl font-semibold tracking-tight text-white">{"Talk straight to the team that builds and runs your store."}</h2>
-        <p class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400" set:html={md("Whether you're launching your first WooCommerce gun store, moving off AmmoReady or Gearfire, or wiring your POS register to your website, you'll hear back directly from our team in Greenville, SC with plain answers and exact pricing.")} />
-        <p class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400" set:html={md("Every site we build runs on your own domain with month-to-month hosting and no annual contract. Fill out the form, call [(279) 258-6771](tel:+12792586771), or email [support@coriolisagency.com](mailto:support@coriolisagency.com).")} />
-      </div>
+  <div class="cr-wrap cr-contact">
+    <section class="cr-intro" aria-labelledby="cr-h1">
+      <p class="cr-eyebrow">Contact</p>
+      <h1 id="cr-h1">Talk to the team that builds and runs your website</h1>
 
-      <div>
-        <div data-teardown-offer hidden class="mb-6">
-          <h2 class="text-xl font-semibold tracking-tight text-white">{TEARDOWN_OFFER_HEADING}</h2>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">{TEARDOWN_SHORT}</p>
+      <dl class="cr-direct">
+        <div class="cr-row"><dt>Call</dt><dd><a href="tel:+12792586771">(279) 258-6771</a></dd></div>
+        <div class="cr-row"><dt>Email</dt><dd><a href="mailto:support@coriolisagency.com">support@coriolisagency.com</a></dd></div>
+        <div class="cr-row"><dt>Office</dt><dd><span>Greenville, SC</span></dd></div>
+      </dl>
+    </section>
+
+    <section class="cr-formcol" aria-label="Contact form">
+      <div data-teardown-offer hidden class="cr-offer">
+        <h2>{TEARDOWN_OFFER_HEADING}</h2>
+        <p>{TEARDOWN_SHORT}</p>
+      </div>
+      <form
+        class="cr-form"
+        method="post"
+        action="/api/lead"
+        data-lf-form
+        data-lf-site="coriolisagency"
+        data-lf-action="/api/lead"
+        data-lf-sending="Sending…"
+        data-lf-success="Sent. We'll get back to you."
+        data-lf-error="Could not send. Try again, or call (279) 258-6771."
+        novalidate
+      >
+        <fieldset>
+          <legend class="cr-legend">What are you working on? <small>(optional)</small></legend>
+          <div class="cr-choices">
+            <label class="cr-choice"><input type="radio" name="working_on" value="New website build" checked /><span class="cr-n">01</span><span>New website build</span><span class="cr-mark" aria-hidden="true"></span></label>
+            <label class="cr-choice"><input type="radio" name="working_on" value="Switching from another platform" /><span class="cr-n">02</span><span>Switching from another platform</span><span class="cr-mark" aria-hidden="true"></span></label>
+            <label class="cr-choice"><input type="radio" name="working_on" value="Connecting my POS system" /><span class="cr-n">03</span><span>Connecting my POS system</span><span class="cr-mark" aria-hidden="true"></span></label>
+            <label class="cr-choice"><input type="radio" name="working_on" value="Something else" /><span class="cr-n">04</span><span>Something else</span><span class="cr-mark" aria-hidden="true"></span></label>
+          </div>
+        </fieldset>
+
+        <div class="cr-fields">
+          <div class="cr-field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="cr-field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required /></div>
+          <div class="cr-field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="cr-field"><label for="f-phone">Phone <small>(optional)</small></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <div class="cr-field cr-full"><label for="f-website">Website <small>(optional)</small></label><input id="f-website" name="website" type="url" placeholder="https://" autocomplete="url" /></div>
+          <input type="hidden" name="pillar" value="Ecommerce" data-lf-pillar />
+          <div class="cr-field cr-full"><label for="f-message">How can we help?</label><textarea id="f-message" name="message" rows="4" required></textarea></div>
+          <label class="cr-hp" aria-hidden="true">Company URL<input name="company_url" tabindex="-1" autocomplete="off" /></label>
         </div>
+
+        <div class="cr-actions">
+          <button class="cr-send" type="submit" data-lf-submit>Send <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" /></svg></button>
+          <p class="cr-note lf-note">Goes straight to our team in Greenville, SC.</p>
+        </div>
+        <p class="cr-status lf-status" data-lf-status role="status" aria-live="polite"></p>
+      </form>
+      {/* Loads the shared lead-form submit + attribution script unchanged. Its own form is hidden and inert. */}
+      <div class="cr-lf-holder" hidden aria-hidden="true" inert>
         <LeadForm site="coriolisagency" />
       </div>
-      {/* FFLFW-PARTNERS-LOGOS: ?message= prefills the message box as plain text (value, never HTML), capped at 500 chars, still editable. */}
-      <script is:inline>
-        (function () {
-          var params = new URLSearchParams(location.search);
-          var offerParam = params.get("offer");
-          if (offerParam === "ecommerce-audit" || offerParam === "teardown") {
-            var block = document.querySelector("[data-teardown-offer]");
-            if (block) block.hidden = false;
+    </section>
+  </div>
+
+  {/* FFLFW-PARTNERS-LOGOS: ?message= prefills the message box as plain text (value, never HTML), capped at 500 chars, still editable. */}
+  <script is:inline>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var offerParam = params.get("offer");
+      if (offerParam === "ecommerce-audit" || offerParam === "teardown") {
+        var block = document.querySelector("[data-teardown-offer]");
+        if (block) block.hidden = false;
+      }
+      var m = params.get("message");
+      if (!m) return;
+      var box = document.querySelector('form.cr-form[data-lf-form] textarea[name="message"]');
+      if (box && !box.value) box.value = m.slice(0, 500);
+    })();
+  </script>
+  {/* Prepend "Working on: <choice>" + blank line to the message before the shared script reads it; restore the visible text afterwards. */}
+  <script is:inline>
+    (function () {
+      var form = document.querySelector("form.cr-form[data-lf-form]");
+      if (!form) return;
+      form.addEventListener(
+        "submit",
+        function () {
+          var box = form.querySelector('textarea[name="message"]');
+          var picked = form.querySelector('input[name="working_on"]:checked');
+          if (!box || !picked || !picked.value) return;
+          var original = box.value;
+          var body = original.replace(/^Working on: [^\n]*\n\n/, "");
+          box.value = "Working on: " + picked.value + (body ? "\n\n" + body : "");
+          setTimeout(function () {
+            box.value = original;
+          }, 0);
+        },
+        true,
+      );
+      // Network failures and non-JSON errors show the approved error line, never a browser message and never "sent".
+      var statusEl = form.querySelector("[data-lf-status]");
+      var fallback = form.getAttribute("data-lf-error");
+      if (statusEl && fallback) {
+        new MutationObserver(function () {
+          if (!statusEl.classList.contains("lf-status-err")) return;
+          var t = statusEl.textContent || "";
+          if (/failed to fetch|networkerror|load failed|network request failed|^could not send\.?$/i.test(t.trim())) {
+            statusEl.textContent = fallback;
           }
-          var m = params.get("message");
-          if (!m) return;
-          var box = document.querySelector('form[data-lf-form] textarea[name="message"]');
-          if (box && !box.value) box.value = m.slice(0, 500);
-        })();
-      </script>
-      <TeardownLeadScript />
-    </div>
-  </section>
+        }).observe(statusEl, { childList: true, characterData: true, subtree: true, attributes: true });
+      }
+    })();
+  </script>
+  <TeardownLeadScript />
 </BaseLayout>
+
+<style is:global>
+  .cr-wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+  .cr-contact { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: 112px; padding-top: 104px; padding-bottom: 120px; flex: 1 0 auto; }
+  .cr-contact > * { min-width: 0; }
+  .cr-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #c8960c; }
+  .cr-contact h1 { margin: 22px 0 0; font-size: 72px; line-height: 1.0; letter-spacing: -.03em; font-weight: 600; color: #fff; max-width: none; text-wrap: balance; }
+  .cr-direct { margin: 56px 0 0; border-top: 1px solid rgba(255,255,255,.16); }
+  .cr-direct .cr-row { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; padding: 28px 0; border-bottom: 1px solid rgba(255,255,255,.09); }
+  .cr-direct dt { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #71717a; }
+  .cr-direct dd { margin: 0; }
+  .cr-direct dd a, .cr-direct dd span { font-size: 30px; line-height: 1.15; letter-spacing: -.015em; font-weight: 500; color: #fff; transition: color .15s; }
+  .cr-direct dd a { border-bottom: 1px solid transparent; padding-bottom: 2px; text-decoration: none; }
+  .cr-direct dd a:hover { color: #c8960c; border-bottom-color: #c8960c; }
+
+  .cr-formcol { padding-top: 6px; }
+  .cr-offer { margin: 0 0 32px; }
+  .cr-offer h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.025em; color: #fff; }
+  .cr-offer p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #a1a1aa; }
+  .cr-form { margin: 0; position: relative; }
+  .cr-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .cr-legend { display: block; float: none; width: 100%; padding: 0; margin: 0 0 18px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #c8960c; }
+  .cr-legend small { font-size: 11px; font-weight: 500; letter-spacing: .04em; text-transform: none; color: #71717a; margin-left: 8px; }
+  .cr-choices { border-top: 1px solid rgba(255,255,255,.16); }
+  .cr-choice { position: relative; display: flex; align-items: center; gap: 16px; padding: 15px 2px; border-bottom: 1px solid rgba(255,255,255,.09); cursor: pointer; color: #d4d4d8; font-size: 17px; transition: color .15s; }
+  .cr-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .cr-choice .cr-n { font-size: 12px; font-weight: 600; letter-spacing: .08em; color: #71717a; width: 22px; font-variant-numeric: tabular-nums; }
+  .cr-choice .cr-mark { margin-left: auto; width: 18px; height: 18px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; position: relative; flex: none; transition: border-color .15s; }
+  .cr-choice:hover { color: #fff; }
+  .cr-choice:hover .cr-mark { border-color: rgba(255,255,255,.6); }
+  .cr-choice input:checked ~ .cr-n { color: #c8960c; }
+  .cr-choice:has(input:checked) { color: #fff; }
+  .cr-choice input:checked ~ .cr-mark { border-color: #c8960c; background: #c8960c; }
+  .cr-choice input:checked ~ .cr-mark::after { content: ""; position: absolute; left: 5px; top: 2.5px; width: 5px; height: 9px; border: solid #0a1220; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .cr-choice input:focus-visible ~ .cr-mark { outline: 2px solid #c8960c; outline-offset: 3px; }
+
+  .cr-fields { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; row-gap: 34px; margin-top: 52px; }
+  .cr-field { display: flex; flex-direction: column; min-width: 0; }
+  .cr-field.cr-full { grid-column: 1 / -1; }
+  .cr-field label { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #a1a1aa; margin-bottom: 6px; }
+  .cr-field label small { font-weight: 500; letter-spacing: .02em; text-transform: none; color: #71717a; margin-left: 6px; }
+  .cr-field input, .cr-field textarea { appearance: none; background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.24); border-radius: 0; color: #fff; font: inherit; font-size: 18px; padding: 10px 0 12px; outline: none; width: 100%; transition: border-color .15s; box-shadow: none; }
+  .cr-field textarea { resize: vertical; min-height: 112px; line-height: 1.5; }
+  .cr-field input::placeholder, .cr-field textarea::placeholder { color: #52525b; }
+  .cr-field input:focus, .cr-field textarea:focus { border-bottom-color: #c8960c; box-shadow: 0 1px 0 0 #c8960c; }
+  .cr-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  .cr-actions { display: flex; align-items: center; gap: 28px; margin-top: 44px; flex-wrap: wrap; }
+  .cr-send { display: inline-flex; align-items: center; gap: 14px; background: #c8960c; color: #0a1220; border: 0; border-radius: 2px; padding: 17px 34px; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .cr-send:hover { background: #e0a910; }
+  .cr-send:disabled { opacity: .6; cursor: default; }
+  .cr-send svg { width: 18px; height: 18px; }
+  .cr-note { margin: 0; font-size: 14px; color: #71717a; }
+  .cr-status { margin: 18px 0 0; font-size: 15px; color: #a1a1aa; min-height: 0; }
+  .cr-status:empty { display: none; }
+  .cr-status.lf-status-ok { color: #7dd3fc; }
+  .cr-status.lf-status-err { color: #fcd34d; }
+
+  @media (max-width: 1100px) {
+    .cr-contact { column-gap: 64px; }
+    .cr-contact h1 { font-size: 56px; }
+  }
+  @media (max-width: 900px) {
+    .cr-contact { grid-template-columns: 1fr; row-gap: 72px; padding-top: 56px; padding-bottom: 72px; }
+    .cr-contact h1 { font-size: 44px; max-width: none; margin-top: 18px; }
+    .cr-direct { margin-top: 44px; }
+    .cr-direct .cr-row { grid-template-columns: 72px 1fr; padding: 18px 0; }
+    .cr-direct dd a, .cr-direct dd span { font-size: 21px; letter-spacing: -.01em; }
+    .cr-formcol { padding-top: 0; }
+    .cr-fields { grid-template-columns: 1fr; row-gap: 28px; margin-top: 44px; }
+    .cr-choice { font-size: 16px; }
+    .cr-actions { margin-top: 36px; gap: 18px; }
+    .cr-send { width: 100%; justify-content: center; }
+  }
+</style>
