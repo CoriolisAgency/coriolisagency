@@ -163,11 +163,6 @@ export const PLANS: Plan[] = [
       },
       "Minor site updates as needed",
       "Up to 2 hours of other tech work a month ($250 value at $125/hour)",
-      // CA-ECOMMERCE-INCLUDED-FREE (Paul's copy, 2026-11-24 11:42 AM ET via Chief): prices struck through, both included free.
-      {
-        html: "GunSearchEngine.com Pro Included Free (<s>$99/month</s>)",
-        text: "GunSearchEngine.com Pro Included Free ($99/month)",
-      },
       {
         html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included: the <s>$79/month</s> version, at no added cost`,
         text: "FFL Firewall Included: the $79/month version, at no added cost",
@@ -191,8 +186,8 @@ export const SETUP = [
       "Design Review and Revisions",
       "Advanced Search, Sort, and Filtering",
       "Pricing, Taxes, and Shipping Setup",
-      "FFL Cockpit License & Configuration",
-      "FFL Checkout License & Configuration",
+      "FFL Cockpit configuration for stores on Militia and higher plans",
+      "FFL Checkout configuration for stores on Militia and higher plans",
       "Payment Gateway Installation",
       "Email Capture Implementation",
       "GunSearchEngine.com setup (free plan)",
