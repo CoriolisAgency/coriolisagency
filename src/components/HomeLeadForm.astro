@@ -121,6 +121,11 @@ const selectedPillar = HOME_PILLAR_OPTIONS.includes(
     if (form.getAttribute("data-lf-ready") === "1") return;
     form.setAttribute("data-lf-ready", "1");
     var started = Date.now();
+    // Monotonic clock: elapsed time is immune to a device clock that runs fast or jumps.
+    var startedPerf =
+      typeof performance !== "undefined" && typeof performance.now === "function"
+        ? performance.now()
+        : null;
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var statusEl = form.querySelector("[data-lf-status]");
@@ -144,7 +149,9 @@ const selectedPillar = HOME_PILLAR_OPTIONS.includes(
         page: location.pathname,
         landing: landing,
         ref: ref,
-        started_at: started
+        started_at: started,
+        elapsed_ms:
+          startedPerf === null ? undefined : Math.max(0, Math.round(performance.now() - startedPerf))
       };
       for (var i = 0; i < PARAMS.length; i++) {
         var key = PARAMS[i];

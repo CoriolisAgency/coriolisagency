@@ -77,6 +77,40 @@ function clientIp(request: Request): string {
   return request.headers.get("x-real-ip")?.trim().slice(0, 80) || "unknown";
 }
 
+function requestSite(request: Request): string {
+  const host = (request.headers.get("x-forwarded-host") || request.headers.get("host") || "")
+    .split(",")[0]!
+    .trim()
+    .toLowerCase();
+  return host || "unknown";
+}
+
+// Structured, no PII: the site host and the drop reason only.
+function logSilentDrop(request: Request, reason: string): void {
+  console.warn(JSON.stringify({ event: "lead_silent_drop", endpoint: "shot-show-intake", reason, site: requestSite(request) }));
+}
+
+function readNumber(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+/**
+ * Fill-time check. elapsed_ms (client monotonic clock) wins when present.
+ * Otherwise started_at is compared with server time; a start in the future
+ * means the visitor's clock runs fast, not a bot, so it is accepted.
+ */
+function fillTimeDropReason(body: Record<string, unknown>, now: number): string | null {
+  const elapsed = readNumber(body.elapsed_ms);
+  if (elapsed !== null && elapsed >= 0) return elapsed < MIN_FILL_MS ? "too_fast" : null;
+  const started = readNumber(body.started_at);
+  if (started === null) return "missing_start";
+  const delta = now - started;
+  if (delta < 0) return null;
+  return delta < MIN_FILL_MS ? "too_fast" : null;
+}
+
 function isForeignOrigin(request: Request): boolean {
   if (request.headers.get("sec-fetch-site") === "cross-site") return true;
   const origin = request.headers.get("origin");
@@ -126,11 +160,17 @@ export async function POST(request: Request): Promise<Response> {
     return json(400, { ok: false, error: "Could not read the request." });
   }
 
-  // Honeypot and too-fast submits: answer ok, forward nothing.
-  if (clean(body.company_url, 200)) return json(200, { ok: true });
-  const started = Number(body.started_at);
+  // Honeypot and too-fast submits: answer ok, forward nothing. Each drop is logged.
+  if (clean(body.company_url, 200)) {
+    logSilentDrop(request, "honeypot");
+    return json(200, { ok: true });
+  }
   const now = Date.now();
-  if (!Number.isFinite(started) || now - started < MIN_FILL_MS) return json(200, { ok: true });
+  const timingDrop = fillTimeDropReason(body, now);
+  if (timingDrop) {
+    logSilentDrop(request, timingDrop);
+    return json(200, { ok: true });
+  }
 
   if (isForeignOrigin(request)) return json(403, { ok: false, error: "Could not send the request." });
   if (rateLimited(clientIp(request), now)) {
