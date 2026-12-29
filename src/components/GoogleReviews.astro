@@ -6,18 +6,27 @@ import {
   GOOGLE_REVIEWS_HREF,
 } from "../lib/google-reviews";
 
+interface ReviewQuote {
+  name: string;
+  shop: string;
+  body: string;
+}
+
 interface Props {
   /** CA-VOICE-P1: optional line above the quotes. */
   intro?: string;
+  /** Compact editorial variant for the /contact page. Default keeps the homepage strip. */
+  featured?: ReviewQuote;
 }
-const { intro } = Astro.props;
+const { featured, intro } = Astro.props;
+const quotes: readonly ReviewQuote[] = featured ? [featured] : GOOGLE_REVIEW_QUOTES;
 const starIndexes = [0, 1, 2, 3, 4] as const;
 const ratingLabel = `${GOOGLE_REVIEW_RATING.toFixed(1)} out of 5 stars on Google`;
 ---
 
-<section class="border-b border-zinc-800/80 bg-zinc-950/40">
-  <div class="mx-auto w-full max-w-7xl px-4 py-14 sm:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+<section class={featured ? "gr-editorial" : "border-b border-zinc-800/80 bg-zinc-950/40"}>
+  <div class={featured ? "gr-editorial-inner" : "mx-auto w-full max-w-7xl px-4 py-14 sm:px-6"}>
+    <div class={featured ? "gr-badge flex flex-wrap items-center justify-between gap-4" : "flex flex-wrap items-end justify-between gap-4"}>
       <div class="flex min-w-0 items-start gap-3 sm:gap-4">
         <span
           class="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.08)]"
@@ -75,7 +84,7 @@ const ratingLabel = `${GOOGLE_REVIEW_RATING.toFixed(1)} out of 5 stars on Google
       </div>
       <a
         href={GOOGLE_REVIEWS_HREF}
-        class={linkClass}
+        class={featured ? "gr-read" : linkClass}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -83,10 +92,10 @@ const ratingLabel = `${GOOGLE_REVIEW_RATING.toFixed(1)} out of 5 stars on Google
       </a>
     </div>
     {intro && <p class="mt-6 text-sm leading-relaxed text-zinc-400">{intro}</p>}
-    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
+    <div class={featured ? "gr-featured" : "mt-8 grid grid-cols-1 gap-4 md:grid-cols-3"}>
       {
-        GOOGLE_REVIEW_QUOTES.map((q) => (
-          <blockquote class="flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6 ring-1 ring-gold/15">
+        quotes.map((q) => (
+          <blockquote class={featured ? "gr-quote flex flex-col" : "flex flex-col rounded-2xl border border-zinc-800 bg-zinc-950/60 p-6 ring-1 ring-gold/15"}>
             <p
               class="inline-flex items-center gap-0.5 text-[#fbbc04]"
               aria-hidden="true"
@@ -110,3 +119,126 @@ const ratingLabel = `${GOOGLE_REVIEW_RATING.toFixed(1)} out of 5 stars on Google
     </div>
   </div>
 </section>
+
+<style>
+  .gr-editorial {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    background: #0a1220;
+  }
+  .gr-badge > div {
+    align-items: center;
+    gap: 12px;
+  }
+  .gr-editorial .gr-badge > div > span:first-child {
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    box-shadow: none;
+  }
+  .gr-editorial .gr-badge > div > span:first-child svg {
+    width: 20px;
+    height: 20px;
+  }
+  .gr-editorial .gr-badge > div > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .gr-editorial .gr-badge p:first-child {
+    color: #c8960c;
+    letter-spacing: 0.14em;
+  }
+  .gr-editorial .gr-badge > div > div > p:last-child {
+    margin-top: 0;
+    column-gap: 8px;
+  }
+  .gr-editorial .gr-badge > div > div > p:last-child > span:first-child {
+    font-size: 20px;
+    line-height: 1;
+  }
+  .gr-editorial svg {
+    filter: none;
+  }
+  .gr-editorial .gr-badge svg.h-6 {
+    width: 18px;
+    height: 18px;
+  }
+  .gr-editorial .gr-badge svg.h-6 {
+    color: #c8960c;
+  }
+  .gr-editorial .gr-badge > a {
+    color: #a1a1aa;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .gr-editorial .gr-badge > a:hover,
+  .gr-editorial .gr-badge > a:focus-visible {
+    color: #c8960c;
+  }
+  .gr-featured {
+    margin-top: 28px;
+  }
+  .gr-quote {
+    margin: 0;
+    padding: 0 0 0 20px;
+    border: 0;
+    border-left: 2px solid #c8960c;
+    border-radius: 0;
+    background: transparent;
+  }
+  .gr-quote > p:first-child {
+    color: #c8960c;
+  }
+  .gr-quote > p:nth-child(2) {
+    margin: 14px 0 0;
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: #e4e4e7;
+  }
+  .gr-quote > footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+    margin-top: 18px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .gr-quote > footer p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .gr-quote > footer p:first-child {
+    color: #fff;
+  }
+  .gr-quote > footer p:last-child {
+    color: #a1a1aa;
+  }
+  .gr-quote > footer p:last-child::before {
+    content: "·";
+    margin-right: 10px;
+    color: #71717a;
+  }
+  @media (max-width: 900px) {
+    .gr-editorial .gr-badge {
+      gap: 12px;
+    }
+    .gr-editorial {
+      margin-top: 32px;
+      padding-top: 24px;
+    }
+    .gr-featured {
+      margin-top: 22px;
+    }
+    .gr-quote > p:nth-child(2) {
+      font-size: 18px;
+    }
+  }
+</style>
