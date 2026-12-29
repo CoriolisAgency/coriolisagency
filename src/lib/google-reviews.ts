@@ -22,7 +22,7 @@ export const GOOGLE_REVIEW_QUOTES = [
     body: "…Paul and his team have taken the time to understand that we are not a simple one-category retail operation… They have been responsive, patient, and willing to work through the details instead of giving us a one-size-fits-all website.…",
   },
   {
-    name: "Thomas",
+    name: "Nightshade Optics",
     shop: "Nightshade Optics",
     body: "…What really stands out is that Paul didn’t just create the site and disappear; he’s been there for us even after launch, offering ongoing support… Highly recommend his work—five stars all the way.",
   },
