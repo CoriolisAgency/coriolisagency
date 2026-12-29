@@ -1,0 +1,24 @@
+name: Lead smoke
+
+on:
+  deployment_status:
+
+permissions: {}
+
+jobs:
+  smoke:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: POST /api/lead in smoke mode
+        env:
+          LEAD_SMOKE_SECRET: ${{ secrets.LEAD_SMOKE_SECRET }}
+          SMOKE_BASE_URL: https://www.coriolisagency.com
+        run: node scripts/smoke-lead.mjs
