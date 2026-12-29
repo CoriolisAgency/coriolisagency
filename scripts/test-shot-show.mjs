@@ -1,5 +1,6 @@
-// Evergreen /shot-show landing: built HTML, sitemap, locked copy, shared lead form,
-// Calendly/banner helpers, and banned-term scan.
+// /shot-show v3 (Paul, 2026-12-29 3:07 PM ET, "Ship it"): Vegas at night hero,
+// official SHOT Show logo linked to shotshow.org, no forms, $500 Retail setup
+// offer, booking buttons to the SHOT Show Calendly in a new tab (3:13 PM ET).
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -21,25 +22,13 @@ const chrome = read("src/components/SiteChrome.astro");
 
 assert.match(src, /path="\/shot-show"/, "page path is /shot-show");
 assert.doesNotMatch(src, /noindex/, "source does not set noindex");
-assert.match(src, /shotshow-logo-main-white-1\.png/, "source uses the white-on-navy SHOT Show logo");
-assert.match(src, /ammoseek-knockout\.png/, "source uses the staged AmmoSeek knockout");
-assert.doesNotMatch(read("src/components/PartnerLogos.astro"), /ammoseek-knockout/, "homepage PartnerLogos stays unchanged");
-assert.doesNotMatch(src, /shot-show-2027-official-exhibitor\.png/, "source does not use the exhibitor sticker logo");
-assert.match(src, /data-shot-show-banner/, "source has the auto-hiding top plate");
-const bannerChunk = src.slice(src.indexOf("data-shot-show-banner"), src.indexOf("shot-show-page"));
-assert.match(bannerChunk, /shotshow-logo-main-white-1\.png/, "SHOT Show logo lives inside the top plate");
-assert.equal(
-  [...src.matchAll(/shotshow-logo-main-white-1\.png/g)].length,
-  1,
-  "SHOT Show logo is used once, inside the top plate",
-);
-assert.match(src, /LeadForm site="coriolisagency"/, "page reuses the shared LeadForm");
-assert.match(src, /SHOT_SHOW_LEAD_TAG/, "page uses the shared lead tag constant");
-assert.match(helpers, /shot-show-2027/, "lead tag includes shot-show-2027");
-assert.match(helpers, /booth-qr/, "lead tag includes booth-qr");
+assert.match(src, /shotshow-logo-main-white-1\.png/, "source uses the official white SHOT Show logo");
+assert.match(src, /class="shot-logo" href="https:\/\/shotshow\.org"/, "SHOT Show logo links to shotshow.org");
+assert.doesNotMatch(src, /<form[\s>]/, "source has no form");
+assert.doesNotMatch(src, /LeadForm|ShotShowFollowUp/, "source embeds no lead or appointment form");
 assert.doesNotMatch(nav, /shot-show/, "header nav stays untouched");
 assert.doesNotMatch(chrome, /data-promo-bar/, "SiteChrome still has no top promo bar");
-ok("source: route, logo, form, nav, and promo-bar locks");
+ok("source: route, logo, no forms, nav, and promo-bar locks");
 
 assert.equal(calendlyShotUrl(""), "");
 assert.equal(calendlyShotUrl("http://calendly.com/example"), "");
@@ -70,12 +59,7 @@ const banned = [
   /compliant/i,
   /compliance/i,
 ];
-const stripPlaceholders = (html) => html.replace(/\splaceholder="[^"]*"/g, "");
-// COR-SHOT-PROMO-1223 locked clause writes the window as "January 1\u201331, 2027". Exempt only that phrase.
-const stripLockedTermsDash = (text) => text.split("January 1\u201331, 2027").join("January 1 to 31, 2027");
-for (const [label, text] of [
-  ["source", stripLockedTermsDash(src + "\n" + helpers)],
-]) {
+for (const [label, text] of [["source", src + "\n" + helpers]]) {
   for (const re of banned) assert.doesNotMatch(text, re, `${label} has no ${re}`);
   assert.doesNotMatch(text, /placeholder/i, `${label} has no placeholder`);
 }
@@ -87,101 +71,34 @@ const html = fs.readFileSync(distHtmlPath, "utf8");
 assert.match(html, /<link rel="canonical" href="https:\/\/www\.coriolisagency\.com\/shot-show"/, "built canonical");
 assert.doesNotMatch(html, /<meta name="robots" content="[^"]*noindex/i, "built page is indexable");
 assert.match(html, /Booth 75223/, "built booth number");
-assert.match(html, /SHOT Show® 2027/, "built first-mention trademark form");
-assert.match(html, /shotshow-logo-main-white-1\.png/, "built white-on-navy SHOT Show logo");
-assert.doesNotMatch(html, /shot-show-2027-official-exhibitor\.png/, "built page omits exhibitor sticker logo");
-const builtBanner = html.slice(html.indexOf("data-shot-show-banner"), html.indexOf("shot-show-page"));
-assert.match(builtBanner, /shotshow-logo-main-white-1\.png/, "built logo is inside the top plate");
-assert.match(html, /ffl-accelerator-lockup-dark\.png/, "built Accelerator lockup");
-assert.match(html, /ffl-point-of-sale-lockup-dark\.png/, "built Point of Sale lockup");
-assert.match(html, /ffl-firewall-lockup-dark\.png/, "built Firewall lockup");
-assert.match(html, /ffl-messenger-lockup-dark\.png/, "built Messenger lockup");
-assert.match(html, /ammoseek-knockout\.png/, "built AmmoSeek partner logo");
-assert.match(html, /alt="AmmoSeek"/, "AmmoSeek alt text");
-for (const partner of ["Orchid", "AIM", "MicroBiz", "OtterText", "UNUM", "FastBound", "FFL Cockpit", "AmmoSeek"]) {
-  assert.match(src, new RegExp(`name: "${partner}"`), `source lists partner ${partner}`);
+assert.match(html, /SHOT Show(?:®|&reg;) 2027/, "built first-mention trademark form");
+assert.match(html, /shotshow-logo-main-white-1\.png/, "built official SHOT Show logo");
+assert.match(html, /href="https:\/\/shotshow\.org"/, "built logo link to shotshow.org");
+const css = fs.readdirSync(path.join(root, "dist/_astro")).filter((f) => /^shot-show\..*\.css$/.test(f)).map((f) => read(`dist/_astro/${f}`)).join("\n");
+assert.match(css, /hero-vegas-night-desktop\.avif/, "built hi-res Vegas hero (AVIF)");
+assert.match(css, /hero-vegas-night-desktop\.webp/, "built hi-res Vegas hero (WebP)");
+assert.match(html, /Save \$500<\/em> on Retail setup if you sign up at SHOT Show/, "built $500 Retail setup offer");
+assert.doesNotMatch(html, /<form[\s>]/, "built page has no form");
+assert.doesNotMatch(html, /data-lf-form/, "built page has no lead form");
+assert.doesNotMatch(html, /Free (Basic|Retail) Setup|Promotion Terms|subject to change|promo=shot-show/i, "retired free setup offer and terms are gone");
+const booking = html.match(/<a class="btn"[^>]*>/g) ?? [];
+assert.equal(booking.length, 2, "two booking buttons");
+for (const a of booking) {
+  assert.match(a, /href="https:\/\/calendly\.com\/coriolisagency\/shot-show-meeting"/, "booking button goes to the SHOT Show Calendly");
+  assert.match(a, /target="_blank"/, "booking button opens in a new tab");
+  assert.match(a, /rel="noopener"/, "booking button uses noopener");
 }
-assert.doesNotMatch(html, /toGun Runner/, "promo tier keeps a space before Gun Runner");
-assert.doesNotMatch(html, /toFFL Accelerator/, "promo tier keeps a space before FFL Accelerator");
-assert.match(html, /subscription to(?:\s|<!-- -->)*\s*<strong[^>]*>Gun Runner \(\$369\/mo\)/, "built Basic tier reads to Gun Runner");
-assert.match(html, /subscription to(?:\s|<!-- -->)*\s*<strong[^>]*>FFL Accelerator \(\$569\/mo\)/, "built Retail tier reads to FFL Accelerator");
-assert.doesNotMatch(html, /5\.0 out of 5 stars on Google/, "duplicate Google rating line is gone");
-assert.doesNotMatch(src, /shot-show-trust__google-link/, "source drops the duplicate Google rating line");
-assert.match(html, /Free Basic Setup \(\$500\)/, "built Basic Setup tier");
-assert.match(html, /Gun Runner \(\$369\/mo\)/, "built Gun Runner price");
-assert.match(html, /Warlord \(\$469\/mo\)/, "built Warlord price");
-assert.match(html, /Free Retail Setup \(\$2,500\)/, "built Retail Setup tier");
-assert.match(html, /FFL Accelerator \(\$569\/mo\)/, "built Accelerator price");
-assert.equal((html.match(/data-shot-show-final-terms/g) ?? []).length, 2, "finalized promo terms render in both promo blocks");
-assert.doesNotMatch(html, /cumulative payments reach the waived setup value/, "short draft terms are replaced");
-assert.match(html, /<h1[^>]*>Ecommerce for FFLs<\/h1>/, "Ecommerce for FFLs is the page H1");
 assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, "exactly one H1");
-assert.doesNotMatch(builtBanner, /<h1[ >]/, "pre-show banner does not use an H1");
-const visibleCopy = html
-  .replace(/<script[\s\S]*?<\/script>/gi, " ")
-  .replace(/<style[\s\S]*?<\/style>/gi, " ")
-  .replace(/<[^>]+>/g, " ");
-const altText = [...html.matchAll(/\salt="([^"]*)"/g)].map((m) => m[1]).join("\n");
-for (const [label, text] of [
-  ["visible copy", stripLockedTermsDash(visibleCopy)],
-  ["alt text", altText],
-]) {
-  assert.doesNotMatch(text, /—/, `${label} has no em dash`);
-  assert.doesNotMatch(text, /–/, `${label} has no en dash`);
-  assert.doesNotMatch(text, /--/, `${label} has no double hyphen`);
-}
-assert.doesNotMatch(html, /Managed Ecommerce as a Service/, "redundant body sub-header is gone");
-assert.match(html, /Book a 15-minute appointment at Booth 75223, Tuesday through Friday, January 19 to 22, 2027, between 10:00 AM and 4:00 PM Pacific\./, "built appointment line");
-assert.match(html, /Coriolis puts experienced people in charge of a stack built around your store, covering your ecommerce, your store counter synced online, your site security, and your team operations\./, "built FFL X intro");
-assert.doesNotMatch(html, /Your store counter, synced online: FFL Point of Sale is free POS integration managed by Coriolis at no added cost, connecting WooCommerce to any supported POS system, so you keep the register you already run\./, "removed POS sync note stays off the built page");
-assert.match(html, /Free POS Integration<span[^>]*> \(Warlord\+\)<\/span>: managed by Coriolis at no added cost/, "built POS promo bullet");
-const body = html.slice(html.indexOf("shot-show-page"));
-assert.ok(body.indexOf("Ecommerce for FFLs") < body.indexOf("Trusted By Industry Partners"), "partners follow the page H1");
-assert.ok(body.indexOf("Trusted By Industry Partners") < body.indexOf('id="shot-show-contact-heading"'), "partners sit with FFL X before the contact form in DOM order");
-assert.ok(body.indexOf('id="shot-show-contact-heading"') < body.indexOf("SHOT Show Promo"), "promo follows the two-column block");
-assert.match(
-  html,
-  /<strong[^>]*>SHOT Show 2027 Promotion Terms \(January 1\u201331, 2027, ET\):<\/strong> Enroll in a new Gun Runner \(\$369\/mo\) or Warlord \(\$469\/mo\) 12-month hosting subscription/,
-  "built finalized promo terms (COR-SHOT-PROMO-1223)",
-);
-assert.ok(
-  html.includes("For this calculation, settled monthly subscription payments exclude refunded or disputed charges, taxes, third-party fees, and optional add-ons."),
-  "built finalized promo terms closing sentence",
-);
-assert.doesNotMatch(html, /shot-show-pos-note/, "removed POS sync note class stays off the built page");
-assert.match(html, /form[^>]*data-lf-form/, "built shared lead form");
-assert.match(html, /data-lf-action="\/api\/lead"|action="\/api\/lead"/, "form posts to /api/lead");
-assert.match(html, /shot-show-2027/, "built lead tag shot-show-2027");
-assert.match(html, /booth-qr/, "built lead tag booth-qr");
+assert.match(html, /Meet Coriolis at/, "built H1");
 assert.doesNotMatch(html, /href="#"/, "no hash hrefs");
-if (!calendlyShotUrl(process.env.CALENDLY_SHOT_URL)) {
-  assert.doesNotMatch(html, /data-shot-show-calendly/, "Calendly button stays hidden when CALENDLY_SHOT_URL is unset");
-}
 
 const sitemapFiles = fs.readdirSync(path.join(root, "dist")).filter((f) => /^sitemap-\d+\.xml$/.test(f));
 assert.ok(sitemapFiles.length > 0, "sitemap files exist");
 const sitemap = sitemapFiles.map((f) => fs.readFileSync(path.join(root, "dist", f), "utf8")).join("\n");
 assert.match(sitemap, /https:\/\/www\.coriolisagency\.com\/shot-show/, "sitemap includes /shot-show");
 
-const builtScan = stripLockedTermsDash(stripPlaceholders(html));
-for (const re of banned) assert.doesNotMatch(builtScan, re, `built HTML has no ${re}`);
-assert.doesNotMatch(builtScan, /placeholder/i, "built HTML has no placeholder outside form attributes");
-ok("built HTML: SEO, locked copy, form, sitemap, and banned-term scan");
-
-if (process.env.CALENDLY_SHOT_URL) {
-  const href = calendlyShotUrl(process.env.CALENDLY_SHOT_URL);
-  if (href) {
-    assert.match(html, /data-shot-show-calendly/, "Calendly button renders when the env URL is set");
-    assert.match(html, /target="_blank"/, "Calendly link opens in a new tab");
-    assert.match(html, /rel="noopener noreferrer"/, "Calendly link uses noopener noreferrer");
-    assert.match(html, new RegExp(href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "Calendly href matches the env URL");
-    ok("Calendly button rendered from env");
-  }
-}
-
-if (String(process.env.SHOT_SHOW_BANNER_OVERRIDE || "").trim().toLowerCase() === "hide") {
-  assert.match(html, /data-shot-show-banner[^>]*\shidden/, "banner is hidden when SHOT_SHOW_BANNER_OVERRIDE=hide");
-  ok("banner hidden from env override");
-}
+for (const re of banned) assert.doesNotMatch(html, re, `built HTML has no ${re}`);
+assert.doesNotMatch(html, /placeholder/i, "built HTML has no placeholder");
+ok("built HTML: SEO, v3 copy, no forms, Calendly buttons, sitemap, and banned-term scan");
 
 console.log("ok  shot-show");

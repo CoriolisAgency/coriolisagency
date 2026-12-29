@@ -155,7 +155,8 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
   .cr-direct dd a { border-bottom: 1px solid transparent; padding-bottom: 2px; text-decoration: none; }
   .cr-direct dd a:hover { color: #c8960c; border-bottom-color: #c8960c; }
 
-  .cr-formcol { padding-top: 6px; }
+  /* Contact form card (Paul, 2026-12-29 3:14 PM ET): right column in one dark card, top aligned with the CONTACT eyebrow, bottom with the Office row. */
+  .cr-formcol { display: flex; flex-direction: column; padding: 44px 48px 48px; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; background: linear-gradient(180deg, #101a2c 0%, #0d1626 100%); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
   .cr-offer { margin: 0 0 32px; }
   .cr-offer h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.025em; color: #fff; }
   .cr-offer p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #a1a1aa; }
@@ -208,7 +209,7 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
     .cr-direct { margin-top: 44px; }
     .cr-direct .cr-row { grid-template-columns: 72px 1fr; padding: 18px 0; }
     .cr-direct dd a, .cr-direct dd span { font-size: 21px; letter-spacing: -.01em; }
-    .cr-formcol { padding-top: 0; }
+    .cr-formcol { width: 100%; padding: 28px 20px 32px; border-radius: 14px; }
     .cr-fields { grid-template-columns: 1fr; row-gap: 28px; margin-top: 44px; }
     .cr-choice { font-size: 16px; }
     .cr-actions { margin-top: 36px; gap: 18px; }
