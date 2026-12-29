@@ -13,6 +13,14 @@ import { withBase } from "../lib/base";
 import { md } from "../lib/md";
 
 const heroSlides = [
+  // SHOT Show 2027 slide, first in the stack (Paul, 2026-12-29 3:08 PM ET). Whole slide links to /shot-show.
+  {
+    src: "brand/shot-show/shot-show-slide.jpg",
+    webp: "brand/shot-show/shot-show-slide.webp",
+    alt: "Meet Coriolis at SHOT Show 2027, Booth 75223, January 19 to 22, 2027, in Las Vegas.",
+    label: "SHOT Show 2027, Booth 75223",
+    href: "/shot-show",
+  },
   {
     src: CANON_PATHS.jkOutdoors,
     webp: CANON_PATHS.jkOutdoorsWebp,
@@ -137,6 +145,19 @@ const heroSlides = [
                 </picture>
               );
               return (
+                "href" in slide ? (
+                  <a
+                    href={withBase(slide.href)}
+                    class:list={[
+                      "hero-slider__slide col-start-1 row-start-1 block w-full min-w-0",
+                      i === 0 && "is-active",
+                    ]}
+                    data-slide={i}
+                    aria-hidden={i === 0 ? "false" : "true"}
+                  >
+                    {img}
+                  </a>
+                ) : (
                 <div
                   class:list={[
                     "hero-slider__slide col-start-1 row-start-1 block w-full min-w-0",
@@ -147,6 +168,7 @@ const heroSlides = [
                 >
                   {img}
                 </div>
+                )
               );
             })
           }
