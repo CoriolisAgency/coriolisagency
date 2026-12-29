@@ -42,7 +42,33 @@ function hostnameFromWebsite(website: string): string {
   }
 }
 
+/**
+ * Post-deploy smoke mode. A request carrying x-coriolis-smoke equal to
+ * LEAD_SMOKE_SECRET loads this module and answers 2xx without forwarding to Ops
+ * and without sending a notification. If the secret is unset, or the header does
+ * not match, the header is ignored and the request is handled as a normal lead.
+ */
+function smokeAuthorized(request: Request): boolean {
+  const secret = process.env.LEAD_SMOKE_SECRET?.trim() ?? "";
+  const given = request.headers.get("x-coriolis-smoke") ?? "";
+  if (!secret || !given || given.length !== secret.length) return false;
+  let diff = 0;
+  for (let i = 0; i < secret.length; i++) {
+    diff |= secret.charCodeAt(i) ^ given.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
 export async function postLead(request: Request): Promise<Response> {
+  if (smokeAuthorized(request)) {
+    return new Response(JSON.stringify({ ok: true, smoke: true }), {
+      status: 200,
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+      },
+    });
+  }
   const raw = await request.text();
   let serialized = raw;
   try {
