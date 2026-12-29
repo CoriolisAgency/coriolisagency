@@ -19,16 +19,16 @@ export const GOOGLE_REVIEW_QUOTES = [
   {
     name: "Steve Dyke",
     shop: "Down Range Chico",
-    body: "Paul and his team took the time to understand that we are not a simple one-category retail operation. Responsive, patient, and willing to work through the details instead of a one-size-fits-all website.",
+    body: "…Paul and his team have taken the time to understand that we are not a simple one-category retail operation… They have been responsive, patient, and willing to work through the details instead of giving us a one-size-fits-all website.…",
   },
   {
     name: "Thomas",
     shop: "Nightshade Optics",
-    body: "Paul took the time to understand the vision and personality behind Nightshade Optics. He didn’t just create the site and disappear — ongoing support after launch. Five stars all the way.",
+    body: "…What really stands out is that Paul didn’t just create the site and disappear; he’s been there for us even after launch, offering ongoing support… Highly recommend his work—five stars all the way.",
   },
   {
     name: "Carl Giuffre",
     shop: "Big RanDaddy's",
-    body: "POS, ecommerce, and a dozen distributors. Coriolis was the only one able to get it done. Our business has doubled. Email Paul and you get an immediate response.",
+    body: "…Coriolis agency was the only one able to get it done. Our business has doubled… Got a problem? Email Paul and you will get an immediate response.…",
   },
 ] as const;
