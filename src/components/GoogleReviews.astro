@@ -111,7 +111,7 @@ const ratingLabel = `${GOOGLE_REVIEW_RATING.toFixed(1)} out of 5 stars on Google
             </p>
             <footer class="mt-4 text-sm">
               <p class="font-medium text-zinc-100">{q.shop}</p>
-              <p class="mt-0.5 text-zinc-500">{q.name}</p>
+              {q.name !== q.shop && <p class="mt-0.5 text-zinc-500">{q.name}</p>}
             </footer>
           </blockquote>
         ))
