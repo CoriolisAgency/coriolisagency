@@ -6,8 +6,9 @@
  * The browser posts same-origin here; this function forwards server-to-server to
  * Coriolis OS (CORIOLIS_OS_URL + FORM_INTAKE_SECRET, POST /api/forms/lead), the
  * same Ops intake the shared lead form uses. Tags ride in notes and source.
- * Fail-open: when the Ops intake env is not set, or Ops errors, the visitor still
- * gets { ok: true } and the miss is logged server-side (no personal data logged).
+ * Loud failure: when the Ops intake env is not set, or Ops rejects or errors,
+ * the visitor gets a non-2xx status with a generic error so the form shows an
+ * error instead of "received". The miss is logged server-side (no personal data logged).
  * Sends no email.
  */
 
@@ -262,8 +263,8 @@ export async function POST(request: Request): Promise<Response> {
   const osUrl = process.env.CORIOLIS_OS_URL?.trim().replace(/\/$/, "") ?? "";
   const secret = process.env.FORM_INTAKE_SECRET?.trim() ?? "";
   if (!osUrl || !secret) {
-    console.error(`shot-show-intake: Ops intake not configured; ${kind} request accepted without forwarding`);
-    return json(200, { ok: true, forwarded: false });
+    console.error(`shot-show-intake: Ops intake not configured; ${kind} request not forwarded`);
+    return json(503, { ok: false, forwarded: false, error: "Could not send. Try again." });
   }
 
   try {
@@ -286,11 +287,11 @@ export async function POST(request: Request): Promise<Response> {
     await ops.arrayBuffer().catch(() => {});
     if (!ops.ok) {
       console.error(`shot-show-intake: Ops intake rejected ${kind} request`, ops.status);
-      return json(200, { ok: true, forwarded: false });
+      return json(502, { ok: false, forwarded: false, error: "Could not send. Try again." });
     }
   } catch (err) {
     console.error("shot-show-intake: Ops intake failed", err instanceof Error ? err.name : "error");
-    return json(200, { ok: true, forwarded: false });
+    return json(502, { ok: false, forwarded: false, error: "Could not send. Try again." });
   }
   return json(200, { ok: true, forwarded: true });
 }

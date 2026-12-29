@@ -116,7 +116,11 @@ export function bindShotIntakeForm(
       form.reset();
       opts.onSuccess?.();
     } catch (err) {
-      if (status) status.textContent = err instanceof Error && err.message ? err.message : "Could not send. Try again.";
+      // Server validation errors carry a message. A network failure (fetch rejects
+      // with a TypeError) shows the same neutral retry line, never a success.
+      const serverMessage =
+        err instanceof Error && !(err instanceof TypeError) && err.message ? err.message : "";
+      if (status) status.textContent = serverMessage || "Could not send. Try again.";
     } finally {
       if (button) button.disabled = false;
       form.dispatchEvent(new CustomEvent("shot-intake-settled"));
