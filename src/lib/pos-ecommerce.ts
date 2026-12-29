@@ -21,7 +21,7 @@ export const POS_PILLAR_H1 =
 // CA-VOICE-P1 batch 1 (Paul yes via Chief, 2026-11-10 12:49 PM ET): body copy from batch-1/gun-store-pos.md, as drafted.
 /** Opening: first <p> after the H1. */
 export const POS_PILLAR_LEDE = "Stop entering the same firearm twice or apologizing to online buyers when a rifle sells off the rack ten minutes earlier. Coriolis builds a WooCommerce store you own on your domain and wires it straight into the register already sitting on your counter via two-way API sync. Included on Warlord ($469/mo) and FFL Accelerator ($569/mo), it connects AIM, MicroBiz, Rapid Gun Systems, Trident 1, or any other POS that supports WooCommerce.";
-export const POS_PILLAR_PROOF_LINE = "Coriolis has 100+ clients and a [5-star Google rating](https://www.trustindex.io/reviews/coriolisagency.com), and is a member of NSSF, FPC and GOA.";
+export const POS_PILLAR_PROOF_LINE = "Coriolis builds and hosts WooCommerce stores for independent gun shops from Greenville, SC, with a [5-star Google rating](https://www.trustindex.io/reviews/coriolisagency.com), and is a member of NSSF, FPC and GOA.";
 
 /**
  * SEO-REFRESH-P1 (Brandy 2026-11-10, Paul 8:06 AM ET): "Which POS do you run?" table.

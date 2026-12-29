@@ -24,7 +24,7 @@ const adds: Record<PlanId, string> = {
   warlord:
     "POS integration: two-way API sync with any POS that works with WooCommerce.",
   "ffl-accelerator":
-    "Webmaster included: email automation and GunSearchEngine.com Pro.",
+    "Webmaster included: email automation, plus the $79/month version of FFL Firewall at no added cost.",
 };
 
 const setupNote: Record<(typeof SETUP)[number]["id"], string> = {
@@ -119,7 +119,7 @@ const planTable = [["Plan","Per month","What it adds"],["Minute Man","$169","The
   <section class="border-b border-zinc-800/80 py-12">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
       <h2 class="text-xl font-semibold text-white">{"What sits outside the monthly plan price"}</h2>
-      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Card processing is billed directly by your merchant provider; see [payment processing for FFLs](/ffl-payment-processing) for how we wire GOAT Payments, Payroc, or your own approved gateway at setup. Your merchant account stays in your store's legal name, and you pay its processing rates directly.")} />
+      <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Card processing is billed directly by your merchant provider; see [payment processing for FFLs](/ffl-payment-processing) for how we wire Payroc or your own approved payment gateway at setup. Your merchant account stays in your store's legal name, and you pay its processing rates directly.")} />
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Your POS subscription also stays with your current vendor. Warlord ($469/mo) and FFL Accelerator ($569/mo) connect the register already on your counter to WooCommerce without forcing you to replace hardware or retrain your staff.")} />
       <p class="mt-3 max-w-3xl text-sm leading-relaxed text-zinc-400" set:html={md("Support on Minute Man ($169/mo) is billed on demand at $125 per incident, while Militia ($269/mo) and above include ongoing email support. Coriolis does not run your 4473, NICS checks, or bound book; those stay inside the tools your shop already uses.")} />
     </div>
