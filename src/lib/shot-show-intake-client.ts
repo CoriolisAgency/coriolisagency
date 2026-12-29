@@ -85,6 +85,11 @@ export function bindShotIntakeForm(
   if (form.dataset.shotIntakeReady === "1") return;
   form.dataset.shotIntakeReady = "1";
   const startedAt = Date.now();
+  // Monotonic clock: elapsed time is immune to a device clock that runs fast or jumps.
+  const startedPerf =
+    typeof performance !== "undefined" && typeof performance.now === "function"
+      ? performance.now()
+      : null;
   const status = form.querySelector<HTMLElement>(opts.statusSelector);
   const button = form.querySelector<HTMLButtonElement>(opts.submitSelector);
 
@@ -100,6 +105,8 @@ export function bindShotIntakeForm(
       phone: String(data.get("phone") || ""),
       company_url: String(data.get("company_url") || ""),
       started_at: startedAt,
+      elapsed_ms:
+        startedPerf === null ? undefined : Math.max(0, Math.round(performance.now() - startedPerf)),
       page: window.location.pathname + window.location.search,
     };
     if (button) button.disabled = true;
