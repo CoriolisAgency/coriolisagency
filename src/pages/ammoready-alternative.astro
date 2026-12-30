@@ -5,7 +5,6 @@ import EcommerceCluster from "../components/EcommerceCluster.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import PlatformTable from "../components/PlatformTable.astro";
 import SwitchChecklist from "../components/SwitchChecklist.astro";
-import TeardownOffer from "../components/TeardownOffer.astro";
 import { FAQ_AMMOREADY } from "../lib/faq";
 import { HOWTO_SWITCH } from "../lib/howto";
 import { CANON_PATHS } from "../lib/site";
@@ -111,7 +110,6 @@ const switchSteps = ["Keep your domain. We build the new WooCommerce store on it
     <EcommerceCluster current="ammoready-alternative" />
   </div>
 
-  <TeardownOffer variant="switcher" />
 
   <FaqBlock items={FAQ_AMMOREADY} heading={"The questions gun stores ask about an AmmoReady alternative"} />
 

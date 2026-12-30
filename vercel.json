@@ -61,6 +61,57 @@
   ],
   "redirects": [
     {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "offer",
+          "value": "ecommerce-audit"
+        }
+      ],
+      "destination": "/contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "offer",
+          "value": "teardown"
+        }
+      ],
+      "destination": "/contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "query",
+          "key": "intent",
+          "value": "audit"
+        }
+      ],
+      "destination": "/contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/ecommerce-audit",
+      "destination": "/contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/audit",
+      "destination": "/contact",
+      "statusCode": 308
+    },
+    {
+      "source": "/teardown",
+      "destination": "/contact",
+      "statusCode": 308
+    },
+    {
       "source": "/shotshow",
       "destination": "/shot-show",
       "statusCode": 301

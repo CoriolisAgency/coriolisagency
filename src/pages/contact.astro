@@ -9,9 +9,7 @@ const featuredReview = {
   body: "…Our business has doubled since we put The Agency in charge of managing the sales process. We went from a database of about 5,000 products to over 23,000 and the agency didn't miss a beat.…",
 };
 import LeadForm from "@coriolis/lead-form/LeadForm.astro";
-import TeardownLeadScript from "../components/TeardownLeadScript.astro";
 import { CANON_PATHS } from "../lib/site";
-import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
 // Contact redesign v2 (Paul via Chief, 2026-12-28 7:26 PM ET, verbatim: "Build it and test it again after the merge so we are SURE it's working").
 // Copy is the approved v2 mockup, word for word. The shared lead-form script is kept as-is (rendered in a hidden holder so it binds this form);
 // the only addition is the capture-phase prepend of "Working on: <choice>" to the message before that script builds the payload.
@@ -39,10 +37,6 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
     </section>
 
     <section class="cr-formcol" aria-label="Contact form">
-      <div data-teardown-offer hidden class="cr-offer">
-        <h2>{TEARDOWN_OFFER_HEADING}</h2>
-        <p>{TEARDOWN_SHORT}</p>
-      </div>
       <form
         class="cr-form"
         method="post"
@@ -93,11 +87,6 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
   <script is:inline>
     (function () {
       var params = new URLSearchParams(location.search);
-      var offerParam = params.get("offer");
-      if (offerParam === "ecommerce-audit" || offerParam === "teardown") {
-        var block = document.querySelector("[data-teardown-offer]");
-        if (block) block.hidden = false;
-      }
       var m = params.get("message");
       if (!m) return;
       var box = document.querySelector('form.cr-form[data-lf-form] textarea[name="message"]');
@@ -138,7 +127,6 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
       }
     })();
   </script>
-  <TeardownLeadScript />
 </BaseLayout>
 
 <style is:global>
@@ -157,9 +145,6 @@ import { TEARDOWN_OFFER_HEADING, TEARDOWN_SHORT } from "../lib/teardown";
 
   /* Contact form card (Paul, 2026-12-29 3:14 PM ET): right column in one dark card, top aligned with the CONTACT eyebrow, bottom with the Office row. */
   .cr-formcol { display: flex; flex-direction: column; padding: 44px 48px 48px; border: 1px solid rgba(255,255,255,.10); border-radius: 16px; background: linear-gradient(180deg, #101a2c 0%, #0d1626 100%); box-shadow: 0 24px 60px rgba(0,0,0,.28); }
-  .cr-offer { margin: 0 0 32px; }
-  .cr-offer h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -.025em; color: #fff; }
-  .cr-offer p { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: #a1a1aa; }
   .cr-form { margin: 0; position: relative; }
   .cr-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
   .cr-legend { display: block; float: none; width: 100%; padding: 0; margin: 0 0 18px; font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: #c8960c; }

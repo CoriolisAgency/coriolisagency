@@ -35,7 +35,7 @@ assert.match(best, /Best FFL ecommerce platforms \(2026\): 9 compared/);
 assert.match(best, /If your store runs on BigCommerce today, the \[BigCommerce alternative for gun stores\]\(\/bigcommerce-alternative\) page covers moving it to WooCommerce you own\./);
 assert.match(best, /Step by step: \[how to leave AmmoReady\]\(\/leave-ammoready\) · \[how to leave Gearfire\]\(\/leave-gearfire\)\./);
 assert.match(best, /Leaving a different platform\? Start with the \[AmmoReady alternative\]\(\/ammoready-alternative\), the \[Gearfire alternative\]\(\/gearfire-alternative\), the \[Coreware alternative\]\(\/coreware-alternative\) or the \[BigCommerce alternative\]\(\/bigcommerce-alternative\), depending on what you run today\./);
-assert.match(best, /<TeardownOffer band \/>/);
+assert.doesNotMatch(best, /<TeardownOffer band \/>/);
 assert.match(best, /Minute Man \$169/);
 assert.match(best, /Militia \(\$269\/mo\)/);
 ok("best-ffl-ecommerce-website P2 links, teardown, title/H1/prices kept");
@@ -46,7 +46,7 @@ assert.match(seo, /What FFL SEO actually is, which terms are worth the work, and
 assert.match(seo, /FFL SEO: free SEO tools for gun stores and FFL dealers/);
 assert.match(seo, /If a template platform is holding back your titles and slugs, read the \[AmmoReady alternative\]\(\/ammoready-alternative\) or the \[Gearfire alternative\]\(\/gearfire-alternative\) before you decide to move\. Stores leaving Coreware or BigCommerce can start with the \[Coreware alternative\]\(\/coreware-alternative\) or the \[BigCommerce alternative\]\(\/bigcommerce-alternative\)\./);
 assert.match(seo, /Pages for the products you carry need a clean catalog behind them, and a brick-and-mortar store that dropships can list distributor stock it doesn't keep on the shelf\. See \[FFL Cockpit setup and hosting\]\(\/ffl-cockpit\) and \[FFL dropshipping for gun stores\]\(\/firearms-dropshipping\) for how we set that up\./);
-assert.match(seo, /<TeardownOffer band \/>/);
+assert.doesNotMatch(seo, /<TeardownOffer band \/>/);
 assert.match(seo, /utm_campaign=ffl-seo/);
 ok("ffl-seo P2 links, teardown, title/H1/GSE UTMs kept");
 
@@ -82,9 +82,9 @@ assert.doesNotMatch(faq, /including gun shops, online-only FFLs, ranges, and gun
 ok("FAQ source matches C4 and C6, schema source updated");
 
 const teardown = read("src/lib/teardown.ts");
-assert.match(teardown, /See what's slowing down your gun store's website/);
-assert.match(teardown, /Drop in your store URL and our team will record a free 10-minute video showing how fast your pages load, where mobile checkout stalls, and how much bot traffic is hammering your catalog\. You get the recording and a one-page list of the top three fixes with zero obligation to hire us\./);
-assert.match(teardown, /Get my free ecommerce audit/);
+assert.doesNotMatch(teardown, /See what's slowing down your gun store's website/);
+assert.doesNotMatch(teardown, /Drop in your store URL and our team will record a free 10-minute video showing how fast your pages load, where mobile checkout stalls, and how much bot traffic is hammering your catalog\. You get the recording and a one-page list of the top three fixes with zero obligation to hire us\./);
+assert.doesNotMatch(teardown, /Get my free ecommerce audit/);
 ok("shared teardown CTA strings unchanged");
 
 const dist = path.join(root, "dist");
@@ -129,9 +129,9 @@ if (fs.existsSync(dist)) {
   assert.match(bestHtml, /href="\/firearms-dropshipping"/);
   assert.match(bestHtml, /href="\/leave-ammoready"/);
   assert.match(bestHtml, /href="\/leave-gearfire"/);
-  assert.match(bestHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
-  assert.match(bestHtml, /href="\/contact\?offer=ecommerce-audit"/);
-  assert.match(bestHtml, /Get my free ecommerce audit/);
+  assert.doesNotMatch(bestHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
+  assert.doesNotMatch(bestHtml, /href="\/contact\?offer=ecommerce-audit"/);
+  assert.doesNotMatch(bestHtml, /Get my free ecommerce audit/);
   assert.doesNotMatch(bestHtml, /href="\/(?:ffl-cockpit|firearms-dropshipping|ammoready-alternative|gearfire-alternative|coreware-alternative|bigcommerce-alternative)\?[^"]*utm_/);
 
   const seoHtml = fs.readFileSync(path.join(dist, "ffl-seo/index.html"), "utf8");
@@ -143,8 +143,8 @@ if (fs.existsSync(dist)) {
   assert.match(seoHtml, /href="\/bigcommerce-alternative"/);
   assert.match(seoHtml, /href="\/ffl-cockpit"/);
   assert.match(seoHtml, /href="\/firearms-dropshipping"/);
-  assert.match(seoHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
-  assert.match(seoHtml, /href="\/contact\?offer=ecommerce-audit"/);
+  assert.doesNotMatch(seoHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
+  assert.doesNotMatch(seoHtml, /href="\/contact\?offer=ecommerce-audit"/);
   assert.doesNotMatch(seoHtml, /href="\/(?:ffl-cockpit|firearms-dropshipping|ammoready-alternative|gearfire-alternative|coreware-alternative|bigcommerce-alternative)\?[^"]*utm_/);
   ok("built HTML and JSON-LD carry P2 copy, owner links, teardown, and scrub");
 }

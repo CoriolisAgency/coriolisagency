@@ -9,10 +9,10 @@ const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const ok = (n) => console.log(`  ok  ${n}`);
 
 const teardown = read("src/lib/teardown.ts");
-assert.match(teardown, /Free 10-Minute FFL Store Speed & Bot Ecommerce Audit/);
-assert.match(teardown, /Get my free ecommerce audit/);
-assert.match(teardown, /Send my ecommerce audit request/);
-assert.match(teardown, /offer=teardown/);
+assert.doesNotMatch(teardown, /Free 10-Minute FFL Store Speed & Bot Ecommerce Audit/);
+assert.doesNotMatch(teardown, /Get my free ecommerce audit/);
+assert.doesNotMatch(teardown, /Send my ecommerce audit request/);
+assert.doesNotMatch(teardown, /offer=teardown/);
 assert.doesNotMatch(teardown, /[—–]/, "teardown copy has no em or en dashes");
 ok("teardown copy pack strings");
 
@@ -32,8 +32,8 @@ for (const rel of ["api/lead.ts", "api/contact.ts"]) {
 ok("lead and contact APIs import ./teardown-lead.js");
 
 const contact = read("src/pages/contact.astro");
-assert.match(contact, /TeardownLeadScript/);
-assert.match(contact, /data-teardown-offer/);
+assert.doesNotMatch(contact, /TeardownLeadScript/);
+assert.doesNotMatch(contact, /data-teardown-offer/);
 ok("contact wires ?offer=teardown");
 
 const cockpit = read("src/pages/ffl-cockpit.astro");
@@ -42,7 +42,7 @@ assert.match(
   cockpit,
   /Coriolis is the FFL Cockpit hosting partner for brick-and-mortar gun stores\. We build, host and support the WooCommerce store your Cockpit runs on\./,
 );
-assert.match(cockpit, /<TeardownOffer \/>/);
+assert.doesNotMatch(cockpit, /<TeardownOffer \/>/);
 assert.match(cockpit, /FFL Cockpit websites and WooCommerce hosting/);
 ok("ffl-cockpit title, meta, teardown CTA");
 
@@ -57,14 +57,14 @@ assert.match(drop, /No independent gun store can afford to keep every caliber, o
 assert.doesNotMatch(drop, /online-only FFL sells guns online without inventory/);
 assert.doesNotMatch(drop, /Starting an online-only or home-based FFL store/);
 assert.doesNotMatch(drop, /I'm a home-based FFL/);
-assert.match(drop, /<TeardownOffer \/>/);
+assert.doesNotMatch(drop, /<TeardownOffer \/>/);
 assert.match(drop, /\$269\/mo/);
 assert.match(drop, /\$84\.99\/mo/);
 ok("firearms-dropshipping H2s, brick-and-mortar copy, prices kept");
 
 const faq = read("src/lib/faq.ts");
 assert.match(faq, /Who is the FFL Cockpit hosting partner for brick-and-mortar gun stores\?/);
-assert.match(faq, /Can I get a free review of my current FFL Cockpit store\?/);
+assert.doesNotMatch(faq, /Can I get a free review of my current FFL Cockpit store\?/);
 assert.match(faq, /Can a brick-and-mortar gun store dropship guns from a distributor\?/);
 assert.match(faq, /How does firearms wholesale dropship work\?/);
 assert.doesNotMatch(faq, /I'm a home-based FFL\. Can I dropship without a storefront\?/);
@@ -87,17 +87,17 @@ const dist = path.join(root, "dist");
 if (fs.existsSync(dist)) {
   const cockpitHtml = fs.readFileSync(path.join(dist, "ffl-cockpit/index.html"), "utf8");
   assert.match(cockpitHtml, /<title>FFL Cockpit Hosting Partner for Gun Stores \| Coriolis<\/title>/);
-  assert.match(cockpitHtml, /id="teardown"/);
-  assert.match(cockpitHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
+  assert.doesNotMatch(cockpitHtml, /id="teardown"/);
+  assert.doesNotMatch(cockpitHtml, /See what(?:'|&#39;)s slowing down your gun store(?:'|&#39;)s website/);
   assert.match(cockpitHtml, /Who is the FFL Cockpit hosting partner for brick-and-mortar gun stores\?/);
   assert.match(cockpitHtml, /"@type":"FAQPage"/);
-  assert.match(cockpitHtml, /Can I get a free review of my current FFL Cockpit store\?/);
+  assert.doesNotMatch(cockpitHtml, /Can I get a free review of my current FFL Cockpit store\?/);
 
   const dropHtml = fs.readFileSync(path.join(dist, "firearms-dropshipping/index.html"), "utf8");
   assert.match(dropHtml, /How wholesale firearms dropshipping works in three steps/);
   assert.match(dropHtml, /Can a brick-and-mortar gun store dropship guns from a distributor\?/);
   assert.match(dropHtml, /"@type":"FAQPage"/);
-  assert.match(dropHtml, /id="teardown"/);
+  assert.doesNotMatch(dropHtml, /id="teardown"/);
   assert.doesNotMatch(dropHtml, /home-based FFL/);
   assert.match(dropHtml, /"name":"List the catalog"/);
 
@@ -112,7 +112,7 @@ if (fs.existsSync(dist)) {
   assert.match(bestHtml, /href="\/firearms-dropshipping"/);
 
   const contactHtml = fs.readFileSync(path.join(dist, "contact/index.html"), "utf8");
-  assert.match(contactHtml, /Free 10-Minute FFL Store Speed &amp; Bot Ecommerce Audit/);
+  assert.doesNotMatch(contactHtml, /Free 10-Minute FFL Store Speed &amp; Bot Ecommerce Audit/);
   ok("built pages carry copy, schema, teardown form, and internal links");
 }
 
