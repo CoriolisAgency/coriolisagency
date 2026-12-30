@@ -174,6 +174,11 @@
     const anim = animation();
     if (anim) anim.currentTime = 0;
   }
+  // Keep the restored position visible while the browser starts the CSS animation.
+  if (savedPosition && Number.isFinite(savedPosition.progress)) {
+    bar.style.setProperty("--td-restored-transform", "translateX(" + (-50 * progress) + "%)");
+    bar.setAttribute("data-td-restored", "");
+  }
   setDuration();
 
   async function refresh() {
