@@ -72,6 +72,7 @@
   width: max-content;
   height: 100%;
   animation: td-scroll var(--td-duration, 90s) linear infinite;
+  animation-delay: var(--td-delay, 0s);
 }
 .td-ticker__list {
   display: flex;
