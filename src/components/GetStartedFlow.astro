@@ -22,7 +22,7 @@ const retailAdds = retail.features.slice(1);
 const contactHref = withBase("/contact");
 ---
 
-<div id="gs-root" data-step="1" data-setup="" data-plan="">
+<div id="gs-root" data-step="1" data-setup="" data-plan="" data-shot-promo-open="no">
   <script is:inline>
     (function () {
       var root = document.getElementById("gs-root");
@@ -43,7 +43,14 @@ const contactHref = withBase("/contact");
       root.setAttribute("data-step", String(step));
       root.setAttribute("data-setup", setup);
       root.setAttribute("data-plan", plan);
-      if (q.get("promo") === "shot-show") root.setAttribute("data-promo", "shot-show");
+      if (q.get("promo") === "shot-show") {
+        if (root.getAttribute("data-shot-promo-open") === "yes") {
+          root.setAttribute("data-promo", "shot-show");
+        } else {
+          q.delete("promo");
+          history.replaceState(history.state, "", location.pathname + (q.toString() ? "?" + q.toString() : "") + location.hash);
+        }
+      }
     })();
   </script>
 
@@ -436,7 +443,7 @@ const contactHref = withBase("/contact");
       if (state.setup) q.set("setup", state.setup);
       if (state.plan) q.set("plan", state.plan);
       const live = new URLSearchParams(location.search);
-      if (live.get("promo") === "shot-show") q.set("promo", "shot-show");
+      if (live.get("promo") === "shot-show" && root.getAttribute("data-shot-promo-open") === "yes") q.set("promo", "shot-show");
       for (const key of GS_KEEP_PARAMS) {
         const v = live.get(key);
         if (v && !q.has(key)) q.set(key, v);
@@ -466,7 +473,7 @@ const contactHref = withBase("/contact");
 
       const due = root.querySelector("[data-gs-due]");
       const monthly = root.querySelector("[data-gs-monthly]");
-      const promoOn = root.getAttribute("data-promo") === "shot-show";
+      const promoOn = root.getAttribute("data-promo") === "shot-show" && root.getAttribute("data-shot-promo-open") === "yes";
       const promoEligible =
         promoOn && state.setup === "retail" && PLAN_IDS.includes(state.plan as PlanId);
       root.setAttribute("data-promo-eligible", promoEligible ? "yes" : "no");

@@ -80,7 +80,11 @@ assert.match(css, /hero-vegas-night-desktop\.webp/, "built hi-res Vegas hero (We
 assert.match(html, /Save \$500<\/em> on Retail setup if you sign up at SHOT Show/, "built $500 Retail setup offer");
 assert.doesNotMatch(html, /<form[\s>]/, "built page has no form");
 assert.doesNotMatch(html, /data-lf-form/, "built page has no lead form");
-assert.doesNotMatch(html, /Free (Basic|Retail) Setup|Promotion Terms|subject to change|promo=shot-show/i, "retired free setup offer and terms are gone");
+assert.doesNotMatch(html, /Free (Basic|Retail) Setup|Promotion Terms|promo=shot-show/i, "retired free setup offer is gone and default page has no promo link");
+const offerNotice = "The $500 Retail setup savings applies to sign-ups from January 1 to January 31, 2027, and the offer is subject to change.";
+assert.ok(html.includes(offerNotice), "approved offer notice is always present");
+assert.match(html, /on Retail setup if you sign up at SHOT Show<\/h2>\s*<p class="offer-terms"[^>]*>The \$500 Retail setup savings/, "offer notice is directly under the offer");
+assert.doesNotMatch(html.replace(offerNotice, ""), /subject to change/i, "only the approved subject-to-change notice remains");
 const booking = html.match(/<a class="btn"[^>]*>/g) ?? [];
 assert.equal(booking.length, 2, "two booking buttons");
 for (const a of booking) {

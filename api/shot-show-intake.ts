@@ -20,6 +20,13 @@ const MIN_FILL_MS = 1500;
 export const SHOT_SHOW_PROMO_CODE = "shot-show";
 export const CLAUSE_VERSION = "SHOT-PROMO-SWAP-2026-12-29";
 
+// January 1 through January 31, 2027, Eastern Time. End is exclusive.
+export const SHOT_PROMO_START = "2027-01-01T05:00:00Z";
+export const SHOT_PROMO_END = "2027-02-01T05:00:00Z";
+export function isShotPromoActive(now = Date.now()): boolean {
+  return now >= Date.parse(SHOT_PROMO_START) && now < Date.parse(SHOT_PROMO_END);
+}
+
 const KINDS = new Set(["followup", "promo"]);
 const ENTRY_DOORS = new Set([
   "shot_show_followup",
@@ -212,6 +219,14 @@ export async function POST(request: Request): Promise<Response> {
     if (preferred) tags.push(`preferred_time=${tagSafe(preferred)}`);
     tags.push(`product_interest=${tagSafe(interest)}`);
   } else {
+    if (!isShotPromoActive(now)) {
+      return json(403, {
+        ok: false,
+        forwarded: false,
+        code: "shot_promo_unavailable",
+        error: "This offer has changed. Reload the page and try again.",
+      });
+    }
     setup = token(body.setup, 20);
     plan = token(body.plan, 40);
     if (setup !== "retail" || !PROMO_PLANS.has(plan)) {
