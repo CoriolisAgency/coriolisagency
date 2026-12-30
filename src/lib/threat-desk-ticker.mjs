@@ -36,7 +36,9 @@ export function postUrl(value) {
 
 /** @param {string} xml */
 export function parseFeed(xml) {
-  const clean = xml.replace(/<!--[\s\S]*?-->/g, "");
+  // Mask comments without deleting their length, so surrounding text is never joined.
+  const clean = xml.replace(/<!\[CDATA\[[\s\S]*?\]\]>|<!--[\s\S]*?-->/g,
+    (token) => token.startsWith("<!--") ? " ".repeat(token.length) : token);
   if (!/<rss(?:\s|>)/i.test(clean) || !/<\/rss>\s*$/i.test(clean)) {
     throw new Error("Invalid Threat Desk feed");
   }
