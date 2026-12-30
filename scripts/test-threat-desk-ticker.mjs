@@ -64,7 +64,7 @@ assert.doesNotMatch(component, /FFL Filters/);
 
 if (fs.existsSync("dist/index.html")) {
   const html = fs.readFileSync("dist/index.html", "utf8");
-  assert.match(html, /<body\b[^>]*>\s*<aside\b[^>]*\bdata-threat-desk-ticker[^>]*>[\s\S]*?<\/aside>\s*(?:<script\b[^>]*>[\s\S]*?<\/script>\s*)?<header\b/);
+  assert.match(html, /<body\b[^>]*>\s*(?:<script\b[^>]*>[\s\S]*?<\/script>\s*)?<aside\b[^>]*\bdata-threat-desk-ticker[^>]*>[\s\S]*?<\/aside>\s*(?:<script\b[^>]*>[\s\S]*?<\/script>\s*)?<header\b/);
   const bar = html.match(/<aside\b[^>]*\bdata-threat-desk-ticker[^>]*>([\s\S]*?)<\/aside>/)?.[0] ?? "";
   const duplicate = bar.indexOf('aria-hidden="true"', bar.indexOf("<ul"));
   const originals = (duplicate < 0 ? bar : bar.slice(0, duplicate)).match(/class="td-ticker__link"/g) ?? [];

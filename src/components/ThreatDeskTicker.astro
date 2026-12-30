@@ -2,11 +2,13 @@
 import "../styles/threat-desk-ticker.css";
 import { withBase } from "../lib/base";
 import tickerScript from "../scripts/threat-desk-ticker.js?raw";
+import tickerBootstrap from "../scripts/threat-desk-ticker-bootstrap.js?raw";
 import { loadInitialTickerPosts, THREAT_DESK_URL } from "../lib/threat-desk-ticker.mjs";
 
 const posts = await loadInitialTickerPosts();
 ---
 
+<script is:inline set:html={tickerBootstrap}></script>
 <aside
   class="td-ticker"
   aria-label="FFL Firewall Threat Desk headlines"
