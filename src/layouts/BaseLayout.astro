@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import SiteChrome from "../components/SiteChrome.astro";
+import ThreatDeskTicker from "../components/ThreatDeskTicker.astro";
 import UtmCapture from "@coriolis/lead-form/UtmCapture.astro";
 import { SITE, SITE_ORIGIN, CANON_PATHS } from "../lib/site";
 import { AGENCY_POPUP_CONFIG, POPUPS_ENABLED } from "../lib/popup-config";
@@ -214,6 +215,7 @@ const showPopup = POPUPS_ENABLED && emailCapture;
     <UtmCapture />
   </head>
   <body class="flex min-h-dvh min-w-0 flex-col">
+    <ThreatDeskTicker />
     <SiteChrome>
       <slot />
     </SiteChrome>

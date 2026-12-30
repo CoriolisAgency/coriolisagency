@@ -1,0 +1,45 @@
+---
+import "../styles/threat-desk-ticker.css";
+import { withBase } from "../lib/base";
+import { loadInitialTickerPosts, THREAT_DESK_URL } from "../lib/threat-desk-ticker.mjs";
+
+const posts = await loadInitialTickerPosts();
+---
+
+<aside
+  class="td-ticker"
+  aria-label="FFL Firewall Threat Desk headlines"
+  data-threat-desk-ticker
+  hidden={posts.length === 0}
+>
+  <div class="td-ticker__brand">
+    <img class="td-ticker__shield" src={withBase("brand/ffl-firewall/threat-desk-shield.png")} width="22" height="22" alt="FFL Firewall" />
+    <span class="td-ticker__dot" aria-hidden="true"></span>
+    <a class="td-ticker__label" href={THREAT_DESK_URL}>Threat Desk</a>
+  </div>
+
+  <div class="td-ticker__viewport">
+    <div class="td-ticker__track">
+      {[false, true].map((duplicate) => (
+        <ul class="td-ticker__list" aria-hidden={duplicate ? "true" : undefined}>
+          {posts.map((post, i) => (
+            <li class={i === 0 ? "td-ticker__item is-active" : "td-ticker__item"}>
+              <a class="td-ticker__link" href={post.url} tabindex={duplicate ? -1 : undefined}>{post.title}</a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  </div>
+
+  <div class="td-ticker__steps">
+    <button type="button" class="td-ticker__step" data-td-prev aria-label="Previous headline">&#8249;</button>
+    <button type="button" class="td-ticker__step" data-td-next aria-label="Next headline">&#8250;</button>
+  </div>
+
+  <a class="td-ticker__all" href={THREAT_DESK_URL}>All posts <span aria-hidden="true">&rarr;</span></a>
+</aside>
+
+<script>
+  import "../scripts/threat-desk-ticker";
+</script>
