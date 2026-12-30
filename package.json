@@ -16,13 +16,13 @@
     "indexnow:submit": "node scripts/indexnow-submit.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/sitemap": "^3.7.8",
     "@coriolis/lead-form": "github:CoriolisAgency/lead-form#fe4ce2132557e259cc8bf00e1aee504d864b5a08",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.4",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1"
+    "@playwright/test": "^1.66.1"
   }
 }
