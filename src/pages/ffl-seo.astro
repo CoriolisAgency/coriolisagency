@@ -6,7 +6,6 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import TalkSection from "../components/TalkSection.astro";
-import TeardownOffer from "../components/TeardownOffer.astro";
 import { btnPlan, linkClass } from "../lib/links";
 import { withBase } from "../lib/base";
 import { TRUSTINDEX_REVIEWS_HREF } from "../lib/google-reviews";
@@ -97,7 +96,6 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
 
   <FaqBlock items={FAQ_FFL_SEO} heading={"Questions we get"} />
 
-  <TeardownOffer band />
 
   <TalkSection pillar="Ecommerce" heading={"Want to see what is holding your gun store back on Google?"} subline={"We build, host, and support your open source WooCommerce website. There is no contract and you can cancel at any time."} />
 </BaseLayout>

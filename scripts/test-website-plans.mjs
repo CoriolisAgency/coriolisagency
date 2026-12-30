@@ -33,7 +33,7 @@ for (const [name, src] of [["ecommerce.astro", eco], ["website-plans.astro", wp]
 assert.doesNotMatch(eco, /PLANS\.map|SETUP\.map|PLAN_TAGLINE_EMOJI/, "ecommerce.astro has no private copy of the plan or setup cards");
 const wpBody = wp.slice(wp.indexOf("---", 3) + 3); // markup after the frontmatter comments
 assert.doesNotMatch(wpBody, /PLANS|SETUP|BulletList|set:html/, "website-plans.astro composes no plan or setup cards of its own");
-assert.match(wpBody, /<TeardownOffer band \/>/, "FX-13 teardown CTA band after setup");
+assert.doesNotMatch(wpBody, /<TeardownOffer band \/>/, "FX-13 teardown CTA band after setup");
 assert.match(wpBody, /<FflaRunItBridge \/>/, "FX-13 run-it-for-me bridge after teardown");
 const plansComp = read("src/components/HostingPlansSection.astro");
 const setupComp = read("src/components/SetupPackagesSection.astro");

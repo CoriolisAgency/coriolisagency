@@ -5,7 +5,6 @@ import EcommerceCluster from "../components/EcommerceCluster.astro";
 import HostingPlansSection from "../components/HostingPlansSection.astro";
 import SetupPackagesSection from "../components/SetupPackagesSection.astro";
 import FaqBlock from "../components/FaqBlock.astro";
-import TeardownOffer from "../components/TeardownOffer.astro";
 import { FAQ_ECOMMERCE } from "../lib/faq";
 import { HOWTO_SWITCH, HOWTO_WOO_SELL_GUNS } from "../lib/howto";
 import { POS_PAGES } from "../lib/pos";
@@ -52,7 +51,7 @@ import TalkSection from "../components/TalkSection.astro";
         </h1>
         <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-300" set:html={md("Coriolis builds, hosts, and supports custom WooCommerce stores for independent brick-and-mortar gun shops on domains you own outright. Sell what's on your wall, stream 21 wholesale distributor catalogs, or run both alongside the POS register already on your counter. Monthly plans run from $169 to $569 with $500 or $2,500 one-time setup and zero annual contracts.")} />
         <div class="mt-8">
-          <CtaRow talk showGsa={false} showTeardown />
+          <CtaRow talk showGsa={false} />
         </div>
       </div>
       <a
@@ -80,7 +79,6 @@ import TalkSection from "../components/TalkSection.astro";
     subline=""
   />
 
-  <TeardownOffer band />
 
   <section class="border-b border-zinc-800/80 py-12" id="every-build">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">

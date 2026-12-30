@@ -10,8 +10,6 @@ interface Props {
   showContact?: boolean;
   /** Send "Talk to Coriolis" to this page's #talk form instead of /contact. */
   talk?: boolean;
-  /** FX-13: secondary "Get my free teardown" after Talk to Coriolis. */
-  showTeardown?: boolean;
   class?: string;
 }
 
@@ -22,7 +20,6 @@ const {
   showAccelerator = false,
   showContact = false,
   talk = false,
-  showTeardown = false,
   class: className,
 } = Astro.props;
 
@@ -94,13 +91,6 @@ const acceleratorHref = `${withBase("ecommerce")}#ffl-accelerator`;
           Talk to Coriolis
         </a>
       )
-    )
-  }
-  {
-    showTeardown && (
-      <a href={`${withBase("contact")}?offer=ecommerce-audit`} class={btnSecondary}>
-        Get my free ecommerce audit
-      </a>
     )
   }
 </div>

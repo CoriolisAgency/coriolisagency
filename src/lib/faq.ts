@@ -58,7 +58,6 @@ export const FAQ_COCKPIT: FaqItem[] = [
   faqMd("Who is the FFL Cockpit hosting partner for brick-and-mortar gun stores?", "Coriolis builds, hosts and supports WooCommerce stores for independent brick-and-mortar gun stores that run FFL Cockpit. We set up the plugin, connect your distributor catalogs and host the store on WP Engine, and the store stays on your domain and belongs to you."),
   faqMd("Can you host my FFL Cockpit store if I already have the plugin?", "Yes. If you already license FFL Cockpit, bring your licenses and we'll build the WooCommerce store around them, or move your current site onto our hosting. Your distributor accounts and pricing rules carry over, and we test a mixed cart before the domain points to the new store."),
   faqMd("Does FFL Cockpit work with the register in my gun store?", "FFL Cockpit can pull in-store stock into the online catalog from supported registers, and the plugin maker lists which ones on fflcockpit.com. On our Warlord and FFL Accelerator plans, we connect the register you already run to your WooCommerce store, so the counter and the site share one inventory."),
-  faqMd("Can I get a free review of my current FFL Cockpit store?", "Yes. Send us your store's web address, and we'll record a free 10-minute video on how fast it loads, how checkout works on a phone, and how much bot traffic is hitting it, with a one-page score sheet of the top three fixes."),
 ];
 
 export const FAQ_AMMOREADY: FaqItem[] = [
@@ -189,7 +188,6 @@ export const FAQ_LEAVE_AMMOREADY: FaqItem[] = [
   faqMd("Can I keep selling distributor products after I leave AmmoReady?", "Yes. Distributor catalogs run through FFL Cockpit, starting with the Militia plan at $269 a month, which includes 21 distributor catalogs. If you only sell your own stock, Minute Man at $169 covers it."),
   faqMd("What does it cost to switch from AmmoReady?", "Setup is $500 or $2,500, then $169 to $569 a month, with no annual contract. We don't publish AmmoReady's prices, so put your current invoice next to our plan ladder."),
   faqMd("Can my gun store keep selling while I leave AmmoReady?", "Yes. The AmmoReady shop stays live while we build the new WooCommerce store on your domain, so your counter and your online orders carry on until the day the domain points to the new site."),
-  faqMd("Should I get an ecommerce audit of my AmmoReady store before I switch?", "It's a good idea, because the video shows how fast your current site loads, how checkout works on a phone and how much bot traffic reaches it. That gives you a before picture, and the score sheet lists the three fixes we'd make first on the new store."),
 ];
 
 /** SEO-U5 PR B (Brandy FINAL, 10/21): /leave-gearfire. */
