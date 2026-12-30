@@ -76,4 +76,17 @@ if (fs.existsSync("dist/index.html")) {
   assert.match(bar, /aria-hidden="true"><li[\s\S]*?tabindex="-1"/);
 }
 
+if (fs.existsSync("dist/index.html")) {
+  const html = fs.readFileSync("dist/index.html", "utf8");
+  const bar = html.match(/<aside\b[^>]*\bdata-threat-desk-ticker[^>]*>[\s\S]*?<\/aside>/)?.[0] ?? "";
+  const links = bar.match(/<a\b[^>]*>/g) ?? [];
+  assert.ok(links.length >= 2);
+  for (const link of links) {
+    assert.match(link, /\btarget="_blank"/);
+    assert.match(link, /\brel="noopener"/);
+  }
+  assert.match(html, /<\/aside><script[^>]*>[\s\S]*?ca-threat-desk-ticker:position:v1[\s\S]*?<\/script>\s*<header\b/,
+    "ticker position is restored synchronously after the ticker");
+}
+
 console.log("ok  threat-desk-ticker: newest posts, cache, failure handling, and placement");
