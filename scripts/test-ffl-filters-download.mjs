@@ -426,9 +426,9 @@ if (fs.existsSync(dist)) {
     assert.match(pageBody, canonicalRe, "ffl-filters/index.html missing canonical");
     assert.doesNotMatch(pageBody.replace(canonicalRe, ""), /href="(https:\/\/www\.coriolisagency\.com)?\/ffl-filters\/?"/, "ffl-filters/index.html non-header link to /ffl-filters");
   }
-  // CA-PARTNERS-FFLF-FFLFW (Paul 2026-11-16 8:54 PM ET): allow exactly one
-  // homepage partner-bar FFL Filters logo link, duplicated on the seamless
-  // loop track. No other new homepage /ffl-filters links. FFL Firewall stays unlinked.
+  // Paul 2026-12-29 9:08 PM ET: FFL Filters is removed from the homepage
+  // partner bar, including the duplicated seamless loop track.
+  // No new homepage /ffl-filters links. FFL Firewall stays unlinked.
   const partnerBarFflHrefRe = /href="(https:\/\/www\.coriolisagency\.com)?\/ffl-filters\/?"/;
   const partnerBarFflAnchorRe = /<a\b[^>]*href="\/ffl-filters\/?"[^>]*>\s*<img\b[^>]*>\s*<\/a>/g;
   const allowHomepagePartnerBarFflFiltersLink = (body, rel) => {
@@ -446,9 +446,10 @@ if (fs.existsSync(dist)) {
     const anchors = section.match(partnerBarFflAnchorRe) || [];
     assert.equal(
       anchors.length,
-      2,
-      `${rel} partner bar must wrap the FFL Filters logo in exactly two anchors (visible + loop track)`,
+      0,
+      `${rel} partner bar must not contain the FFL Filters logo`,
     );
+    assert.doesNotMatch(section, /ffl-filters|FFL Filters/i, rel + ' partner bar must not show FFL Filters');
     const stripped = section.replace(partnerBarFflAnchorRe, "<!--ca-partners-fflf-logo-->");
     assert.doesNotMatch(stripped, partnerBarFflHrefRe, `${rel} extra /ffl-filters href inside the partner bar`);
     return body.replace(sectionRe, `$1${stripped}$3`);
