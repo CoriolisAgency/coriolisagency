@@ -1,0 +1,10 @@
+---
+import "../styles/protected-badge.css";
+import { withBase } from "../lib/base";
+
+const asset = (name: string) => withBase("assets/protected-badge/" + name) + "?v=9aa93c5766";
+const href = "https://fflfirewall.com/big-board";
+---
+
+<aside id="fflfw-badge" class="fflfw-badge fflfw-badge--right fflfw-badge--light" data-state="wait" aria-label="Protected by FFL Firewall"><div class="fflfw-badge__card"><a class="fflfw-badge__shield" href={href} target="_blank" rel="noopener"><img src={asset("storefront-badge-shield.png")} alt="" width="68" height="68" /></a><a class="fflfw-badge__link" href={href} target="_blank" rel="noopener"><span class="fflfw-badge__by">Protected by</span><img class="fflfw-badge__mark" src={asset("storefront-badge-wordmark-light.png")} alt="FFL Firewall" width="142" height="21" /></a></div><a class="fflfw-badge__tab" href={href} target="_blank" rel="noopener" aria-label="Protected by FFL Firewall" aria-expanded="false"><img src={asset("storefront-badge-shield.png")} alt="" width="54" height="54" /></a></aside>
+<script is:inline defer src={asset("badge.js")}></script>

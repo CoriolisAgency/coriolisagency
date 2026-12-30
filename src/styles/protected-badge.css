@@ -1,0 +1,180 @@
+/* Ported from the FFL Firewall plugin's storefront badge (CoriolisAgency/ffl-firewall). */
+.fflfw-badge {
+	position: fixed;
+	bottom: max(24px, env(safe-area-inset-bottom));
+	z-index: 99999;
+	margin: 0;
+	padding: 0;
+	line-height: 1;
+	pointer-events: none;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.fflfw-badge--right { right: max(24px, env(safe-area-inset-right)); }
+.fflfw-badge--left { left: max(24px, env(safe-area-inset-left)); }
+.fflfw-badge *, .fflfw-badge *::before, .fflfw-badge *::after { box-sizing: border-box; }
+.fflfw-badge img { display: block; max-width: none; border: 0; box-shadow: none; }
+
+/* Slid-out card. */
+.fflfw-badge .fflfw-badge__card {
+	display: flex;
+	align-items: center;
+	gap: 15.3px;
+	width: 306px;
+	height: 102px;
+	padding: 0 20.4px 0 18.7px;
+	border-radius: 17.85px;
+	overflow: hidden;
+	opacity: 0;
+	visibility: hidden;
+	transition: transform .25s ease-in, opacity .25s ease-in, visibility 0s linear .25s;
+}
+.fflfw-badge--right .fflfw-badge__card { transform: translateX(calc(100% + 48px)); }
+.fflfw-badge--left .fflfw-badge__card { transform: translateX(calc(-100% - 48px)); }
+.fflfw-badge[data-state="open"] .fflfw-badge__card {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	pointer-events: auto;
+	transition: transform .4s ease-out, opacity .4s ease-out, visibility 0s;
+}
+.fflfw-badge--light .fflfw-badge__card { background: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .30); }
+.fflfw-badge--dark .fflfw-badge__card { background: #0f1b2d; box-shadow: 0 8px 28px rgba(0, 0, 0, .55), 0 0 0 1px #3a4c70; }
+
+/* The name side is always the link. The shield and the collapsed tab are links too: a phone follows them,
+   and at 768px and up the script intercepts the click (collapse, or reopen). */
+.fflfw-badge .fflfw-badge__shield,
+.fflfw-badge .fflfw-badge__tab {
+	display: block;
+	flex: none;
+	margin: 0;
+	padding: 0;
+	min-height: 0;
+	min-width: 0;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	line-height: 0;
+}
+.fflfw-badge .fflfw-badge__shield { width: 66.3px; height: 66.3px; border-radius: 15.3px; }
+.fflfw-badge .fflfw-badge__shield img { width: 66.3px; height: 66.3px; border-radius: 15.3px; }
+.fflfw-badge .fflfw-badge__link {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: 5.95px;
+	height: 100%;
+	flex: 1;
+	min-width: 0;
+	color: inherit;
+	text-decoration: none;
+	border: 0;
+	box-shadow: none;
+}
+.fflfw-badge .fflfw-badge__by { font-size: 12.75px; font-weight: 500; letter-spacing: .01em; line-height: 1; }
+.fflfw-badge--light .fflfw-badge__by { color: #5a6372; }
+.fflfw-badge--dark .fflfw-badge__by { color: #9ea6b2; }
+.fflfw-badge .fflfw-badge__mark { width: auto; height: 21.25px; }
+
+/* Collapsed shield tab. Hover does not open it; a click, tap, Enter or Space does. */
+.fflfw-badge .fflfw-badge__tab {
+	position: absolute;
+	bottom: 0;
+	width: 54.4px;
+	height: 54.4px;
+	border-radius: 11.9px;
+	background: #0f1b2d;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity .25s linear, visibility 0s linear .25s;
+}
+.fflfw-badge--right .fflfw-badge__tab { right: 0; }
+.fflfw-badge--left .fflfw-badge__tab { left: 0; }
+.fflfw-badge .fflfw-badge__tab img { width: 54.4px; height: 54.4px; border-radius: 11.9px; }
+.fflfw-badge--light .fflfw-badge__tab { box-shadow: 0 0 0 2px #e4e4e7, 0 8px 28px rgba(0, 0, 0, .30); }
+.fflfw-badge--dark .fflfw-badge__tab { box-shadow: 0 0 0 2px #4a5c7e, 0 8px 28px rgba(0, 0, 0, .55); }
+.fflfw-badge[data-state="collapsed"] .fflfw-badge__tab {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: opacity .25s linear, visibility 0s;
+}
+/* A full-width or pinned button (a sticky Add to cart bar) under the tab: the tab fades out until the button is gone. */
+.fflfw-badge[data-state="collapsed"][data-covered="1"] .fflfw-badge__tab {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity .25s linear, visibility 0s linear .25s;
+}
+/* The card sits above the tab's corner while open. */
+.fflfw-badge { width: 306px; height: 102px; }
+.fflfw-badge--right { display: flex; justify-content: flex-end; align-items: flex-end; }
+.fflfw-badge--left { display: flex; justify-content: flex-start; align-items: flex-end; }
+.fflfw-badge .fflfw-badge__card { position: absolute; bottom: 0; }
+.fflfw-badge--right .fflfw-badge__card { right: 0; }
+.fflfw-badge--left .fflfw-badge__card { left: 0; }
+
+.fflfw-badge .fflfw-badge__shield:focus-visible,
+.fflfw-badge .fflfw-badge__tab:focus-visible,
+.fflfw-badge .fflfw-badge__link:focus-visible { outline: 2px solid #4a8cff; outline-offset: 3px; }
+
+@media (max-width: 767.98px) {
+	.fflfw-badge { bottom: max(16px, env(safe-area-inset-bottom)); width: 255px; height: 85px; }
+	.fflfw-badge--right { right: max(16px, env(safe-area-inset-right)); }
+	.fflfw-badge--left { left: max(16px, env(safe-area-inset-left)); }
+	.fflfw-badge .fflfw-badge__card { width: 255px; height: 85px; gap: 12.75px; padding: 0 15.3px; border-radius: 14.875px; }
+	.fflfw-badge--right .fflfw-badge__card { transform: translateX(calc(100% + 32px)); }
+	.fflfw-badge--left .fflfw-badge__card { transform: translateX(calc(-100% - 32px)); }
+	.fflfw-badge[data-state="open"] .fflfw-badge__card { transform: none; }
+	.fflfw-badge .fflfw-badge__shield, .fflfw-badge .fflfw-badge__shield img { width: 54.4px; height: 54.4px; border-radius: 12.75px; }
+	.fflfw-badge .fflfw-badge__by { font-size: 10.625px; }
+	.fflfw-badge .fflfw-badge__link { gap: 5.1px; }
+	.fflfw-badge .fflfw-badge__mark { height: 17.425px; }
+	.fflfw-badge .fflfw-badge__tab, .fflfw-badge .fflfw-badge__tab img { width: 47.6px; height: 47.6px; border-radius: 10.4125px; }
+}
+
+/* Reduced motion: a fade, no slide. The script starts it collapsed. */
+@media (prefers-reduced-motion: reduce) {
+	.fflfw-badge .fflfw-badge__card,
+	.fflfw-badge--right .fflfw-badge__card,
+	.fflfw-badge--left .fflfw-badge__card,
+	.fflfw-badge[data-state="open"] .fflfw-badge__card { transform: none; transition: opacity .25s linear, visibility 0s linear .25s; }
+	.fflfw-badge[data-state="open"] .fflfw-badge__card { transition: opacity .25s linear, visibility 0s; }
+}
+
+/* Keep the open badge off mobile calls to action, and keep either state off consent UI. */
+.fflfw-badge[data-state="open"][data-covered="1"] .fflfw-badge__card,
+.fflfw-badge[data-consent="1"] .fflfw-badge__card,
+.fflfw-badge[data-consent="1"] .fflfw-badge__tab {
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+	.fflfw-badge .fflfw-badge__tab { transition: none; }
+}
+@media print { .fflfw-badge { display: none; } }
+
+@media (max-width: 767.98px) {
+	.fflfw-badge[data-state="collapsed"][data-covered="1"] .fflfw-badge__tab { transition: none; }
+}
+
+/* Restore the saved state before the badge script runs. */
+html.fflfw-shield-collapsed .fflfw-badge[data-state="wait"] .fflfw-badge__tab {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition: none;
+}
+html.fflfw-shield-expanded .fflfw-badge[data-state="wait"] .fflfw-badge__card {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	pointer-events: auto;
+	transition: none;
+}
