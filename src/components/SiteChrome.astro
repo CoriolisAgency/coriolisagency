@@ -3,6 +3,7 @@ import { MAIN_NAV } from "../lib/nav";
 import { CANON_PATHS as CANON, SITE } from "../lib/site";
 import { STACK_FOOTER } from "../lib/stack";
 import { withBase } from "../lib/base";
+import ProtectedBadge from "./ProtectedBadge.astro";
 
 const base = import.meta.env.BASE_URL || "/";
 const rawPath = Astro.url.pathname;
@@ -81,6 +82,8 @@ function active(slug: string) {
 
 ---
 
+{/* Restore the standard FFL Firewall badge state before first paint. */}
+<script is:inline>(function(){try{var s=localStorage.getItem("fflfw_shield_state");if(s==="collapsed"||s==="expanded")document.documentElement.classList.add("fflfw-shield-"+s);}catch(e){}})();</script>
 <header
   class="sticky top-0 z-40 border-b border-zinc-800/80 bg-[color-mix(in_srgb,#0a1220_94%,transparent)] backdrop-blur-md"
 >
@@ -547,3 +550,5 @@ function active(slug: string) {
     }
   </p>
 </footer>
+{/* Standard FFL Firewall badge, self-hosted replacement (Paul, 2026-12-30 5:57 PM ET). */}
+<ProtectedBadge />

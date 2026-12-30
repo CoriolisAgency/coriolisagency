@@ -93,10 +93,27 @@ assert.match(chrome, /const outlineDesktop =\s*"[^"]*border-zinc-500 bg-transpar
 assert.equal([...chrome.matchAll(/data-nav-cta="primary"/g)].length, 2, "Get Started CTA in desktop and drawer");
 assert.equal([...chrome.matchAll(/data-nav-cta="outline"/g)].length, 2, "Talk to Coriolis outline in desktop and drawer");
 assert.equal([...chrome.matchAll(/class=\{outline(?:Desktop|Drawer)\}/g)].length, 2, "both Talk to Coriolis links use the outline classes");
-// Paul 2026-12-14 11:34 AM ET: the Threat Level slide-out badge is removed. No replacement badge.
+// Paul 2026-12-14 11:34 AM ET: the Threat Level slide-out badge is removed. Paul 2026-12-30 5:57 PM ET: standard FFL Firewall badge replaces it.
 {
   assert.doesNotMatch(chrome, /threat-level\.js|data-layout="float"|data-layout="inline"|data-threat-badge|FFLFW-BADGE/, "the Threat Level badge script, mounts, and badge-only padding comments are gone");
   assert.doesNotMatch(chrome, /Threat Level/, "no Threat Level badge copy remains in the shared chrome");
+  const badge = read("src/components/ProtectedBadge.astro");
+  const badgeJs = read("public/assets/protected-badge/badge.js");
+  assert.doesNotMatch(badge + badgeJs, /threat-level\.js|data-layout="float"|data-layout="inline"|data-threat-badge/, "the standard badge does not load the old Threat Level script");
+  assert.equal([...chrome.matchAll(/<ProtectedBadge \/>/g)].length, 1, "shared chrome mounts the standard badge once");
+  assert.ok(chrome.indexOf("<ProtectedBadge />") > chrome.indexOf("</footer>"), "standard badge sits after the footer");
+  const badgeLinks = [...badge.matchAll(/<a\s[^>]*>/g)].map((m) => m[0]);
+  assert.equal(badgeLinks.length, 3);
+  assert.ok(badge.includes('const href = "https://fflfirewall.com/big-board";'));
+  for (const link of badgeLinks) assert.match(link, /href=\{href\} target="_blank" rel="noopener"/);
+  assert.match(badge, /src=\{asset\("badge\.js"\)\}/, "standard badge script is self-hosted");
+  assert.doesNotMatch(badge, /https?:\/\/(?:www\.)?fflfirewall\.com\/assets\//, "standard badge assets are not hot-linked");
+  const preload = chrome.indexOf('localStorage.getItem("fflfw_shield_state")');
+  assert.ok(preload >= 0 && preload < chrome.indexOf("<header"), "saved badge state is restored before first paint");
+  assert.match(badgeJs, /var STORAGE_KEY = 'fflfw_shield_state';/);
+  for (const name of ["badge.js", "storefront-badge-shield.png", "storefront-badge-wordmark-light.png"]) {
+    assert.ok(fs.existsSync(path.join(root, "public/assets/protected-badge", name)), name + " exists");
+  }
   assert.match(chrome, /<p class="px-4 pb-6 text-center text-\[11px\] text-zinc-600">/, "footer copyright padding is pb-6, the spacing from before the floating badge");
   const talk = chrome.indexOf("Talk to Coriolis\n      </a>");
   const afterTalk = chrome.slice(talk + "Talk to Coriolis\n      </a>".length);
