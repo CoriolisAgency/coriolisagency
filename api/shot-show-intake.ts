@@ -1,6 +1,6 @@
 /**
  * SHOT-ENV-AND-CONVERSION-POLISH: SHOT Show 2027 booth follow-up requests and
- * Jan 1 to 31 $0 setup promo requests. Self-contained on purpose: Vercel api/
+ * $500 off Retail setup promo requests. Self-contained on purpose: Vercel api/
  * functions 500 if they import local modules.
  *
  * The browser posts same-origin here; this function forwards server-to-server to
@@ -18,7 +18,7 @@ const OS_TIMEOUT_MS = 8000;
 const MIN_FILL_MS = 1500;
 
 export const SHOT_SHOW_PROMO_CODE = "shot-show";
-export const CLAUSE_VERSION = "COR-SHOT-PROMO-1223-final-2026-12-26";
+export const CLAUSE_VERSION = "SHOT-PROMO-SWAP-2026-12-29";
 
 const KINDS = new Set(["followup", "promo"]);
 const ENTRY_DOORS = new Set([
@@ -40,12 +40,7 @@ const INTERESTS = new Set([
 ]);
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
 
-/** Waived setup by setup + plan. Only these pairings qualify for the promo. */
-const WAIVERS: Record<string, { setup: string; plan: string; sku: string; cents: number }> = {
-  "basic|gun-runner": { setup: "basic", plan: "gun-runner", sku: "basic_setup", cents: 50_000 },
-  "basic|warlord": { setup: "basic", plan: "warlord", sku: "basic_setup", cents: 50_000 },
-  "retail|ffl-accelerator": { setup: "retail", plan: "ffl-accelerator", sku: "retail_setup", cents: 250_000 },
-};
+const PROMO_PLANS = new Set(["minute-man", "militia", "gun-runner", "warlord", "ffl-accelerator"]);
 
 function json(status: number, payload: Record<string, unknown>): Response {
   return new Response(JSON.stringify(payload), {
@@ -207,7 +202,6 @@ export async function POST(request: Request): Promise<Response> {
   if (!INTERESTS.has(interest)) interest = "";
   let setup = "";
   let plan = "";
-  let waivedCents = 0;
   let consentLog: Record<string, unknown> | null = null;
 
   if (kind === "followup") {
@@ -220,52 +214,48 @@ export async function POST(request: Request): Promise<Response> {
   } else {
     setup = token(body.setup, 20);
     plan = token(body.plan, 40);
-    const waiver = WAIVERS[`${setup}|${plan}`];
-    if (!waiver) {
+    if (setup !== "retail" || !PROMO_PLANS.has(plan)) {
       return json(400, {
         ok: false,
-        error: "The SHOT Show setup waiver applies to Basic Setup with Gun Runner or Warlord, or Retail Setup with FFL Accelerator.",
+        error: "Save $500 on Retail setup if you sign up at SHOT Show. Basic setup remains $500.",
       });
     }
-    // Affirmative consent is required. Reject unless the flag is exactly true.
-    if (body.consent !== true) {
+    // Stale pages from the retired offer must not create new promo records.
+    if (body.promo_version !== CLAUSE_VERSION) {
       return json(400, {
         ok: false,
-        error: "Check the box to agree to the SHOT Show 2027 Promotion Terms before sending your request.",
+        error: "This offer has changed. Reload the page and try again.",
       });
     }
-    waivedCents = waiver.cents;
     const nowIso = new Date(now).toISOString();
     const sessionId = token(body.session_id, 80) || crypto.randomUUID();
     consentLog = {
-      consent_timestamp_utc: nowIso,
-      ip_address: clientIp(request),
+      request_timestamp_utc: nowIso,
       session_id: sessionId,
       promo_code: SHOT_SHOW_PROMO_CODE,
       selected_plan: plan,
-      setup_package_waived: waiver.sku,
-      amount_due_today: 0,
+      setup_sku: "retail_setup",
+      setup_regular_amount: "250000",
+      setup_discount_amount: "50000",
+      setup_final_amount: "200000",
+      promo_eligibility: "sign_up_at_shot_show",
       clause_version: CLAUSE_VERSION,
-      // Stripper metadata keys for the promo subscription record.
       promo: "shot-show",
-      waived_setup_sku: waiver.sku,
-      waived_setup_amount: String(waiver.cents),
       promo_enrolled_at: nowIso,
       // No Stripe Checkout session is created on this route (no live Stripe changes).
-      // This id ties the consent log to this intake request.
+      // This id ties the request log to this intake request.
       setup_checkout_session_id: `intake_${crypto.randomUUID()}`,
     };
     if (!interest) interest = plan === "ffl-accelerator" ? "FFL Accelerator" : "Ecommerce hosting";
     tags.push(`product_interest=${tagSafe(interest)}`);
     tags.push(`setup=${setup}`, `plan=${plan}`);
     for (const [k, v] of Object.entries(consentLog ?? {})) tags.push(`${k}=${tagSafe(String(v))}`);
-    tags.push("promo_consent=yes");
   }
 
   const message = clean(body.message, 2000);
   const headline =
     kind === "promo"
-      ? "SHOT Show 2027 promo request: $0 setup waiver"
+      ? "SHOT Show 2027 promo request: $500 off Retail setup"
       : "SHOT Show 2027 follow-up request (15 minutes)";
   const notes = [
     "door=coriolisagency",
@@ -292,12 +282,11 @@ export async function POST(request: Request): Promise<Response> {
     source.setup = setup;
     source.plan = plan;
     Object.assign(source, consentLog ?? {});
-    source.promo_consent = true;
   }
 
   if (consentLog) {
-    // Server-side consent log. No name, email, or phone is written here.
-    console.info("shot-show-intake consent", JSON.stringify(consentLog));
+    // Server-side request log. No name, email, or phone is written here.
+    console.info("shot-show-intake request", JSON.stringify(consentLog));
   }
 
   const osUrl = process.env.CORIOLIS_OS_URL?.trim().replace(/\/$/, "") ?? "";

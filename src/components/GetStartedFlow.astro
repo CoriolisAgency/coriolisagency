@@ -468,9 +468,7 @@ const contactHref = withBase("/contact");
       const monthly = root.querySelector("[data-gs-monthly]");
       const promoOn = root.getAttribute("data-promo") === "shot-show";
       const promoEligible =
-        promoOn &&
-        ((state.setup === "basic" && (state.plan === "gun-runner" || state.plan === "warlord")) ||
-          (state.setup === "retail" && state.plan === "ffl-accelerator"));
+        promoOn && state.setup === "retail" && PLAN_IDS.includes(state.plan as PlanId);
       root.setAttribute("data-promo-eligible", promoEligible ? "yes" : "no");
       const promoBanner = root.querySelector<HTMLElement>("[data-gs-shot-promo]");
       if (promoBanner) promoBanner.hidden = !promoOn;
@@ -479,13 +477,13 @@ const contactHref = withBase("/contact");
       const promoNote = root.querySelector<HTMLElement>("[data-gs-shot-promo-note]");
       if (promoNote) promoNote.hidden = !(promoOn && !!state.setup && !!state.plan && !promoEligible);
       if (due) {
-        due.textContent = promoEligible ? "$0" : state.setup ? SETUP_META[state.setup].price : "None selected";
+        due.textContent = promoEligible ? "$2,000" : state.setup ? SETUP_META[state.setup].price : "None selected";
       }
       if (monthly) monthly.textContent = state.plan ? PLAN_META[state.plan].price + "/mo" : "None selected";
       const dueNote = root.querySelector("[data-gs-due-note]");
       if (dueNote) {
         dueNote.textContent = promoEligible
-          ? "SHOT Show setup waiver applied"
+          ? "$500 off Retail setup ($2,500 regular price)"
           : promoOn
             ? "One-time setup fee, paid today through Stripe"
             : "One-time, paid today through Stripe";
@@ -497,7 +495,7 @@ const contactHref = withBase("/contact");
           : "Starts at onboarding, billed monthly, zero annual lock-in";
       }
       root.querySelectorAll<HTMLElement>("[data-gs-promo-line]").forEach((line) => {
-        line.hidden = !(promoEligible && line.dataset.gsPromoLine === state.plan);
+        line.hidden = !(promoEligible && line.dataset.gsPromoLine === state.setup);
       });
 
       root.querySelectorAll<HTMLAnchorElement>("[data-cta-setup]").forEach((cta) => {
@@ -995,21 +993,10 @@ const contactHref = withBase("/contact");
   const promoRoot = document.getElementById("gs-root");
   const promoForm = document.querySelector<HTMLFormElement>("[data-gs-shot-promo-form]");
   if (promoRoot && promoForm && promoRoot.getAttribute("data-promo") === "shot-show") {
-    const consent = promoForm.querySelector<HTMLInputElement>("[data-gs-shot-promo-consent]");
-    const submit = promoForm.querySelector<HTMLButtonElement>("[data-gs-shot-promo-submit]");
-    const syncConsent = () => {
-      if (submit) submit.disabled = !consent?.checked;
-    };
-    if (consent) consent.checked = false;
-    syncConsent();
-    consent?.addEventListener("change", syncConsent);
-    promoForm.addEventListener("reset", () => window.setTimeout(syncConsent, 0));
-    promoForm.addEventListener("shot-intake-settled", syncConsent);
-
     bindShotIntakeForm(promoForm, {
       statusSelector: "[data-gs-shot-promo-status]",
       submitSelector: "[data-gs-shot-promo-submit]",
-      successText: "Request received. Coriolis will contact you to start onboarding with your waived setup.",
+      successText: "Request received. Coriolis will contact you to start onboarding for your setup.",
       buildPayload: () => {
         const attr = readShotAttribution();
         const setup = promoRoot.getAttribute("data-setup") || "";
@@ -1018,7 +1005,7 @@ const contactHref = withBase("/contact");
           kind: "promo",
           setup,
           plan,
-          consent: consent?.checked === true,
+          promo_version: "SHOT-PROMO-SWAP-2026-12-29",
           entry_door: "shot_show_promo",
           product_interest: plan === "ffl-accelerator" ? "FFL Accelerator" : "Ecommerce hosting",
           pos_register: attr.pos_register,
