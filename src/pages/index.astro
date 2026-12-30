@@ -66,6 +66,13 @@ const heroSlides = [
     label: "The Gun Range",
   },
 ] as const;
+
+// Paul, 2026-12-30 5:46 PM ET. Set to false (and HERO_SHOT_ONLY in the slider script)
+// to restore the full rotating slider. The other slides are kept above.
+const HERO_SHOT_ONLY = true;
+const renderedHeroSlides = HERO_SHOT_ONLY
+  ? heroSlides.filter((slide) => "href" in slide && slide.href === "/shot-show")
+  : heroSlides;
 ---
 
 <BaseLayout
@@ -114,12 +121,12 @@ const heroSlides = [
         class="hero-slider relative order-first w-full min-w-0 overflow-hidden xl:order-none rounded-2xl ring-1 ring-white/10 transition hover:ring-gold/50 focus-within:ring-gold/50"
         data-hero-slider
         role="region"
-        aria-roledescription="carousel"
+        aria-roledescription={HERO_SHOT_ONLY ? undefined : "carousel"}
         aria-label="Coriolis FFL ecommerce sites"
       >
         <div class="grid w-full min-w-0">
           {
-            heroSlides.map((slide, i) => {
+            renderedHeroSlides.map((slide, i) => {
               const slideSizes = "(min-width: 1280px) 55vw, 100vw";
               const img = (
                 <picture>
@@ -174,6 +181,8 @@ const heroSlides = [
             })
           }
         </div>
+        {!HERO_SHOT_ONLY && (
+          <>
         <div
           class="pointer-events-none absolute inset-x-0 bottom-3 z-10 flex items-center justify-center gap-2"
         >
@@ -205,6 +214,8 @@ const heroSlides = [
         >
           <span aria-hidden="true">›</span>
         </button>
+          </>
+        )}
       </div>
     </div>
   </section>
@@ -293,6 +304,10 @@ const heroSlides = [
     (function () {
       const root = document.querySelector("[data-hero-slider]");
       if (!(root instanceof HTMLElement)) return;
+
+      // Restore rotation by setting this to false, together with HERO_SHOT_ONLY above.
+      const HERO_SHOT_ONLY: boolean = true;
+      if (HERO_SHOT_ONLY) return;
 
       const slides = Array.from(root.querySelectorAll("[data-slide]"));
       const dots = Array.from(root.querySelectorAll("[data-goto]"));
