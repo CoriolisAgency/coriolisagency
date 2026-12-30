@@ -168,3 +168,10 @@
 @media print {
   .td-ticker { display: none; }
 }
+
+/* Used only until the restored CSS animation produces its first active frame. */
+@media (prefers-reduced-motion: no-preference) {
+  .td-ticker[data-td-restored] .td-ticker__track {
+    transform: var(--td-restored-transform, none);
+  }
+}
