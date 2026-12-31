@@ -62,7 +62,7 @@ export const STACK_FOOTER =
   "Not affiliated with Gearfire or RetailBI. Not 4473 software. Not a register.";
 
 export const STACK_FAQ: FaqItem[] = [
-  faqMd("Do I have to buy every piece of the stack at once?", "No. Most shops start with an owned WooCommerce store on Minute Man or Militia, then add POS sync, FFL Firewall, or managed email on FFL Accelerator when they are ready."),
+  faqMd("Do I have to buy every piece of the stack at once?", "No. Most shops start with an owned WooCommerce store on Minute Man or Militia, then move up to Gun Runner, Warlord or FFL Accelerator when they are ready, and those three plans include FFL Firewall Pro at no added cost."),
   faqMd("Does Coriolis ever share or sell my customer list?", "No. Your customer database, order history, and email list live on your own WooCommerce store and belong solely to your shop."),
   faqMd("Do I have to give up my current POS register?", "No. Keep the register your counter staff already uses. Warlord and FFL Accelerator connect WooCommerce to the major 2A counter registers and any POS with a WooCommerce API."),
   faqMd("Does Coriolis handle Form 4473s or bound books?", "No. Your 4473 workflow, NICS checks, and A&D bound book stay inside the licensed counter software you already run."),
