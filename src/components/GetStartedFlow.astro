@@ -20,6 +20,28 @@ const basic = SETUP[0]!;
 const retail = SETUP[1]!;
 const retailAdds = retail.features.slice(1);
 const contactHref = withBase("/contact");
+
+function featureText(item: (typeof PLANS)[number]["features"][number]): string {
+  if (typeof item === "string") return item;
+  if ("html" in item) return item.text;
+  return [item.label, ...item.items].join("\n");
+}
+
+// Show each bullet once across the selected plan and the tiers it inherits.
+const hostingPlanTiers = PLANS.map((_, idx) => {
+  const seen = new Set<string>();
+  return PLANS.slice(0, idx + 1)
+    .reverse()
+    .map((tier) => ({
+      ...tier,
+      features: tier.features.filter((item) => {
+        const text = featureText(item);
+        if (seen.has(text)) return false;
+        seen.add(text);
+        return true;
+      }),
+    }));
+});
 ---
 
 <div id="gs-root" data-step="1" data-setup="" data-plan="" data-shot-promo-open="no">
@@ -351,10 +373,7 @@ const contactHref = withBase("/contact");
                       {plan.name}, {money(plan.price)}/mo
                       {plan.includesFrom ? ` · Everything in ${plan.includesFrom}` : ""}
                     </p>
-                    {PLANS.slice(0, idx + 1)
-                      .slice()
-                      .reverse()
-                      .map((tier, tierIdx) => (
+                    {hostingPlanTiers[idx]!.map((tier, tierIdx) => (
                         <div class="mt-4">
                           <h4
                             class:list={[

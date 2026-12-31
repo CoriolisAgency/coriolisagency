@@ -1,5 +1,3 @@
-import { md } from "./md";
-
 export type PlanId =
   | "minute-man"
   | "militia"
@@ -105,6 +103,7 @@ export const PLANS: Plan[] = [
         items: ["WordPress", "WooCommerce", "Custom Theme", "All Other Plugins"],
       },
       "Free Email & Chat Support: One Hour Response Time",
+      "FFL Firewall Pro Included Free",
     ],
   },
   {
@@ -122,6 +121,7 @@ export const PLANS: Plan[] = [
       "Unlimited API Requests",
       "Unlimited Webhooks",
       "Concierge Onboarding",
+      "FFL Firewall Pro Included Free",
     ],
   },
   {
@@ -163,10 +163,7 @@ export const PLANS: Plan[] = [
       },
       "Minor site updates as needed",
       "Up to 2 hours of other tech work a month ($250 value at $125/hour)",
-      {
-        html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included: the <s>$79/month</s> version, at no added cost`,
-        text: "FFL Firewall Included: the $79/month version, at no added cost",
-      },
+      "FFL Firewall Pro Included Free",
     ],
   },
 ];

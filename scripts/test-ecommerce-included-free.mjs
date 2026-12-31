@@ -14,8 +14,8 @@ const accel = plans.slice(plans.indexOf('id: "ffl-accelerator"'), plans.indexOf(
 assert.ok(accel.length > 0, "FFL Accelerator plan block found");
 assert.ok(!/"GunSearchEngine\.com Pro",/.test(accel), "bare GunSearchEngine.com Pro bullet replaced");
 assert.ok(!accel.includes("GunSearchEngine.com Pro"), "GSE Pro bullet removed per Paul 2026-12-28 lock");
-assert.ok(accel.includes('html: `${md("[FFL Firewall](https://www.fflfirewall.com/)")} Included: the <s>$79/month</s> version, at no added cost`'), "FFL Firewall bullet, linked name, only the price struck");
-assert.ok(accel.includes('text: "FFL Firewall Included: the $79/month version, at no added cost"'), "FFL Firewall plain text");
+assert.ok(accel.includes('"FFL Firewall Pro Included Free",'), "FFL Firewall Pro included free bullet");
+assert.ok(!accel.includes("$79/month") && !accel.includes("<s>"), "FFL Accelerator has no struck FFL Firewall price");
 ok("plans.ts: FFL Accelerator list carries both included-free bullets");
 
 const bl = readFileSync(join(root, "src", "components", "BulletList.astro"), "utf8");
@@ -28,8 +28,8 @@ if (built) {
   const html = readFileSync(built, "utf8");
   // The gse-links build integration links the GunSearchEngine.com name site-wide, so allow its closing </a>.
   assert.doesNotMatch(html, /GunSearchEngine\.com.{0,10}Pro Included Free/, "built: GSE Pro removed");
-  assert.match(html, /<a href="https:\/\/www\.fflfirewall\.com\/" class="[^"]*!text-sky-400[^"]*" target="_blank" rel="noopener noreferrer">FFL Firewall<\/a> Included: the <s>\$79\/month<\/s> version, at no added cost/, "built: FFL Firewall link (new tab) + struck price");
-  assert.equal((html.match(/<s>/g) ?? []).length, 1, "built: exactly one struck span on /ecommerce (FFL Firewall)");
+  assert.equal((html.match(/>FFL Firewall Pro Included Free</g) ?? []).length, 3, "built: FFL Firewall Pro Included Free on Gun Runner, Warlord and FFL Accelerator");
+  assert.equal((html.match(/<s>/g) ?? []).length, 0, "built: no struck spans on /ecommerce");
   ok(`built ${built.slice(root.length + 1)}: strings, strike and link present`);
 } else {
   console.log("  skip built-HTML check (no dist/ecommerce build)");

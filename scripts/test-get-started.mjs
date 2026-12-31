@@ -163,13 +163,14 @@ if (fs.existsSync(dist)) {
   };
   assert.equal(holes(planBlock("minute-man")), 10, "Minute Man hosting list has 10 bullet-hole items");
   assert.equal(holes(planBlock("militia")), 17, "Militia hosting list has 17 bullet-hole items");
-  assert.equal(holes(planBlock("gun-runner")), 23, "Gun Runner hosting list has 23 bullet-hole items");
-  assert.equal(holes(planBlock("warlord")), 27, "Warlord hosting list has 27 bullet-hole items");
+  assert.equal(holes(planBlock("gun-runner")), 24, "Gun Runner hosting list has 24 bullet-hole items");
+  assert.equal(holes(planBlock("warlord")), 28, "Warlord hosting list has 28 bullet-hole items");
   assert.equal(holes(planBlock("ffl-accelerator")), 34, "FFL Accelerator hosting list has 34 bullet-hole items");
-  ok("built inclusion counts: Basic 14, Retail 26 lines, hosting 10/17/23/27/35");
+  ok("built inclusion counts: Basic 14, Retail 26 lines, hosting 10/17/24/28/34");
 
   assert.doesNotMatch(html, /GunSearchEngine\.com.{0,10}Pro Included Free/, "GSE Pro removed");
-  assert.match(html, /<s>\$79\/month<\/s>/, "FFL Firewall strikethrough");
+  assert.doesNotMatch(html, /<s>\$79\/month<\/s>/, "FFL Firewall strikethrough removed");
+  assert.match(html, /FFL Firewall Pro Included Free/, "FFL Firewall Pro Included Free");
   assert.match(html, /href="https:\/\/gunsearchengine\.com"[^>]*target="_blank"/, "GunSearchEngine.com new-tab link");
   assert.match(html, /href="https:\/\/fflaccelerator\.com\/"/, "FFLAccelerator.com offer link");
   assert.match(html, /See the FFL Accelerator offer at FFLAccelerator\.com/);
